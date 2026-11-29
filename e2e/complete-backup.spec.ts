@@ -252,8 +252,10 @@ test("matches bundled JPEG framing and color before CSS, and preserves print art
   await addFireball(page);
   const inputDir = testInfo.outputPath();
   await mkdir(inputDir, { recursive: true });
-  const parchmentName = "Aged Parchment framed with Separators";
-  const parchment = await readFile(path.join(DEFAULT_INPUT_DIR, `${parchmentName}.png`));
+  // The former PNG source was retired with the bundled-image refactor; the
+  // checked-in JPEG is now the reference fixture for framing and color.
+  const parchmentName = "Aged Parchment - Frame with Separators";
+  const parchment = await readFile(path.join(DEFAULT_INPUT_DIR, `${parchmentName}.jpg`));
   // Asymmetric color bands detect shifts in either axis. Transparency, P3 and
   // odd source dimensions exercise the shared crop and color conversions.
   const profile = await sharp(
@@ -266,8 +268,8 @@ test("matches bundled JPEG framing and color before CSS, and preserves print art
     .toBuffer();
   const fixtures = [
     {
-      name: `${parchmentName}.png`,
-      mimeType: "image/png",
+      name: `${parchmentName}.jpg`,
+      mimeType: "image/jpeg",
       buffer: parchment,
       width: 900,
       height: 1260,
@@ -277,7 +279,8 @@ test("matches bundled JPEG framing and color before CSS, and preserves print art
   for (const fixture of fixtures)
     await writeFile(path.join(inputDir, fixture.name), fixture.buffer);
   expect(await prepareCardBackgrounds({ inputDir, dryRun: false })).toMatchObject({
-    converted: 2,
+    converted: 1,
+    skipped: 1,
     failed: 0,
   });
   await openCardAppearance(page);
@@ -355,9 +358,6 @@ test("matches bundled JPEG framing and color before CSS, and preserves print art
   const bundledScreen = await card.screenshot();
   const printComparison = await compareImages(bundledScreen, personalScreen);
   expect(printComparison.meanAbsoluteChannelError).toBeLessThan(5);
-  const previousBundled = await readFile(path.join(DEFAULT_INPUT_DIR, `${parchmentName}.jpg`));
-  const bundledJpeg = await readFile(path.join(inputDir, `${parchmentName}.jpg`));
-  const bundledBeforeAfter = await compareImages(previousBundled, bundledJpeg);
 
   // Keep the browser JPEG, layout and outline fixed while adding back the former wash.
   await applyImage(personal.id, jpeg(fixtures[0].name));
@@ -400,7 +400,6 @@ test("matches bundled JPEG framing and color before CSS, and preserves print art
     JSON.stringify(
       {
         files: comparisons,
-        bundledBeforeAfter,
         printComparison,
         overlayComparison,
         outlinePixels,

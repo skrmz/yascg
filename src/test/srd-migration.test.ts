@@ -275,7 +275,7 @@ describe("migration against the checked-in sources", () => {
     expect(JSON.stringify(normalizedGerman)).toBe(germanText);
   });
 
-  it("writes nothing during a dry run and migrates atomically on --apply", async () => {
+  it("writes nothing during a dry run and never rewrites canonical sources on --apply", async () => {
     await copyRealSources(dir);
     const before = new Map<string, string>();
     for (const name of DEFAULT_FILES) {
@@ -288,14 +288,16 @@ describe("migration against the checked-in sources", () => {
       expect(await readFile(path.join(dir, name), "utf8")).toBe(before.get(name));
     }
 
+    // Canonical sources are a no-op (`changed: false`), so --apply leaves their
+    // bytes untouched instead of reformatting them into serializer output.
     const applied = await runMigration({ inputDir: dir, apply: true });
     expect(applied.mode).toBe("applied");
+    expect(applied.files.map((file) => file.status)).toEqual(["no-op", "no-op"]);
     for (const name of DEFAULT_FILES) {
-      const expected = serializeMigrated(
-        migrateSource(JSON.parse(before.get(name) as string), name).content,
-      );
+      const migration = migrateSource(JSON.parse(before.get(name) as string), name);
+      expect(migration.changed).toBe(false);
       const written = await readFile(path.join(dir, name), "utf8");
-      expect(written).toBe(expected);
+      expect(written).toBe(before.get(name));
       expect(isCanonicalSourceShape(JSON.parse(written))).toBe(true);
     }
 
