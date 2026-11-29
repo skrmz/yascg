@@ -1,6 +1,1128 @@
 {
+  "srd-acid-arrow": {
+    "description": "Make a ranged spell attack vs. a target within range. On a hit: 4d4 ACID dmg, then 2d4 ACID dmg at end of its next turn. On a miss: ½ the initial dmg only.",
+    "higherLevels": "Both initial and later dmg increase by 1d4 per slot level above 2."
+  },
+  "srd-acid-splash": {
+    "description": "Create an acidic bubble at a pt. within rng.; it explodes in a 5-ft rad. Sphere. Each creature in the Sphere must succeed on a DEX save or take 1d6 ACID.\n\n**CTP+.** Dmg increases by 1d6 at lvl 5 (2d6), 11 (3d6), and 17 (4d6)."
+  },
+  "srd-aid": {
+    "description": "Choose ≤3 creatures in rng. Each tgt.'s HP max and current HP increase by 5 for dur.",
+    "higherLevels": "Each tgt.'s max and current HP increase by 5 more for each spell slot level above 2."
+  },
+  "srd-alarm": {
+    "description": "Ward a door, window, or area ≤20-ft Cube in rng. until spell ends. Alarm alerts you whenever a creature touches or enters the warded area. On casting, designate creatures that won't trigger it. Choose audible or mental alarm:\n\n- **Audible Alarm.** Handbell sound for 10 sec within 60 ft of warded area.\n- **Mental Alarm.** Mental ping alerts you if within 1 mile of warded area; awakens you if asleep."
+  },
+  "srd-alter-self": {
+    "description": "Alter your physical form. Choose 1 option; effects last for the duration, and you can take a Magic action to replace it with a different one.\n\n- **Aquatic Adaptation:** You grow gills and webbed fingers. You can breathe underwater and gain a Swim SPD equal to your SPD.\n- **Change Appearance:** You alter your appearance (height, weight, facial features, voice, hair, coloration, etc.). You can appear as another species, but your statistics don't change. You can't change size or basic shape (e.g., bipedal to quadrupedal). You can take a Magic action to change your appearance again.\n- **Natural Weapons:** You grow claws (SLAS), fangs (PIER), horns (PIER), or hooves (BLUD). Your Unarmed Strike with that growth deals 1d6 damage of that type instead of normal Unarmed Strike damage, and you use your spell mod. for the ATK and dmg rolls rather than STR."
+  },
+  "srd-animal-friendship": {
+    "description": "Target a Beast you can see within rng. It must succeed on a WIS save or be Charmed for the dur. The spell ends if you or an ally deals dmg to the tgt.",
+    "higherLevels": "Target 1 additional Beast per slot level above 1."
+  },
+  "srd-animal-messenger": {
+    "description": "Choose a Tiny Beast you can see within range. It must succeed on a CHA save or attempt to deliver a message for you (if its CR isn't 0, it automatically succeeds). Specify a location you have visited and a recipient matching a general description, and communicate a message of ≤25 words. The Beast travels toward the location for the duration, covering approx. 25 miles per 24 h, or 50 miles if it can fly.\n\nWhen it arrives, it delivers your message to the described creature, mimicking your communication. If it doesn't reach its destination before the spell ends, the message is lost and the Beast returns to where you cast the spell.",
+    "higherLevels": "The duration increases by 48 h for each slot level above 2."
+  },
+  "srd-animal-shapes": {
+    "description": "Choose any number of willing creatures you can see within range. Each target shape-shifts into a Large or smaller Beast of your choice with CR 4 or lower; you can choose a different form for each target. On later turns, you can take a Magic action to transform the targets again.\n\nA target's game statistics are replaced by the chosen Beast's statistics, but it retains its creature type; HP; Hit Point Dice; alignment; ability to communicate; and INT, WIS, and CHA scores. The target's actions are limited by the Beast form's anatomy, and it can't cast spells. The target's equipment melds into the new form and can't be used while in that form.\n\nThe target gains Temporary HP equal to the HP of the first form into which it shape-shifts. These Temporary HP vanish if any remain when the spell ends. The transformation lasts for the duration or until the target ends it as a BA."
+  },
+  "srd-animate-dead": {
+    "description": "Choose bones or a corpse of a Medium or Small Humanoid within rng. Tgt. becomes Undead: Skeleton (bones) or Zombie (corpse); see \"Monsters\" for stat blocks.\n\nOn each of your turns, you can take a BA to mentally command any creature you made with this spell if it is ≤60 ft from you (if you control multiple, you can command any of them at the same time, issuing the same command to each). You decide its action and movement on its next turn, or issue a general command (e.g. guard a chamber or corridor). If you issue no commands, it takes the Dodge action and moves only to avoid harm. Once given an order, it continues to follow it until its task is complete.\n\nThe creature is under your control for 24 h, after which it stops obeying any command you've given it. To maintain control for another 24 h, you must cast this spell on the creature again before the current 24-h period ends. This use reasserts control over ≤4 creatures you animated with this spell rather than animating a new one.",
+    "higherLevels": "You animate or reassert control over 2 additional Undead creatures for each slot level above 3. Each must come from a different corpse or pile of bones."
+  },
+  "srd-animate-objects": {
+    "description": "Choose nonmagical objects in rng. not worn/carried, not fixed to a surface, not Gargantuan. Max = your spellcasting ability modifier; Medium or smaller = 1 obj, Large = 2, Huge = 3. Each animates, sprouts legs, and becomes a Construct (Animated Object stat block) under your control until spell ends or 0 HP. It is your ally and your allies' ally; shares your INIT and acts right after you.\n\nUntil spell ends, BA: mentally command any creature you made within 500 ft of you (can command multiple at once with same command). No command: it takes Dodge and moves only to avoid harm. At 0 HP it reverts to object form; leftover dmg carries over.\n\n**Animated Object (Huge or Smaller Construct, Unaligned):** AC 15; HP 10 (Medium or smaller), 20 (Large), 40 (Huge); SPD 30 ft.; STR 16 (+3/+3), DEX 10 (+0/+0), CON 10 (+0/+0), INT 3 (−4/−4), WIS 3 (−4/−4), CHA 1 (−5/−5); IMM Poison, Psychic; Charmed, Exhaustion, Frightened, Paralyzed, Poisoned; Blindsight 30 ft., Passive Perception 6; understands languages you know; CR None (XP 0; PB = your PB). **Slam:** Melee ATK bonus = your spell attack mod., reach 5 ft.; Hit: FORCE equal to 1d4 + 3 (Medium or smaller), 2d6 + 3 + your spellcasting ability modifier (Large), or 2d12 + 3 + your spellcasting ability modifier (Huge).",
+    "higherLevels": "Slam dmg increases by 1d4 (Medium or smaller), 1d6 (Large), or 1d12 (Huge) per slot level above 5."
+  },
+  "srd-antilife-shell": {
+    "description": "A 10-ft Emanation extends from you for the duration. Creatures other than Constructs and Undead can't pass or reach through it. Affected creatures can cast spells through it or attack through it with Ranged or Reach weapons. If your movement forces an affected creature through it, the spell ends."
+  },
+  "srd-antimagic-field": {
+    "description": "A 10-ft Emanation of antimagic surrounds you. Inside it, no one can cast spells, take Magic actions, or create other magical effects, and those things can't target or affect anything inside. Magic item properties don't function inside or on anything inside.\n\nSpell/magic AoEs can't extend into the aura; no teleporting in/out or planar travel there. Portals close temporarily while inside.\n\nOngoing spells are suppressed in the area (except those cast by an Artifact or deity). A suppressed effect doesn't function, but suppressed time counts against its duration.\n\nDispel Magic has no effect on the aura, and different Antimagic Field auras don't nullify each other."
+  },
+  "srd-antipathy-sympathy": {
+    "description": "Choose antipathy or sympathy; target 1 creature or obj. Huge or smaller, and specify a creature kind (e.g., red dragons, goblins, vampires). A creature of that kind makes a WIS save when it comes within 120 ft of the target.\n\n**Antipathy.** FAIL: Frightened. It must use its movement on its turns to get as far as possible from the target by the safest route.\n\n**Sympathy.** FAIL: Charmed. It must use its movement on its turns to get as close as possible to the target by the safest route. If within 5 ft of the target, it can't willingly move away. If the target damages the Charmed creature, that creature can make a WIS save to end the effect as below.\n\n**Ending the Effect.** If the Frightened or Charmed creature ends its turn >120 ft from the target, it makes a WIS save. PASS: no longer affected by the target. A creature that saves against this effect is immune to it for 1 min, after which it can be affected again."
+  },
+  "srd-arcane-eye": {
+    "description": "Create an Invisible, invulnerable eye within rng. that hovers for the dur. You mentally receive visual info from it, seeing in every direction. It has 30 ft Darkvision.\n\nAs a BA, move the eye ≤30 ft in any direction. A solid barrier blocks it, but it can pass through an opening as small as 1 inch dia."
+  },
+  "srd-arcane-hand": {
+    "description": "Create a Large hand of shimmering magical energy in an unoccupied space you can see within range. It lasts for the duration and moves at your command, mimicking your hand's movements.\n\nThe hand is an obj. with AC 20 and HP equal to your HP maximum. If it drops to 0 HP, the spell ends. It doesn't occupy its space.\n\nWhen you cast the spell and as a BA on later turns, you can move the hand ≤60 ft and then cause 1 of the foll. effects:\n\n- **Clenched Fist.** The hand strikes a tgt. within 5 ft of it. Make a melee SATK. On a hit, the tgt. takes 5d8 FORCE.\n- **Forceful Hand.** The hand attempts to push a Huge or smaller creature within 5 ft of it. The tgt. must succeed on a STR save, or the hand pushes the tgt. ≤5 ft plus 5 × your spell mod ft. The hand moves with the tgt., remaining within 5 ft of it.\n- **Grasping Hand.** The hand attempts to grapple a Huge or smaller creature within 5 ft of it. The tgt. must succeed on a DEX save, or the tgt. has the Grappled cond., with an escape DC equal to your SSDC. While the hand grapples the tgt., you can take a BA to crush it, dealing BLUD equal to 4d6 plus your spell mod.\n- **Interposing Hand.** The hand grants you Half Cover vs. attacks and other effects originating from its space or passing through it. Its space counts as Difficult Terrain for your enemies.",
+    "higherLevels": "The Clenched Fist dmg increases by 2d8 and the Grasping Hand dmg increases by 2d6 for each slot level above 5."
+  },
+  "srd-arcane-lock": {
+    "description": "Touch a closed door, window, gate, container, or hatch and magically lock it for the dur. Nonmagical means can't unlock it. You and creatures you designate at casting can open and close it despite the lock. You may set a password; spoken within 5 ft of the obj., it unlocks for 1 min."
+  },
+  "srd-arcane-sword": {
+    "description": "Create a spectral sword hovering in rng.; lasts dur.\n\nWhen it appears, make a melee SATK vs. a tgt. ≤5 ft from the sword. Hit: FORCE dmg = 4d12 + spell mod.\n\nOn later TURNs, BA to move the sword ≤30 ft to a spot you can see and repeat the ATK vs. the same or a different tgt."
+  },
+  "srd-arcanists-magic-aura": {
+    "description": "Touch a willing creature or an obj. not worn/carried to place an illusion for the dur. Creature: **Mask**—choose a creature type other than its actual type; spells/magical effects treat it as that type. Obj.: **False Aura**—change how it appears to spells/effects detecting magical auras (e.g. *Detect Magic*): make a nonmagical obj. appear magical, a magic item appear nonmagical, or change its aura to a school you choose. Casting on the same tgt. daily for 30 d makes the illusion last until dispelled."
+  },
+  "srd-astral-projection": {
+    "description": "You and ≤8 willing creatures in rng. project astral bodies into the Astral Plane (spell ends instantly if you are already there). Each tgt.'s body is left in suspended animation: Unconscious, no food or air needed, doesn't age.\n\nAn astral form replicates the tgt.'s game statistics and possessions, plus a silvery cord from between the shoulder blades that fades after 1 ft. If the cord is cut—only by an effect that states it does so—the tgt.'s body and astral form both die.\n\nAn astral form can travel through the Astral Plane. When it leaves that plane, the tgt.'s body and possessions travel along the cord, and the tgt. re-enters its body on the new plane.\n\nDmg or other effects on an astral form don't affect the body and vice versa. If a tgt.'s body or astral form drops to 0 HP, the spell ends for that tgt. The spell ends for all tgts. if you take a Magic action to dismiss it. When the spell ends for a tgt. who isn't dead, the tgt. reappears in its body and exits suspended animation."
+  },
+  "srd-augury": {
+    "description": "You get an omen about the results of a course of action you plan within 30 min. GM chooses from Omens table:\n\n| Omen | Results |\n|---|---|\n| Woe | Bad |\n| Weal and woe | Good and bad |\n| Indifference | Neither good nor bad |\n\nThe spell doesn't account for circumstances (e.g. other spells) that might change results. If cast more than once before finishing a LR, each casting after the first has a cumulative 25% chance of no answer."
+  },
+  "srd-aura-of-life": {
+    "description": "Aura radiates from you in a 30-ft EMAN for the dur. While in the aura, you and your allies have RES to NECR dmg, and your HP maximums can't be reduced. If an ally with 0 HP starts its TURN in the aura, that ally regains 1 HP."
+  },
+  "srd-awaken": {
+    "description": "During the 8-h CT, trace magical pathways in a precious gemstone, then touch the tgt. Tgt must be a Beast or Plant creature with INT ≤3, or a natural plant that isn't a creature. Tgt gains INT 10 and can speak 1 language you know. If a natural plant, it becomes a Plant creature, can move its limbs, roots, vines, etc., and gains human-like senses. GM chooses suitable stats (e.g. Awakened Shrub or Awakened Tree). The awakened tgt has the Charmed cond. for 30 d or until you or your allies deal dmg to it. When the cond. ends, it chooses its attitude toward you."
+  },
+  "srd-bane": {
+    "description": "Choose up to 3 creatures you can see within range. Each makes a CHA save. On a fail, it subtracts 1d4 from each attack roll or save it makes before the spell ends.",
+    "higherLevels": "Target 1 additional creature per slot level above 1."
+  },
+  "srd-banishment": {
+    "description": "One creature you can see within range makes a CHA save. On a failure, it goes to a harmless demiplane for the duration and is Incapacitated there. When the spell ends, it returns to the space it left, or the nearest unoccupied space if that space is occupied.\n\nIf the spell lasts 1 minute and the target is an Aberration, Celestial, Elemental, Fey, or Fiend, it instead goes to a random location on a plane of the GM's choice associated with its creature type.",
+    "higherLevels": "You can target one additional creature for each spell slot level above 4."
+  },
+  "srd-barkskin": {
+    "description": "Touch a willing creature. Until the spell ends, its skin looks bark-like, and its AC becomes 17 if that is higher than its current AC."
+  },
+  "srd-beacon-of-hope": {
+    "description": "Choose any number of creatures within range. For the dur., each tgt. has adv. on WIS saves and Death Saving Throws and regains the max. possible HP from any healing."
+  },
+  "srd-befuddlement": {
+    "description": "Blast the mind of a creature you can see within rng. The tgt makes an INT save.\n\nFAIL: 10d12 PSYC dmg and can't cast spells or take the Magic A. At the end of every 30 d, the tgt repeats the save, ending the effect on a success. Also ended by Greater Restoration, Heal, or Wish.\n\nPASS: ½ dmg only."
+  },
+  "srd-bestow-curse": {
+    "description": "Touch a creature; it must succeed on a WIS save or be cursed for the duration. Until the curse ends, the tgt. suffers 1 effect of your choice:\n- Choose 1 ability: the tgt. has disadv. on ability checks and saves with that ability.\n- The tgt. has disadv. on ATKs vs. you.\n- In combat, the tgt. must succeed on a WIS save at the start of each of its TURNs or take the Dodge A on that TURN.\n- If you deal dmg to the tgt. with an ATK or a spell, it takes an extra 1d8 NECR.",
+    "higherLevels": "Level 4 spell slot: Conc. up to 10 min. Level 5–6 slot: no Conc., dur. 8 h. Level 7–8 slot: no Conc., dur. 24 h. Level 9 spell slot: no Conc., lasts until dispelled."
+  },
+  "srd-black-tentacles": {
+    "description": "Squirming ebony tentacles fill a 20-ft square on ground you can see within rng. For the dur., the area is Difficult Terrain.\n\nEach creature in the area makes a STR save. FAIL: 3d6 BLUD dmg and Restrained until the spell ends. A creature also saves if it enters the area or ends its TURN there, but only once per TURN.\n\nA Restrained creature can take an A to make a STR (Athletics) check vs. your SSDC, ending the cond. on itself on a success."
+  },
+  "srd-blade-barrier": {
+    "description": "Create a whirling blade wall within 90 ft lasting up to 10 min. Wall is straight ≤100 ft long, 20 ft high, 5 ft thick, or a ring ≤60 ft dia., 20 ft high, 5 ft thick. Provides TQC; its space is Difficult Terrain. Any creature in the wall's space makes a DEX save, taking 6d10 FORCE dmg FAIL or ½ dmg PASS. A creature saves if it enters the space or ends its TURN there; only once per TURN."
+  },
+  "srd-bless": {
+    "description": "Bless ≤3 creatures in range. Until the spell ends, a target adds 1d4 to its ATK or SAVE.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 1."
+  },
+  "srd-blight": {
+    "description": "A creature you can see within rng. makes a CON save, taking 8d8 NECR on FAIL or ½ dmg on PASS. A Plant creature automatically fails.\n\nAlternatively, target a nonmagical plant that isn't a creature (e.g. a tree or shrub). It makes no save; it withers and dies.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 4."
+  },
+  "srd-blindness-deafness": {
+    "description": "1 creature you can see within rng. must PASS a CON save or gain the Blinded or Deafened cond. (your choice) for the dur. At the end of each of its TURNs, the tgt. repeats the save, ending the spell on itself on PASS.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 2."
+  },
+  "srd-blink": {
+    "description": "Roll 1d6 at the end of each of your turns for the dur. On 4–6, you vanish from your current plane and appear in the Ethereal Plane (spell ends instantly if already there). While there, you can perceive the plane you left in shades of gray but can't see beyond 60 ft. You can affect and be affected only by creatures on the Ethereal Plane, and creatures on the other plane can't perceive you unless they have a special ability to perceive the Ethereal Plane.\n\nYou return to the other plane at the start of your next turn, and when the spell ends if you are on the Ethereal Plane. You return to an unoccupied space of your choice you can see ≤10 ft of the space you left. If none is available, you appear in the nearest unoccupied space."
+  },
+  "srd-blur": {
+    "description": "Your body blurs. For the dur., creatures have disadv. on ATK vs. you. An attacker is immune if it perceives you with Blindsight or Truesight."
+  },
+  "srd-burning-hands": {
+    "description": "A thin sheet of flames shoots forth from you. Each creature in a 15-ft Cone makes a DEX save, taking 3d6 FIRE dmg on FAIL or ½ dmg on PASS. Flammable obj. in the Cone not worn or carried start burning.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 1."
+  },
+  "srd-call-lightning": {
+    "description": "A storm cloud appears at a point you can see within range, above yourself, shaped as a 10-ft-tall Cylinder with a 60-ft radius.\n\nWhen you cast the spell, choose a point you can see under the cloud. A lightning bolt shoots from the cloud to that point. Each creature within 5 ft of that point makes a DEX save, taking 3d10 LGTN dmg FAIL or ½ dmg PASS.\n\nUntil the spell ends, you can take a Magic action to call down lightning in that way again, targeting the same point or a different one.\n\nIf you're outdoors in a storm when you cast this spell, the spell gives you control over that storm instead of creating a new one. Under such conditions, the spell's dmg increases by 1d10.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 3."
+  },
+  "srd-calm-emotions": {
+    "description": "Each Humanoid in a 20-ft-rad. Sphere centered on a pt. within rng. must PASS a CHA save or be affected by 1 of the foll. effects (choose per creature):\n\n- The creature has IMM to Charmed and Frightened until the spell ends. Existing Charmed or Frightened is suppressed for the dur.\n- The creature becomes Indifferent toward creatures of your choice it is Hostile to. This ends if the tgt. takes dmg or witnesses allies taking dmg. When the spell ends, attitude returns to normal."
+  },
+  "srd-chain-lightning": {
+    "description": "You hurl a lightning bolt at a target you can see in range. Three bolts then leap from that target to ≤3 other targets of your choice, each within 30 ft of the first target. A target can be a creature or obj. and can be targeted by only 1 of the bolts.\n\nEach target makes a DEX save, taking 10d8 LGTN dmg on FAIL or ½ dmg on PASS.",
+    "higherLevels": "1 additional bolt leaps from the first target to another target for each slot level above 6."
+  },
+  "srd-charm-monster": {
+    "description": "One creature you can see within range makes a WIS save, with adv. if you or your allies are fighting it. FAIL: target has Charmed cond. until spell ends or you or your allies dmg it. The Charmed creature is Friendly to you. When spell ends, target knows it was Charmed by you.",
+    "higherLevels": "Target 1 additional creature for each slot level above 4."
+  },
+  "srd-charm-person": {
+    "description": "One Humanoid you can see within rng. makes a WIS save. It has adv. if you or your allies are fighting it. FAIL: tgt. has Charmed cond. until spell ends or you or your allies dmg it. Charmed creature is Friendly to you. When spell ends, tgt. knows it was Charmed by you.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 1."
+  },
+  "srd-chill-touch": {
+    "description": "Make a melee SATK vs. a tgt. within reach. On a hit, the tgt takes 1d10 NECR dmg and can't regain HP until the end of your next turn.\n\n**CTP+.** Dmg increases by 1d10 at lvl 5 (2d10), 11 (3d10), and 17 (4d10)."
+  },
+  "srd-chromatic-orb": {
+    "description": "Hurl an orb at a target in rng. Choose Acid, Cold, Fire, Lightning, Poison, or Thunder, then make a ranged SATK vs. the tgt. Hit: 3d8 dmg of the chosen type.\n\nIf you roll the same number on ≥2 of the d8s, the orb leaps to a different tgt. of your choice ≤30 ft from the tgt. Make an ATK vs. the new tgt. and a new dmg roll. The orb can't leap again unless cast with a level 2+ slot.",
+    "higherLevels": "Dmg +1d8 per slot level above 1. The orb can leap a max. number of times equal to the slot level expended, and a creature can be targeted only once per casting."
+  },
+  "srd-circle-of-death": {
+    "description": "Negative energy ripples out in a 60-ft-radius Sphere from a point you choose within rng. Each creature in that area makes a CON save, taking 8d8 NECR on FAIL or ½ dmg on PASS.",
+    "higherLevels": "The dmg increases by 2d8 for each slot level above 6."
+  },
+  "srd-clairvoyance": {
+    "description": "Create an Invisible sensor within range at a familiar location (visited or seen before) or an obv. unfamiliar one (e.g., behind a door, around a corner, in trees). The intangible, invulnerable sensor stays for the dur.\n\nWhen cast, choose seeing or hearing; use that sense through the sensor as if in its space. As a BA, switch b/w seeing and hearing.\n\nA creature that sees the sensor (e.g., via See Invisibility or Truesight) sees a luminous orb about the size of your fist."
+  },
+  "srd-clone": {
+    "description": "Touch a creature or ≥1 cubic inch of its flesh. An inert duplicate forms in the spell's vessel and finishes growing after 120 d; choose whether the clone is the same age as the creature or younger. The clone remains inert and endures indefinitely while its vessel is undisturbed.\n\nIf the original dies after the clone forms, its soul transfers to the clone if free and willing. The clone is physically identical and has the same personality, memories, and abilities, but no equipment. The original's remains, if any, become inert and can't be revived, since the soul is elsewhere."
+  },
+  "srd-cloudkill": {
+    "description": "Create a 20-ft-rad. Sphere of yellow-green fog centered on a pt. within rng. Dur. up to 10 min, or until strong wind (e.g. Gust of Wind) disperses it, ending the spell. Its area is Heavily Obscured.\n\nEach creature in the Sphere makes a CON save, taking 5d8 POIS on FAIL or ½ dmg on PASS. A creature also makes this save when the Sphere moves into its space and when it enters the Sphere or ends its TURN there. A creature makes this save only once per TURN.\n\nThe Sphere moves 10 ft away from you at the start of each of your TURNs.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 5."
+  },
+  "srd-color-spray": {
+    "description": "Launch dazzling colorful light. Each creature in a 15-ft Cone originating from you must succeed on a CON save or be Blinded until the end of your next turn."
+  },
+  "srd-command": {
+    "description": "Speak a one-word command to a creature you can see within range. The target must succeed on a WIS save or follow the command on its next turn. Options:\n\n- **Approach.** Moves toward you by the shortest, most direct route; ends its turn if it moves within 5 ft of you.\n- **Drop.** Drops whatever it is holding, then ends its turn.\n- **Flee.** Spends its turn moving away from you by the fastest available means.\n- **Grovel.** Has the Prone condition, then ends its turn.\n- **Halt.** On its turn, doesn't move and takes no A or BA.",
+    "higherLevels": "You can affect 1 additional creature for each slot level above 1."
+  },
+  "srd-commune": {
+    "description": "Contact a deity or divine proxy and ask ≤3 yes/no questions before the spell ends; each gets a correct answer. Deities aren't omniscient, so a question beyond their knowledge may yield \"unclear.\" If a one-word answer would mislead or oppose the deity's interests, the GM may give a short phrase instead. If cast again before finishing a LR, each casting after the first has a cumulative 25% chance of no answer."
+  },
+  "srd-commune-with-nature": {
+    "description": "You commune with nature spirits and learn about the surrounding area. Outdoors: area within 3 miles. In caves or other natural underground settings: rad. limited to 300 ft. Doesn't function where nature has been replaced by construction (e.g. castles, settlements).\n\nChoose 3 foll. facts about the spell's area:\n- Locations of settlements\n- Locations of portals to other planes of existence\n- Location of 1 CR 10+ creature (GM's choice) that is a Celestial, Elemental, Fey, Fiend, or Undead\n- Most prevalent kind of plant, mineral, or Beast (you choose which)\n- Locations of bodies of water"
+  },
+  "srd-comprehend-languages": {
+    "description": "For the dur., you understand the literal meaning of any language you hear or see signed. You also understand any written language you see, but must touch the surface the words are written on. Reading 1 page takes about 1 min. This spell doesn't decode symbols or secret messages."
+  },
+  "srd-compulsion": {
+    "description": "Each creature of your choice you can see within rng. must PASS a WIS save or be Charmed until the spell ends.\n\nFor the dur., you can take a BA to designate a horizontal direction. Each Charmed tgt. must, on its next TURN, use as much movement as possible to move that way by the safest route. After moving this way, a tgt. repeats the save, ending the spell on itself on a success."
+  },
+  "srd-cone-of-cold": {
+    "description": "Each creature in a 60-ft Cone from you makes a CON save, taking 8d8 COLD dmg on FAIL or ½ dmg on PASS. A creature killed by this spell becomes a frozen statue until it thaws.",
+    "higherLevels": "Dmg increases by 1d8 per slot level above 5."
+  },
+  "srd-confusion": {
+    "description": "Each creature in a 10-ft-rad. Sphere centered on a pt. you choose within rng. must succeed on a WIS save, or it can't take BA or R and must roll 1d10 at the start of each of its TURNs to determine its behavior for that TURN, per the table. 1d10 Behavior for the TURN: 2–6: the tgt. doesn't move or take A; 9–10: the tgt. chooses its behavior. At the end of each of its TURNs, an affected tgt. repeats the save, ending the spell on itself on a success.",
+    "higherLevels": "The Sphere's rad. increases by 5 ft for each slot level above 4."
+  },
+  "srd-conjure-animals": {
+    "description": "Conjure nature spirits as a Large pack of spectral, intangible animals in an unoccupied space you can see within range. The pack lasts for the duration. Choose its animal form, e.g. wolves, serpents, or birds.\n\nYou have adv. on STR saves while within 5 ft of the pack. When you move on your TURN, you can also move the pack ≤30 ft to an unoccupied space you can see.\n\nWhen the pack moves within 10 ft of a creature you can see, or a creature you can see enters a space within 10 ft of the pack or ends its TURN there, you can force that creature to make a DEX save. FAIL: 3d10 SLAS dmg. A creature makes this save only once per TURN.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 3."
+  },
+  "srd-conjure-celestial": {
+    "description": "Conjure a spirit as a 10-ft-rad., 40-ft-high Cyl. centered on a pt. ≤ rng. For each creature you can see in the Cyl., choose 1 light:\n\n- **Healing Light.** Tgt. regains HP = 4d12 + your spell mod.\n- **Searing Light.** Tgt. makes a DEX save, taking 6d12 RADI on FAIL or ½ dmg on PASS.\n\nUntil the spell ends, Bright Light fills the Cyl., and when you move on your TURN, you can also move the Cyl. ≤ 30 ft.\n\nWhenever the Cyl. moves into a creature's space you can see, and whenever a creature you can see enters the Cyl. or ends its TURN there, you can bathe it in 1 light. A creature can be affected only once per TURN.",
+    "higherLevels": "Healing and dmg increase by 1d12 per slot level above 7."
+  },
+  "srd-conjure-elemental": {
+    "description": "Conjure a Large intangible elemental spirit in an unoccupied space within rng. Choose element: air (LGTN), earth (THUN), fire (FIRE), or water (COLD). Spirit lasts dur.\n\nWhen a creature you can see enters the spirit's space or starts its TURN within 5 ft of it, and the spirit has no creature Restrained, you can force that creature to make a DEX save. FAIL: target takes 8d8 dmg of the spirit's type and has Restrained until the spell ends. The Restrained target repeats the save at the start of each of its TURNs. FAIL: takes 4d8 dmg of the spirit's type. PASS: not Restrained by the spirit.",
+    "higherLevels": "Damage increases by 1d8 for each slot level above 5."
+  },
+  "srd-conjure-fey": {
+    "description": "You conjure a Medium Feywild spirit in an unoccupied space you can see within rng. It lasts for the dur. and looks like a Fey creature of your choice. When it appears, you can make 1 melee SATK vs. a creature within 5 ft of it. Hit: PSYC dmg equal to 3d12 + your spell mod., and the tgt. has the Frightened cond. until SONT, with both you and the spirit as the source.\n\nAs a BA on your later turns, you can teleport the spirit to an unoccupied space you can see ≤30 ft of the space it left and make the ATK vs. a creature within 5 ft of it.",
+    "higherLevels": "The dmg increases by 1d12 for each slot level above 6."
+  },
+  "srd-conjure-minor-elementals": {
+    "description": "Conjure spirits flitting around you in a 15-ft EMAN for the dur. Until the spell ends, any ATK you make deals +2d8 dmg when you hit a creature in the EMAN. Choose ACID, COLD, FIRE, or LGTN when you make the ATK.\n\nAlso, the ground in the EMAN is Difficult Terrain for your enemies.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 4."
+  },
+  "srd-conjure-woodland-beings": {
+    "description": "Conjure nature spirits that flit around you in a 10-ft EMAN for the dur. Whenever the EMAN enters a creature's space you can see, or a creature you can see enters the EMAN or ends its turn there, you can force it to make a WIS save. On FAIL: 5d8 FORCE; on PASS: ½ dmg. A creature saves only once per turn.\n\nAlso, for the spell's dur, you can take the Disengage action as a BA.",
+    "higherLevels": "Dmg increases by 1d8 per slot level above 4."
+  },
+  "srd-contact-other-plane": {
+    "description": "You mentally contact a demigod, long-dead sage's spirit, or other knowledgeable extraplanar entity; this can break your mind. On casting, make a DC 15 INT save. PASS: ask the entity up to five questions; you must ask them before the spell ends; GM answers each with 1 word (e.g. \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" if unknown); if a 1-word answer would mislead, GM may give a short phrase instead. FAIL: take 6d6 PSYC dmg and have Incapacitated until you finish a LR; Greater Restoration cast on you ends this effect."
+  },
+  "srd-contagion": {
+    "description": "Your touch inflicts magical contagion. The target must succeed on a CON save or take 11d8 NECR and have the Poisoned cond. Choose one ability when you cast the spell; while Poisoned, the target has disadv. on saves with that ability.\n\nThe target repeats the save at the end of each of its turns until it gets 3 successes or failures. If 3 successes, the spell ends on the target. If 3 failures, the spell lasts 7 d on it.\n\nWhenever the Poisoned target receives an effect that would end the Poisoned cond., it must succeed on a CON save or the Poisoned cond. doesn't end on it."
+  },
+  "srd-contingency": {
+    "description": "Choose a spell of level 5 or lower that you can cast, has a CT of an A, and can target you. You cast that contingent spell as part of casting Contingency, expending slots for both, but it doesn't take effect. Instead, it takes effect when a trigger you describe when you cast the two spells occurs. The contingent spell takes effect immediately after the trigger occurs for the first time, whether you want it to or not, then Contingency ends. The contingent spell affects only you, even if it can normally target others. You can have only 1 Contingency at a time. If you cast this spell again, another Contingency on you ends. Contingency also ends on you if its M component is ever not on your person."
+  },
+  "srd-continual-flame": {
+    "description": "A flame springs from a touched obj. It casts Bright Light in a 20-ft rad. and Dim Light for an additional 20 ft. Looks like a regular flame but creates no heat and consumes no fuel. Can be covered or hidden but not smothered or quenched."
+  },
+  "srd-control-water": {
+    "description": "Until the spell ends, you control water in a chosen Cube ≤100 ft on a side, using 1 effect below. As a Magic action on later turns, you can repeat or change the effect.\n\n**Flood.** Standing water in the area rises ≤20 ft. In a large body of water, you instead create a 20-ft-tall wave that travels across the area and crashes. Huge or smaller vehicles in its path are carried across; those struck have a 25% chance of capsizing. The water stays elevated until the spell ends or you choose another effect. If a wave was produced, it repeats at the start of your next turn while Flood lasts.\n\n**Part Water.** You part the water, creating a trench across the area with walls of water on each side. It lasts until the spell ends or you choose another effect; the trench then fills over the next rnd. until the normal level returns.\n\n**Redirect Flow.** Flowing water in the area moves in a direction you choose, even over obstacles, up walls, or in unlikely directions. Beyond the area, it resumes its terrain-based flow. It continues until the spell ends or you choose another effect.\n\n**Whirlpool.** You create a whirlpool centered in the area, which must be ≥50 ft square and 25 ft deep. It lasts until you choose another effect or the spell ends. It is 5 ft wide at the base, up to 50 ft wide at the top, and 25 ft tall. Any creature in the water within 25 ft of it is pulled 10 ft toward it. A creature entering it for the first time on a TURN or ending its TURN there makes a STR save. FAIL: 2d8 BLUD. PASS: ½ dmg. A creature can swim away only if it first takes an A to pull away and succeeds on a STR (Athletics) check vs. your SSDC."
+  },
+  "srd-control-weather": {
+    "description": "Control weather within 5 miles for the dur. Must be outdoors; ends early if you go indoors. On casting, change current conditions (DM determines): precipitation, temperature, wind. New conditions take effect in 1d4 × 10 min; once active, you can change conditions again. When spell ends, weather gradually returns to normal. To change conditions, find a current condition on the table and move its stage 1 up or down. When changing wind, you can change its direction.\n\n| Stage | Precipitation | Temperature | Wind |\n|:---:|---|---|---|\n| **1** | Clear | Heat wave | Calm |\n| **2** | Light clouds | Hot | Moderate wind |\n| **3** | Overcast or ground fog | Warm | Strong wind |\n| **4** | Rain, hail, or snow | Cool | Gale |\n| **5** | Torrential rain, driving hail, or blizzard | Cold | Storm |\n| **6** | — | Freezing | — |"
+  },
+  "srd-counterspell": {
+    "description": "You try to interrupt a creature casting a spell. It makes a CON save. FAIL: the spell dissipates with no effect, and the A, BA, or R used to cast it is wasted. If cast with a slot, the slot isn't expended.\n\n**CT:** R, taken when you see a creature ≤60 ft of you casting a spell with V, S, or M components. **Rng.:** 60 ft. **Dur.:** inst."
+  },
+  "srd-create-food-and-water": {
+    "description": "Create 45 pounds of food and 30 gallons of fresh water on the ground or in containers within rng. The food is bland but nourishing, looks like a food of your choice, and the water is clean. Uneaten food spoils after 24 h."
+  },
+  "srd-create-or-destroy-water": {
+    "description": "Choose one:\n\n- **Create Water.** Create ≤10 gal of clean water in an open container in rng. Or water falls as rain in a 30-ft cube in rng, extinguishing exposed flames there.\n- **Destroy Water.** Destroy ≤10 gal of water in an open container in rng. Or destroy fog in a 30-ft cube in rng.",
+    "higherLevels": "Create or destroy 10 additional gal of water, or the cube's size increases by 5 ft, for each slot level above 1."
+  },
+  "srd-create-undead": {
+    "description": "Cast only at night. Choose ≤3 corpses of Medium or Small Humanoids in rng.; each becomes a Ghoul under your control (see \"Monsters\" for stat block).\n\nAs a BA on each of your turns, you can mentally command any creature you animated with this spell if it is within 120 ft of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to them). You decide what action the creature will take and where it will move on its next turn, or issue a general command, such as to guard a place. If you issue no commands, the creature takes the Dodge action and moves only to avoid harm. Once given an order, the creature continues to follow it until its task is complete.\n\nThe creature is under your control for 24 h, after which it stops obeying any command you've given it. To maintain control for another 24 h, you must cast this spell on the creature before the current 24-h period ends. This use reasserts your control over ≤3 creatures you animated with this spell rather than animating new ones.",
+    "higherLevels": "With a level 7 spell slot, you can animate or reassert control over 4 Ghouls. With a level 8 spell slot, you can animate or reassert control over 5 Ghouls or 2 Ghasts or Wights. With a level 9 spell slot, you can animate or reassert control over 6 Ghouls, 3 Ghasts or Wights, or 2 Mummies. See \"Monsters\" for these stat blocks."
+  },
+  "srd-creation": {
+    "description": "Pull shadow material from the Shadowfell to create an obj. within 30 ft. It must be vegetable matter (soft goods, rope, wood, etc.) or mineral matter (stone, crystal, metal, etc.), ≤ a 5-ft Cube, and of a form/material you have seen. Dur. depends on material; if multiple, use shortest. Using the obj. as another spell's M causes that spell to fail.\n\n| Material | Duration |\n|---|---|\n| Vegetable matter | 24 h |\n| Stone or crystal | 12 h |\n| Precious metals | 1 h |\n| Gems | 10 min |\n| Adamantine or mithral | 1 min |",
+    "higherLevels": "The Cube increases by 5 ft for each slot level above 5."
+  },
+  "srd-cure-wounds": {
+    "description": "A creature you touch regains HP equal to 2d8 + your spell mod.",
+    "higherLevels": "The healing increases by 2d8 for each slot level above 1."
+  },
+  "srd-dancing-lights": {
+    "description": "Create ≤4 torch-size lights in range as torches, lanterns, or glowing orbs hovering for dur. Or combine the 4 into 1 glowing Medium vaguely humanlike form. Either way, each light sheds Dim Light in a 10-ft rad. As a BA, move lights ≤60 ft to a space in range. A light must be within 20 ft of another light from this spell; a light vanishes if it exceeds the spell's rng."
+  },
+  "srd-darkness": {
+    "description": "Magical Darkness spreads from a point within range, filling a 15-ft-rad. Sphere for the dur. Darkvision can't see through it; nonmagical light can't illuminate it.\n\nAlternatively, cast on an obj. not worn or carried, creating a 15-ft EMAN from it. Opaque covering (e.g., bowl or helm) blocks the Darkness.\n\nIf this area overlaps Bright or Dim Light from a spell of lvl 2 or lower, that spell is dispelled."
+  },
+  "srd-darkvision": {
+    "description": "Touch a willing creature. For the duration, it has Darkvision out to 150 ft."
+  },
+  "srd-daylight": {
+    "description": "For the dur., sunlight spreads from a point within rng., filling a 60-ft-rad. sphere. Its area is Bright Light and sheds Dim Light for an additional 60 ft.\n\nAlternatively, cast on an obj. not being worn or carried; sunlight fills a 60-ft EMAN from that obj. Covering the obj. with something opaque (e.g. a bowl or helm) blocks the sunlight.\n\nIf any of this spell's area overlaps an area of Darkness created by a spell of level 3 or lower, that spell is dispelled."
+  },
+  "srd-death-ward": {
+    "description": "Touch a creature. The first time the tgt. would drop to 0 HP before the spell ends, it instead drops to 1 HP, and the spell ends. If still in effect when the tgt. is subjected to an effect that would kill it instantly without dealing dmg, that effect is negated vs. the tgt., and the spell ends."
+  },
+  "srd-delayed-blast-fireball": {
+    "description": "A yellow beam flashes from you and condenses at a chosen point in rng. as a glowing bead for the dur. When the spell ends, the bead explodes: each creature in a 20-ft-rad. Sphere centered there makes a DEX save, taking FIRE dmg equal to the accumulated total on FAIL or ½ on PASS.\n\nBase dmg is 12d6, increasing by 1d6 each time your TURN ends and the spell hasn't ended.\n\nIf a creature touches the bead before the spell ends, it makes a DEX save. FAIL: spell ends and bead explodes. PASS: it can throw the bead ≤40 ft; if the bead enters a creature's space or hits a solid obj., the spell ends and the bead explodes.\n\nWhen the bead explodes, flammable obj. in the explosion not worn or carried start burning.",
+    "higherLevels": "Base dmg increases by 1d6 for each slot level above 7."
+  },
+  "srd-demiplane": {
+    "description": "You create a shadowy Medium door on a flat solid surface you can see within range. It can be opened and closed and leads to a demiplane: an empty room 30 ft in each dimension, made of wood or stone (your choice).\n\nWhen the spell ends, the door vanishes, and any objects inside remain. Any creatures inside also remain unless they opt to be shunted through the door as it vanishes, landing Prone in the unoccupied spaces closest to the door's former space.\n\nEach casting, you can create a new demiplane or connect the door to a demiplane you created with a previous casting. If you know the nature and contents of a demiplane created by another creature's casting of this spell, you can connect the door to that demiplane instead."
+  },
+  "srd-detect-evil-and-good": {
+    "description": "For the duration, you sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 ft. You also sense whether Hallow is active there and, if so, where.\n\nBlocked by 1 ft of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
+  },
+  "srd-detect-magic": {
+    "description": "For the duration, you sense magical effects within 30 ft. As a Magic action, you can see a faint aura around any visible creature or obj. in the area that bears the magic; if a spell created it, you learn its school. Blocked by 1 ft of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
+  },
+  "srd-detect-poison-and-disease": {
+    "description": "For the duration, you sense the location and kind of poisons, poisonous or venomous creatures, and magical contagions within 30 ft of yourself. The spell is blocked by 1 ft of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
+  },
+  "srd-detect-thoughts": {
+    "description": "Activate one effect below. Until the spell ends, you can activate either effect as a Magic action on later turns. The spell is blocked by 1 ft of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.\n\n**Sense Thoughts.** You sense thoughts within 30 ft of yourself from creatures that know languages or are telepathic. You don't read them, but know a thinking creature is present.\n\n**Read Thoughts.** Target 1 creature you can see within 30 ft of yourself, or 1 creature within 30 ft that you detected with Sense Thoughts. You learn what is most on the target's mind now. If it knows no languages and isn't telepathic, you learn nothing.\n\nAs a Magic action on your next turn, you can probe deeper. The target makes a WIS save. FAIL: you discern its reasoning, emotions, and something looming large in its mind (e.g. a worry, love, or hate). PASS: the spell ends. Either way, the target knows you are probing, and until you shift attention away, it can take an action on its turn to make an INT (Arcana) check vs. your SSDC, ending the spell on a success."
+  },
+  "srd-dimension-door": {
+    "description": "Teleport to a location within rng. You arrive at the exact spot desired: a place you can see, visualize, or describe by distance and direction (e.g., \"200 ft straight downward\" or \"300 ft upward to the northwest at a 45-degree angle\").\n\nYou can also teleport 1 willing creature within 5 ft of you when you teleport; it arrives in a space ≤5 ft of your destination space.\n\nIf you, the other creature, or both would arrive in a space occupied by a creature or completely filled by one or more objects, you and any creature traveling with you each take 4d6 FORCE dmg, and the teleportation fails."
+  },
+  "srd-disguise-self": {
+    "description": "You make yourself—incl. clothing, armor, weapons, and other belongings on your person—look different until the spell ends. You can seem 1 ft shorter or taller and appear heavier or lighter. You must adopt a form with the same basic limb arrangement as yours. Otherwise, the illusion's extent is up to you.\n\nThe changes fail under physical inspection. E.g., if you add a hat, objects pass through it and touching it feels like nothing.\n\nTo discern you are disguised, a creature must take the Study action to inspect your appearance and succeed on an INT (Investigation) check vs. your SSDC."
+  },
+  "srd-disintegrate": {
+    "description": "A green ray strikes a visible tgt. within 60 ft: a creature, a nonmagical obj., or a magical force creation (e.g. Wall of Force).\n\nA creature tgt. makes a DEX save. FAIL: 10d6 + 40 FORCE dmg. If reduced to 0 HP, it and all nonmagical gear it wears/carries turn to gray dust; it can be revived only by True Resurrection or Wish.\n\nAutomatically disintegrates a Large or smaller nonmagical obj. or magical force creation. If Huge or larger, disintegrates a 10-ft cube portion of it.",
+    "higherLevels": "Dmg +3d6 per slot level above 6."
+  },
+  "srd-dispel-evil-and-good": {
+    "description": "For the dur., Celestials, Elementals, Fey, Fiends, and Undead have disadv. on ATKs vs. you. You can end the spell early using either special function:\n\n**Break Enchantment.** As a Magic A, touch a creature possessed by or Charmed or Frightened by ≥1 creatures of the above types. The tgt. is no longer possessed, Charmed, or Frightened by such creatures.\n\n**Dismissal.** As a Magic A, tgt. 1 creature you can see ≤5 ft of you that has one of the above creature types. The tgt. must PASS a CHA save or be sent back to its home plane if not already there. If not on their home plane, Undead are sent to the Shadowfell, and Fey to the Feywild."
+  },
+  "srd-dispel-magic": {
+    "description": "Choose 1 creature, obj., or magical effect within rng. Any ongoing spell of level 3 or lower on the target ends. For each ongoing spell of level 4 or higher on the target, make an ability check using your spellcasting ability (DC 10 plus that spell's level). PASS: the spell ends.",
+    "higherLevels": "You automatically end a spell on the target if the spell's level ≤ the level of the slot used."
+  },
+  "srd-dissonant-whispers": {
+    "description": "Choose 1 creature you can see within rng. Tgt makes a WIS save. FAIL: 3d6 PSYC dmg and it must immediately use its R, if available, to move as far from you as it can by the safest route. PASS: ½ dmg only.",
+    "higherLevels": "Dmg +1d6 per slot level above 1."
+  },
+  "srd-divination": {
+    "description": "You contact a god or a god's servants and ask 1 question about a specific goal, event, or activity occurring within 7 d. The GM gives a truthful reply, possibly a short phrase or cryptic rhyme. The spell doesn't account for circumstances that could change the answer, such as other spells.\n\nIf you cast this spell more than once before finishing a LR, each casting after the first has a cumulative 25% chance of getting no answer."
+  },
+  "srd-divine-favor": {
+    "description": "Until the spell ends, your weapon attacks deal an extra 1d4 RADI dmg on a hit."
+  },
+  "srd-divine-smite": {
+    "description": "Immediately after hitting a tgt. with a Melee weapon or Unarmed Strike, the tgt. takes an extra 2d8 RADI dmg from the ATK. This dmg increases by 1d8 if the tgt. is a Fiend or Undead.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 1."
+  },
+  "srd-divine-word": {
+    "description": "Utter a word of Upper Planes power. Each creature of your choice in range makes a CHA save. FAIL: a tgt with ≤50 HP suffers an effect by its current HP (see table). A Celestial, Elemental, Fey, or Fiend tgt that FAILs is forced back to its plane of origin (if not already there) and can't return to the current plane for 24 h by any means short of a *Wish* spell, regardless of HP.\n\n| HP | Effect |\n|---|---|\n| 0-20 | Tgt dies. |\n| 21-30 | Tgt has Blinded, Deafened, and Stunned for 1 h. |\n| 31-40 | Tgt has Blinded and Deafened for 10 min. |\n| 41-50 | Tgt has Deafened for 1 min. |"
+  },
+  "srd-dominate-beast": {
+    "description": "One Beast you can see within range must succeed on a WIS save or be Charmed for the dur. The tgt has adv. on the save if you or your allies are fighting it. Whenever the tgt takes dmg, it repeats the save, ending the spell on itself on a success.\n\nYou have a telepathic link with the Charmed tgt while both of you are on the same plane of existence. On your turn, you can use this link to issue commands to the tgt (no A required), such as \"Attack that creature,\" \"Move over there,\" or \"Fetch that object.\" The tgt does its best to obey on its turn. If it completes an order and doesn't receive further direction from you, it acts and moves as it likes, focusing on protecting itself.\n\nYou can command the tgt to take a R but must take your own R to do so.",
+    "higherLevels": "Your Conc. can last longer with a slot of level 5 (≤10 min), 6 (≤1 h), or 7+ (≤8 h)."
+  },
+  "srd-dominate-monster": {
+    "description": "One creature you can see within 60 ft must make a WIS save or be Charmed for the dur. The tgt has adv. on the save if you or your allies are fighting it. Whenever the tgt takes dmg, it repeats the save, ending the spell on itself on a success.\n\nWhile you and the Charmed tgt are on the same plane of existence, you have a telepathic link with it. On your TURN, you can use this link to issue commands to the tgt (no A required), such as \"Attack that creature,\" \"Move over there,\" or \"Fetch that obj.\" The tgt does its best to obey on its TURN. If it completes an order and receives no further direction from you, it acts and moves as it likes, focusing on protecting itself.\n\nYou can command the tgt to take a R, but you must take your own R to do so.",
+    "higherLevels": "A level 9 spell slot extends Conc. to up to 8 h."
+  },
+  "srd-dominate-person": {
+    "description": "1 Humanoid you can see within rng. must PASS a WIS save or be Charmed for the dur. The tgt. has adv. on the save if you or your allies are fighting it. Whenever the tgt. takes dmg, it repeats the save, ending the spell on itself on a PASS.\n\nYou have a telepathic link with the Charmed tgt. while both of you are on the same plane of existence. On your TURN, you can use this link to issue commands to the tgt. (no A required), such as \"Attack that creature,\" \"Move over there,\" or \"Fetch that obj.\" The tgt. does its best to obey on its TURN. If it completes an order and doesn't receive further direction from you, it acts and moves as it likes, focusing on protecting itself.\n\nYou can command the tgt. to take a R but must take your own R to do so.",
+    "higherLevels": "Using a Higher-Level Spell Slot. Your Conc. can last longer with a slot of level 6 (≤10 min), 7 (≤1 h), or 8+ (≤8 h)."
+  },
+  "srd-dragons-breath": {
+    "description": "Touch 1 willing creature and choose Acid, Cold, Fire, Lightning, or Poison. Until the spell ends, the target can take a Magic action to exhale a 15-ft Cone. Each creature in the Cone makes a DEX save. FAIL: 3d6 dmg of the chosen type. PASS: ½ dmg.",
+    "higherLevels": "Dmg increases by 1d6 per spell slot level above 2."
+  },
+  "srd-dream": {
+    "description": "Target a creature you know on the same plane. You or a willing creature you touch enters a trance as a dream messenger; while trancing, the messenger is Incapacitated and has SPD 0.\n\nIf the target is asleep, the messenger appears in its dreams and can converse with it while it remains asleep for the dur. The messenger can shape the dream's environment (landscapes, objects, other images), can emerge from the trance at any time (ending the spell), and the target recalls the dream perfectly upon waking.\n\nIf the target is awake when cast, the messenger knows and can either end the trance (and spell) or wait for the target to sleep, then enter its dreams.\n\nYou can make the messenger terrifying: it delivers a message of ≤10 words, then the target makes a WIS save. FAIL: the target gains no benefit from its rest and takes 3d6 PSYC dmg when it wakes."
+  },
+  "srd-druidcraft": {
+    "description": "Whisper to nature spirits to create 1 effect in range:\n\n- **Weather Sensor.** A Tiny, harmless sensory effect predicts the weather at your location for the next 24 h (e.g., golden orb for clear skies, cloud for rain, snowflakes for snow). Lasts 1 rnd.\n- **Bloom.** Instantly make a flower blossom, a seed pod open, or a leaf bud bloom.\n- **Sensory Effect.** A harmless sensory effect (e.g., falling leaves, spectral dancing fairies, gentle breeze, animal sound, faint skunk odor). Must fit in a 5-ft Cube.\n- **Fire Play.** Light or snuff out a candle, torch, or campfire."
+  },
+  "srd-earthquake": {
+    "description": "Choose a visible pt. on the ground within rng. For the dur., an intense tremor rips through a 100-ft-rad. circle centered there; that ground is Difficult Terrain.\n\nWhen you cast the spell and at the end of each of your TURNs for the dur., each creature on the ground in the area makes a DEX save. FAIL: creature has Prone and its Conc. is broken. You can also cause the foll. effects.\n\n**Fissures.** At the end of the TURN you cast it, 1d6 fissures open in the area. You choose locations, which can't be under structures. Each fissure is 1d10 × 10 ft deep and 10 ft wide and extends from 1 edge of the area to another. A creature in the same space as a fissure must succeed on a DEX save or fall in. A creature that passes moves with the fissure's edge as it opens.\n\n**Structures.** The tremor deals 50 BLUD dmg to any structure in contact with the ground in the area when you cast the spell and at the end of each of your TURNs until it ends. A structure reduced to 0 HP collapses.\n\nA creature within a distance from a collapsing structure ≤ ½ the structure's height makes a DEX save. FAIL: 12d6 BLUD dmg, Prone, and buried in rubble; escaping requires a DC 20 STR (Athletics) check as an A. PASS: ½ dmg only."
+  },
+  "srd-eldritch-blast": {
+    "description": "Hurl a beam of crackling energy. Make a ranged SATK vs. 1 creature or object in rng. On a hit, tgt. takes 1d10 FORCE.\n\n**CTP+.** At lvl 5, the spell creates 2 beams; 3 at lvl 11; 4 at lvl 17. Direct beams at the same or different tgts. Make a separate ATK for each beam."
+  },
+  "srd-elementalism": {
+    "description": "You control the elements, creating 1 of the foll. effects within rng.:\n\n- **Beckon Air.** Create a breeze in a 5-ft Cube strong enough to ripple cloth, stir dust, rustle leaves, and close open doors and shutters. Doors/shutters held open by someone/something are unaffected.\n- **Beckon Earth.** Create a thin shroud of dust or sand covering surfaces in a 5-ft-square area, or cause a single word in your handwriting to appear in dirt or sand.\n- **Beckon Fire.** Create a thin cloud of harmless embers and colored, scented smoke in a 5-ft Cube. Choose color and scent; embers can light candles, torches, or lamps in the area. Scent lingers 1 min.\n- **Beckon Water.** Create a spray of cool mist that lightly dampens creatures and obj. in a 5-ft Cube. Alternatively, create 1 cup of clean water in an open container or on a surface; it evaporates in 1 min.\n- **Sculpt Element.** Cause dirt, sand, fire, smoke, mist, or water fitting in a 1-ft Cube to assume a crude shape (such as a creature) for 1 h."
+  },
+  "srd-enhance-ability": {
+    "description": "Touch a creature and choose STR, DEX, INT, WIS, or CHA. For the dur., the tgt. has adv. on ability checks using the chosen ability.",
+    "higherLevels": "Target 1 additional creature per slot level above 2. Choose a different ability for each tgt."
+  },
+  "srd-enlarge-reduce": {
+    "description": "For the dur., enlarge or reduce a creature or obj. you can see within rng. (see below). A targeted obj. must be neither worn nor carried. An unwilling creature can make a CON save; PASS: no effect.\n\nEverything a targeted creature wears and carries changes size with it. Dropped items return to normal size at once. A thrown weapon or ammunition returns to normal size immediately after it hits or misses.\n\n**Enlarge.** The tgt.'s size increases by one category (e.g., Medium to Large). It has adv. on STR checks and STR saves. Its attacks with enlarged weapons or Unarmed Strikes deal an extra 1d4 dmg on a hit.\n\n**Reduce.** The tgt.'s size decreases by one category (e.g., Medium to Small). It has disadv. on STR checks and STR saves. Its attacks with reduced weapons or Unarmed Strikes deal 1d4 less dmg on a hit (can't reduce dmg below 1)."
+  },
+  "srd-ensnaring-strike": {
+    "description": "Immediately after hitting a creature with a weapon, grasping vines appear on it; it makes a STR save. Large or larger creatures have adv. on this save. FAIL: tgt has Restrained until the spell ends. PASS: vines shrivel and spell ends.\n\nWhile Restrained, the tgt takes 1d6 PIER dmg at the start of each of its turns. The tgt or a creature within reach of it can take an action to make a STR (Athletics) check vs. your SSDC. On a success, the spell ends.",
+    "higherLevels": "The damage increases by 1d6 for each slot level above 1."
+  },
+  "srd-entangle": {
+    "description": "Grasping plants sprout in a 20-ft square within rng. for dur. (up to 1 min), making the ground Difficult Terrain; they vanish when the spell ends. Each creature other than you in the area at casting must succeed on a STR save or be Restrained until the spell ends. A Restrained creature can use an A to make a STR (Athletics) check vs. your SSDC; on a success it frees itself and is no longer Restrained."
+  },
+  "srd-enthrall": {
+    "description": "Choose creatures you can see within rng.; each makes a WIS save. Any creature you or your companions are fighting automatically succeeds. FAIL: tgt. takes a −10 penalty to WIS (Perception) checks and Passive Perception until the spell ends."
+  },
+  "srd-etherealness": {
+    "description": "You enter the Border Ethereal, overlapping your current plane, for the dur. You can move in any direction; moving up or down costs an extra foot per foot. You can perceive the plane you left (gray) but not beyond 60 ft.\n\nWhile there, you affect and are affected only by creatures, objects, and effects on that plane. Creatures not on the Ethereal Plane can't perceive or interact with you unless a feature allows it.\n\nWhen the spell ends, you return to the plane you left at the spot matching your Border Ethereal space. If that space is occupied, you are shunted to the nearest unoccupied space and take Force dmg equal to twice the feet moved.\n\nThe spell ends instantly if cast while on the Ethereal Plane or a plane that doesn't border it (e.g., an Outer Plane).",
+    "higherLevels": "Using a Higher-Level Spell Slot: You can target ≤3 willing creatures (incl. yourself) for each slot level above 7. They must be within 10 ft of you when cast."
+  },
+  "srd-expeditious-retreat": {
+    "description": "You take the Dash action; until the spell ends, you can take it again as a BA."
+  },
+  "srd-eyebite": {
+    "description": "Choose one creature you can see within 60 ft. It makes a WIS save or suffers your chosen effect for the duration. On each of your turns while the spell lasts, you can take a Magic action to target another creature. You can't target a creature again once it saves against this casting.\n\n- **Asleep:** Unconscious until it takes damage or another creature uses an action to shake it awake.\n- **Panicked:** Frightened. Each turn it must Dash and flee by the safest, shortest route. This ends once it reaches a space at least 60 ft from you where it can't see you.\n- **Sickened:** Poisoned."
+  },
+  "srd-fabricate": {
+    "description": "Convert raw materials in rng. into products of the same material. Choose raw materials you can see within rng. With sufficient material, fabricate a Large or smaller obj. contained within a 10-ft Cube or ≤8 connected 5-ft Cubes. If working with metal, stone, or another mineral substance, the obj. can be no larger than Medium (contained within a 5-ft Cube). Object quality is based on the raw material quality. Creatures and magic items cannot be created. You cannot create items requiring a high degree of skill (e.g. weapons and armor) unless you have proficiency with the type of Artisan's Tools used to craft them."
+  },
+  "srd-faerie-fire": {
+    "description": "Objects in a 20-ft Cube within rng. are outlined in blue, green, or violet light (your choice). Each creature in the Cube is also outlined if it FAILs a DEX save. For the dur., objects and affected creatures shed Dim Light in a 10-ft rad. and can't benefit from the Invisible cond.\n\nATK vs. an affected creature or object have adv. if the attacker can see it."
+  },
+  "srd-faithful-hound": {
+    "description": "Conjure a phantom watchdog in an unoccupied space you can see within range. It lasts for the dur. or until you and it are >300 ft apart.\n\nOnly you can see the hound; it is intangible and invulnerable. When a Small or larger creature comes within 30 ft of it without first speaking a password you specify when casting, the hound barks loudly. The hound has Truesight with a range of 30 ft.\n\nAt the start of each of your turns, the hound attempts to bite one enemy within 5 ft of it. That enemy must succeed on a DEX save or take 4d8 FORCE dmg.\n\nOn your later turns, you can take a Magic action to move the hound ≤30 ft."
+  },
+  "srd-false-life": {
+    "description": "Gain 2d4 + 4 Temporary HP.",
+    "higherLevels": "Gain 5 additional Temporary HP per slot level above 1."
+  },
+  "srd-fear": {
+    "description": "Each creature in a 30-ft Cone must succeed on a WIS save or drop whatever it is holding and gain the Frightened cond. for the dur.\n\nA Frightened creature takes the Dash action and moves away from you by the safest route on each of its turns unless there is nowhere to move. If it ends its turn where it lacks line of sight to you, it makes a WIS save; PASS ends the spell on that creature."
+  },
+  "srd-feather-fall": {
+    "description": "Choose ≤5 falling creatures in rng. Their descent slows to 60 ft per rnd. until the spell ends. If a creature lands before then, it takes no fall dmg and the spell ends for it.\n\n*CT:* R, taken when you or a creature you can see within 60 ft of you falls."
+  },
+  "srd-find-familiar": {
+    "description": "You gain a familiar, a spirit in an animal form you choose: Bat, Cat, Frog, Hawk, Lizard, Octopus, Owl, Rat, Raven, Spider, Weasel, or another Beast of CR 0. It appears in an unoccupied space within rng. and has the chosen form's statistics, but is a Celestial, Fey, or Fiend (your choice) instead of a Beast. It acts independently but obeys your commands.\n\n**Telepathic Connection.** While it is ≤100 ft from you, you can communicate telepathically. As a BA, you can see through its eyes and hear what it hears until SONT, gaining its special senses. When you cast a spell with rng. touch, your familiar can deliver the touch if ≤100 ft from you; it must take a R to do so when you cast the spell.\n\n**Combat.** The familiar is an ally to you and your allies. It rolls its own INIT and acts on its own TURN. It can't attack but can take other actions normally.\n\n**Disappearance.** At 0 HP, the familiar disappears and reappears when you cast this spell again. As a Magic A, you can temporarily dismiss it to a pocket dimension or dismiss it forever. As a Magic A while it is temporarily dismissed, you can cause it to reappear in an unoccupied space ≤30 ft from you. When it drops to 0 HP or enters the pocket dimension, it leaves behind anything it was wearing or carrying.\n\n**One Familiar Only.** You can't have more than 1 familiar at a time. If you cast this spell while you have one, it instead adopts a new eligible form."
+  },
+  "srd-find-steed": {
+    "description": "Summon an otherworldly being that appears as a loyal steed in an unoccupied space of your choice within range. It uses the Otherworldly Steed stat block. An existing steed from this spell is replaced.\n\nThe steed resembles a Large rideable animal of your choice (e.g., horse, camel, dire wolf, elk). Choose its creature type each casting—Celestial, Fey, or Fiend—which determines traits in the stat block.\n\n**Combat.** The steed is an ally to you and your allies. It shares your INIT count and functions as a controlled mount while you ride it. If you are Incapacitated, it acts immediately after your turn independently, focusing on protecting you.\n\n**Disappearance.** The steed disappears at 0 HP or if you die, leaving behind anything it wore or carried. If you cast this spell again, choose whether to summon the disappeared steed or a different one.\n\n#### Otherworldly Steed\n**Large Celestial, Fey, or Fiend (Your Choice), Neutral**\n\n- **AC** 10 + 1 per spell level\n- **HP** 5 + 10 per spell level (Hit Dice [d10s] equal to spell's level)\n- **SPD** 60 ft., Fly 60 ft. (requires level 4+ spell)\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| 18 (+4) | 12 (+1) | 14 (+2) | 6 (−2) | 12 (+1) | 8 (−1) |\n\nSaves: STR +4, DEX +1, CON +2, INT −2, WIS +1, CHA −1. Senses Passive Perception 11. Languages Telepathy 1 mile (works only with you). CR None (XP 0; PB equals your PB).\n\n**Life Bond.** When you regain HP from a level 1+ spell, the steed regains the same HP if you're within 5 ft of it.\n\n**Actions**\n\n- **Otherworldly Slam.** Melee attack roll: bonus equals your spell attack mod., reach 5 ft. Hit: 1d8 + spell's level RADI (Celestial), PSYC (Fey), or NECR (Fiend) damage.\n\n**Bonus Actions**\n\n- **Fell Glare (Fiend Only; Recharges after a LR).** WIS save: DC equals your SSDC, one creature ≤60 ft the steed can see. FAIL: Frightened until the end of your next turn.\n- **Fey Step (Fey Only; Recharges after a LR).** The steed and its rider teleport to an unoccupied space you choose within 60 ft of the steed.\n- **Healing Touch (Celestial Only; Recharges after a LR).** One creature ≤5 ft of the steed regains 2d8 + spell's level HP.",
+    "higherLevels": "Use the slot's level as the spell's level in the stat block."
+  },
+  "srd-find-the-path": {
+    "description": "You magically sense the most direct physical route to a named location you are familiar with. The spell fails if the destination is on another plane, moving (e.g., a mobile fortress), or unspecific (e.g., \"a green dragon's lair\"). For the dur., while on the same plane as the destination, you know its distance and direction. When facing path choices en route, you know the most direct path."
+  },
+  "srd-find-traps": {
+    "description": "You sense any trap in rng. within line of sight. A trap incl. any obj. or mechanism created to cause dmg or other danger (e.g. Alarm, Glyph of Warding, mechanical pit trap), but not natural weaknesses, unstable ceilings, or hidden sinkholes.\n\nYou learn a trap is present but not its location; you do learn the general nature of the danger."
+  },
+  "srd-finger-of-death": {
+    "description": "You hurl negative energy at a creature you can see within range. It makes a CON save, taking 7d8 + 30 NECR dmg on FAIL or ½ dmg on PASS. A Humanoid killed by this spell rises at the start of your next TURN as a Zombie that follows your verbal orders."
+  },
+  "srd-fire-bolt": {
+    "description": "Hurl a mote of fire at a creature or obj. within rng. Make a ranged SATK vs. the tgt. On a hit, the tgt takes 1d10 FIRE dmg. A flammable obj. hit starts burning if not worn or carried.\n\n**CTP+.** Dmg increases by 1d10 at lvl 5 (2d10), 11 (3d10), and 17 (4d10)."
+  },
+  "srd-fire-shield": {
+    "description": "Wispy flames wreathe your body for the dur., shedding Bright Light in a 10-ft rad. and Dim Light for an additional 10 ft. Choose a warm or chill shield. Warm grants RES to COLD; chill grants RES to FIRE. Whenever a creature ≤5 ft from you hits you with a melee ATK, the shield erupts: attacker takes 2d8 FIRE (warm) or 2d8 COLD (chill)."
+  },
+  "srd-fire-storm": {
+    "description": "A fire storm appears in rng. Its AoE is ≤ ten 10-ft Cubes arranged as you like; each Cube must be contiguous with ≥ 1 other Cube. Each creature in the area makes a DEX save, taking 7d10 FIRE dmg FAIL or ½ dmg PASS. Flammable obj. in the area not worn or carried start burning."
+  },
   "srd-fireball": {
     "description": "A streak flashes from you to a chosen point within rng. and bursts into a fiery explosion. Each creature in a 20-ft rad. sphere centered there makes a DEX save, taking 8d6 FIRE dmg FAIL, or ½ dmg PASS. Flammable obj. in the area not worn or carried ignite.",
     "higherLevels": "Dmg increases by 1d6 per slot level above 3."
+  },
+  "srd-flame-blade": {
+    "description": "Evoke a fiery scimitar-like blade in your free hand for the dur. If released, it vanishes; you can re-evoke it as a BA.\n\nAs a Magic action, make a melee SATK with the blade. Hit: FIRE equal to 3d6 + your spellcasting ability mod.\n\nThe blade sheds Bright Light in a 10-ft rad. and Dim Light for an additional 10 ft.",
+    "higherLevels": "Dmg increases by 1d6 per slot level above 2."
+  },
+  "srd-flame-strike": {
+    "description": "Fire descends in a 10-ft-radius, 40-ft-high Cylinder centered on a point within range. Each creature inside makes a DEX save: 5d6 Fire + 5d6 Radiant damage on a failure, half on a success.",
+    "higherLevels": "Fire and Radiant damage each increase by 1d6 per slot level above 5."
+  },
+  "srd-flaming-sphere": {
+    "description": "Create a 5-ft-dia sphere of fire in an unoccupied space on the ground within rng.; lasts for the dur. A creature ending its TURN within 5 ft of the sphere makes a DEX save, taking 2d6 FIRE on FAIL or ½ dmg on PASS.\n\nAs a BA, move the sphere ≤30 ft, rolling it along the ground. If moved into a creature's space, that creature makes the save vs. the sphere, and the sphere stops moving for the TURN.\n\nWhen moving it, you can direct it over barriers ≤5 ft tall and jump it across pits ≤10 ft wide. Flammable obj. not worn or carried start burning if touched by the sphere. It sheds Bright Light in a 20-ft rad. and Dim Light for an additional 20 ft.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 2."
+  },
+  "srd-flesh-to-stone": {
+    "description": "Attempt to turn 1 creature you can see within rng. into stone. Target makes CON save. FAIL: Restrained for dur. PASS: SPD 0 until SONT. Constructs auto-succeed.\n\nA Restrained target repeats the CON save at the end of each of its TURNs. 3 successful saves end the spell; 3 failures turn it to stone (Petrified for dur). Successes and failures needn't be consecutive; track both until 3 of a kind.\n\nIf you maintain Conc. for the entire possible dur., target is Petrified until ended by *Greater Restoration* or similar magic."
+  },
+  "srd-floating-disk": {
+    "description": "Create a horizontal, circular plane of force, 3 ft dia. and 1 inch thick, floating 3 ft above ground in an unoccupied space you can see within rng. Dur. 1 h; holds ≤500 pounds. If more weight is placed on it, the spell ends and everything on it falls. The disk is immobile while you are within 20 ft of it. If you move >20 ft away, it follows to remain within 20 ft of you. It can move across uneven terrain, stairs, slopes, etc., but can't cross an elevation change of ≥10 ft (e.g., can't cross a 10-ft-deep pit or leave such a pit if created at the bottom). If you move >100 ft from the disk (typically because it can't move around an obstacle to follow you), the spell ends."
+  },
+  "srd-fly": {
+    "description": "Touch a willing creature. For the dur., the tgt. gains a Fly SPD of 60 ft and can hover. When the spell ends, the tgt. falls if still aloft unless it can stop the fall.",
+    "higherLevels": "Target 1 additional creature for each slot level above 3."
+  },
+  "srd-fog-cloud": {
+    "description": "Create a 20-ft-rad. Sphere of fog centered on a pt. within rng. The Sphere is Heavily Obscured. It lasts for the dur. or until a strong wind (e.g. Gust of Wind) disperses it.",
+    "higherLevels": "The fog's rad. increases by 20 ft for each slot level above 1."
+  },
+  "srd-forbiddance": {
+    "description": "Create a ward vs. magical travel protecting up to 40,000 square feet of floor space up to 30 ft above the floor. For the dur., creatures can't teleport into the area or use portals (e.g., Gate) to enter it. The area is proofed vs. planar travel, preventing access via the Astral Plane, Ethereal Plane, Feywild, Shadowfell, or Plane Shift.\n\nChoose one or more of these types when cast: Aberrations, Celestials, Elementals, Fey, Fiends, Undead. A creature of a chosen type entering the area for the first time on a TURN or ending its TURN there takes 5d10 RADI or NECR dmg (your choice when cast).\n\nYou can designate a password when cast. A creature that speaks it as it enters the area takes no dmg from the spell.\n\nThe area can't overlap another Forbiddance's area. If cast every day for 30 d in the same location, it lasts until dispelled, and M components are consumed on the last casting."
+  },
+  "srd-forcecage": {
+    "description": "An immobile, Invisible, Cube-shaped prison of magical force springs up around an area you choose within rng. Choose cage or solid box.\n\n- **Cage:** ≤20 ft on a side, bars 1/2-inch dia. spaced 1/2 inch apart.\n- **Box:** ≤10 ft on a side, a solid barrier; no matter passes through, and spells can't be cast into or out from the area.\n\nWhen cast, any creature completely inside the area is trapped. Creatures only partly within, or too large to fit, are pushed from the center until completely outside.\n\nA creature inside can't leave by nonmagical means. To exit via teleportation or interplanar travel, it must first make a CHA save. PASS: it can use that magic to exit. FAIL: it doesn't exit and wastes the spell or effect. The cage extends into the Ethereal Plane, blocking ethereal travel. Can't be dispelled by Dispel Magic."
+  },
+  "srd-foresight": {
+    "description": "Touch a willing creature. For 8 h, it has adv. on d20 tests, and others have disadv. on ATK vs. it. Ends early if cast again."
+  },
+  "srd-freedom-of-movement": {
+    "description": "Touch a willing creature. For the duration, Difficult Terrain doesn't affect its movement, and spells or magical effects can't reduce its SPD or cause the Paralyzed or Restrained conditions. It also has a Swim SPD equal to its SPD. Additionally, it can spend 5 ft of movement to automatically escape nonmagical restraints (e.g. manacles or a Grappled condition).",
+    "higherLevels": "You can target 1 additional creature for each spell slot level above 4."
+  },
+  "srd-freezing-sphere": {
+    "description": "A frigid globe streaks from you to a pt. of your choice within rng., where it explodes in a 60-ft-radius Sphere. Each creature in that area makes a CON save, taking 10d6 COLD on FAIL or ½ as much dmg on PASS.\n\nIf the globe strikes a body of water, it freezes the water to a depth of 6 inches over an area 30 ft square. This ice lasts for 1 min. Creatures that were swimming on the surface of frozen water are trapped in the ice and have the Restrained cond. A trapped creature can take an A to make a STR (Athletics) check vs. your SSDC to break free.\n\nYou can refrain from firing the globe after completing the spell's casting. If you do so, a globe about the size of a sling bullet, cool to the touch, appears in your hand. At any time, you or a creature you give the globe to can throw the globe (to a rng. of 40 ft) or hurl it with a sling (to the sling's normal rng.). It shatters on impact, with the same effect as a normal casting of the spell. You can also set the globe down without shattering it. After 1 min, if the globe hasn't already shattered, it explodes.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 6."
+  },
+  "srd-gaseous-form": {
+    "description": "A willing creature you touch, with all it wears and carries, becomes a misty cloud for the dur. The spell ends on the tgt. if it drops to 0 HP or uses a Magic A to end it on itself.\n\nWhile in this form, the tgt.'s only movement is a Fly SPD of 10 ft, and it can hover. It can enter and occupy another creature's space. It has RES to BLUD, PIER, and SLAS; IMM to Prone; and adv. on STR, DEX, and CON saves. It can pass through narrow openings but treats liquids as solid surfaces.\n\nThe tgt. can't talk or manipulate obj., and obj. it carries or holds can't be dropped, used, or otherwise interacted with. It can't attack or cast spells.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 3."
+  },
+  "srd-gate": {
+    "description": "Conjure a portal to a precise location on another plane from an unoccupied space you can see within range. The circular opening, 5–20 ft dia., can face any direction you choose. It lasts for the duration; its destination is visible through it.\n\nThe portal has a front and back on each plane where it appears; travel is possible only by moving through its front. Anything that does so is instantly transported to the other plane, appearing in the nearest unoccupied space adjacent to the portal.\n\nDeities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains.\n\nWhen you cast this spell, you can speak the name of a specific creature (a pseudonym, title, or nickname doesn't work). If that creature is on another plane than yours, the portal opens next to the named creature and transports it to the nearest unoccupied space on your side of the portal. You gain no special power over the creature, and it is free to act as the GM deems appropriate."
+  },
+  "srd-geas": {
+    "description": "You verbally command a creature you can see within range to perform a service or avoid an action/activity you decide. The tgt must succeed on a WIS save or be Charmed for the dur. It automatically succeeds if it can't understand the command.\n\nWhile Charmed, the creature takes 5d10 PSYC dmg if it acts directly counter to your command, no more than once each day.\n\nYou may issue any command short of one causing certain death. A suicidal command ends the spell.\n\nRemove Curse, Greater Restoration, or Wish ends this spell.",
+    "higherLevels": "With a level 7 or 8 spell slot, the duration is 365 days. With a level 9 spell slot, it lasts until one of the spells above ends it."
+  },
+  "srd-gentle-repose": {
+    "description": "Touch a corpse or other remains. For the duration, it can't decay or become Undead. Days under this spell don't count against the time limit of spells that raise it from the dead (e.g., Raise Dead)."
+  },
+  "srd-giant-insect": {
+    "description": "You summon a giant centipede, spider, or wasp (chosen at casting). It appears in an unoccupied space you can see within range and uses the **Giant Insect** stat block; the chosen form determines certain details. It disappears at 0 HP or when the spell ends.\n\nThe creature is an ally to you and your allies. In combat it shares your INIT count but takes its TURN immediately after yours. It obeys your verbal commands (no A from you). If you issue none, it takes the Dodge A and uses its movement to avoid danger.\n\n# Giant Insect\n_Large Beast, Unaligned_\n\n**AC:** 11 + spell level\n**HP:** 30 + 10 for each spell level above 4\n**SPD:** 40 ft., Climb 40 ft., Fly 40 ft. (Wasp only)\n\n| | MOD | SAVE | | MOD | SAVE | | MOD | SAVE |\n|---|---|---|---|---|---|---|---|---|\n| STR 17 | +3 | +3 | DEX 13 | +1 | +1 | CON 15 | +2 | +2 |\n| INT 4 | −3 | −3 | WIS 14 | +2 | +2 | CHA 3 | −4 | −4 |\n\n**Senses:** Darkvision 60 ft.; Passive Perception 12\n**Languages:** Understands languages you know\n**CR:** None (XP 0; PB equals your PB)\n\n## Traits\n\n**_Spider Climb:_** Can climb difficult surfaces, incl. ceilings, without an ability check.\n\n## Actions\n\n**_Multiattack:_** Makes a number of attacks equal to ½ the spell's level (round down).\n\n**_Poison Jab:_** _Melee ATK:_ Bonus equals your spell attack mod., reach 10 ft. _Hit:_ 1d6 + 3 plus the spell's level PIER plus 1d4 POIS.\n\n**_Web Bolt (Spider Only):_** _Ranged ATK:_ Bonus equals your spell attack mod., rng. 60 ft. _Hit:_ 1d10 + 3 plus the spell's level BLUD, and the tgt.'s SPD is reduced to 0 until the start of the insect's next TURN.\n\n## Bonus Actions\n\n**_Venomous Spew (Centipede Only):_** _CON SAVE:_ Your SSDC, 1 creature the insect can see within 10 ft. _Failure:_ The tgt. has the Poisoned cond. until the start of the insect's next TURN.",
+    "higherLevels": "Use the slot's level as the spell's level in the stat block."
+  },
+  "srd-glibness": {
+    "description": "Until the spell ends, you can replace your roll on a CHA check with 15. Magic that checks whether you're telling the truth always says you are."
+  },
+  "srd-globe-of-invulnerability": {
+    "description": "An immobile, shimmering barrier appears in a 10-ft EMAN around you for the dur. Any spell of level 5 or lower cast from outside can't affect anything within. Such a spell can target creatures and obj. inside, but has no effect on them. The barrier's interior is excluded from AoEs created by such spells.",
+    "higherLevels": "The barrier blocks spells of 1 level higher for each slot level above 6."
+  },
+  "srd-glyph-of-warding": {
+    "description": "You inscribe a glyph on a surface or inside a closable obj. to conceal it; it can cover ≤10 ft dia. If the surface/obj. moves >10 ft from the casting location, the glyph breaks and the spell ends untriggered. Noticing it requires a successful WIS (Perception) check vs. your SSDC. When inscribing, set its trigger and choose explosive rune or spell glyph.\n\n**Set the Trigger.** You decide the trigger at casting (e.g., touching/stepping on it, removing a covering obj., approaching within a set distance, opening the obj., or seeing the glyph). Once triggered, the spell ends. You can restrict activation to certain creature types and set conditions for creatures that don't trigger it (e.g., speaking a password).\n\n**Explosive Rune.** When triggered, it erupts in a 20-ft-rad. Sphere centered on the glyph. Each creature in the area makes a DEX save, taking 5d8 ACID, COLD, FIRE, LGTN, or THUN dmg (your choice at creation) FAIL, or ½ dmg PASS.\n\n**Spell Glyph.** You can store a prepared spell of level ≤3 by casting it as part of creating the glyph. The stored spell must target a single creature or an area and has no immediate effect. When triggered, the stored spell takes effect: if it has a tgt., it targets the triggering creature; if it affects an area, the area is centered on that creature; if it summons Hostile creatures or creates harmful obj. or traps, they appear as close as possible to the intruder and attack it. If the spell requires Conc., it lasts its full dur.",
+    "higherLevels": "Explosive rune dmg increases by 1d8 per slot level above 3. A stored spell glyph can hold any spell of a level ≤ the slot used for Glyph of Warding."
+  },
+  "srd-goodberry": {
+    "description": "10 berries appear in your hand, magic-infused for the dur. A creature can take a BA to eat 1 berry. Eating a berry restores 1 HP and provides enough nourishment to sustain a creature for 1 d. Uneaten berries disappear when the spell ends."
+  },
+  "srd-grease": {
+    "description": "Nonflammable grease makes the ground in a 10-ft square centered on a point within range Difficult Terrain for the duration. A creature standing there when it appears, entering it, or ending its turn there must make a DEX save or fall Prone."
+  },
+  "srd-greater-invisibility": {
+    "description": "A creature you touch is Invisible until the spell ends."
+  },
+  "srd-greater-restoration": {
+    "description": "Touch a creature; remove 1 of: 1 Exhaustion level; Charmed or Petrified condition; a curse incl. Attunement to a cursed magic item; any reduction to 1 of the target's ability scores; any reduction to the target's HP max."
+  },
+  "srd-guardian-of-faith": {
+    "description": "A Large spectral guardian hovers for the dur. in an unoccupied space you can see within rng. It occupies that space, is invulnerable, and appears in a form fitting your deity or pantheon.\n\nAny enemy that moves into a space within 10 ft of the guardian for the first time on a TURN, or starts its TURN there, makes a DEX save, taking 20 RADI on FAIL or ½ dmg on PASS. The guardian vanishes after dealing a total of 60 dmg."
+  },
+  "srd-guards-and-wards": {
+    "description": "Create a ward protecting ≤2,500 sq ft of floor, ≤20 ft tall, shaped as one 50-ft square, 100 contiguous 5-ft squares, or 25 contiguous 10-ft squares.\n\nOn casting, you may name individuals immune to the effects. You may also choose a password that grants the speaker immunity when spoken aloud within 5 ft of the warded area.\n\nDispel Magic doesn't affect Guards and Wards itself, but each effect below can be dispelled; if all four are dispelled, the spell ends. Casting it daily for 365 days on the same area makes it last until all effects are dispelled.\n\n**Corridors.** Fog fills warded corridors (Heavily Obscured). At each intersection or branching passage with a choice of direction, a creature other than you has a 50% chance to believe it is going opposite its chosen direction.\n\n**Doors.** All doors are magically locked as if by Arcane Lock. You can cover ≤10 doors with an illusion making them appear as plain wall.\n\n**Stairs.** Webs fill all stairs top to bottom as in Web; strands regrow in 10 min if destroyed while the spell lasts.\n\n**Other Spell Effect.** Place one of the following in the warded area:\n- Dancing Lights in 4 corridors, repeating a simple program for the spell's duration\n- Magic Mouth in 2 locations\n- Stinking Cloud in 2 locations (vapors return within 10 min if dispersed while the spell lasts)\n- Gust of Wind in 1 corridor or room (wind blows continuously while the spell lasts)\n- Suggestion in 1 5-ft square; any creature entering that square receives the suggestion mentally"
+  },
+  "srd-guidance": {
+    "description": "Touch a willing creature and choose a skill. It adds 1d4 to any ability check using that skill until the spell ends."
+  },
+  "srd-guiding-bolt": {
+    "description": "Hurl a bolt of light at a creature in range. Make a ranged SATK vs. the tgt. On a hit, it takes 4d6 RADI dmg, and the next ATK made vs. it before the end of your next turn has adv.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 1."
+  },
+  "srd-gust-of-wind": {
+    "description": "A 60-ft-long, 10-ft-wide Line of strong wind blasts from you in a chosen direction for the dur. Each creature in the Line must succeed on a STR save or be pushed 15 ft away from you along the Line. A creature ending its TURN in the Line makes the same save. Moving closer to you while in the Line costs 2 ft of movement per 1 ft moved. The gust disperses gas or vapor, extinguishes candles and similar unprotected flames in the area, causes protected flames (e.g. lanterns) to dance wildly, and has a 50% chance to extinguish them. As a BA on later TURNs, you can change the Line's direction."
+  },
+  "srd-hallow": {
+    "description": "Touch a pt. to infuse an area around it (rad. ≤ 60 ft) with holy or unholy power; fails if the rad. includes an area already under Hallow. Effects:\n\n**Hallowed Ward.** Choose creature types (Aberration, Celestial, Elemental, Fey, Fiend, or Undead). Those types can't willingly enter, and creatures possessed by or Charmed/Frightened by them aren't possessed, Charmed, or Frightened by them while inside.\n\n**Extra Effect.** Bind 1 effect from:\n- **Courage:** Creatures of any types you choose can't gain Frightened in the area.\n- **Darkness:** Darkness fills the area; normal light and magical light from spells of lower level than this spell can't illuminate it.\n- **Daylight:** Bright light fills the area; magical Darkness from spells of lower level than this spell can't extinguish it.\n- **Peaceful Rest:** Bodies interred in the area can't become Undead.\n- **Extradimensional Interference:** Creatures of any types you choose can't enter or exit via teleportation or interplanar travel.\n- **Fear:** Creatures of any types you choose have Frightened while in the area.\n- **Resistance:** Creatures of any types you choose have RES to 1 dmg type of your choice while in the area.\n- **Silence:** No sound emanates from or reaches into the area.\n- **Tongues:** Creatures of any types you choose can communicate with any creature in the area even without a shared language.\n- **Vulnerability:** Creatures of any types you choose have VUL to 1 dmg type of your choice while in the area."
+  },
+  "srd-hallucinatory-terrain": {
+    "description": "Make natural terrain in a 150-ft Cube in rng. look, sound, and smell like another natural terrain (e.g., field/road as swamp, hill, crevasse, or other difficult/impassable terrain; pond as meadow; precipice as slope; gully as road). Manufactured structures, equipment, and creatures in the area are unchanged. Tactile characteristics unchanged, so creatures entering likely notice the illusion. If the difference isn't obv. by touch, a creature examining it can take the Study A to make an INT (Investigation) check vs. your SSDC to disbelieve. A creature that discerns the terrain is illusory sees a vague image superimposed on the real terrain."
+  },
+  "srd-harm": {
+    "description": "You unleash virulent magic on a creature you can see within range. The target makes a CON save. FAIL: it takes 14d6 NECR dmg, and its HP max is reduced by an amount equal to the NECR dmg it took. PASS: it takes ½ dmg only. This spell can't reduce a target's HP max below 1."
+  },
+  "srd-haste": {
+    "description": "Choose a willing creature you can see within range. Until the spell ends, the target's SPD is doubled, it gains a +2 bonus to AC, has adv. on DEX saves, and gains an additional action on each of its turns. That action can only be used to Attack (one attack only), Dash, Disengage, Hide, or Utilize.\n\nWhen the spell ends, the target is Incapacitated and has SPD 0 until the end of its next turn."
+  },
+  "srd-heal": {
+    "description": "Choose a creature you can see within rng. Positive energy restores 70 HP and ends the Blinded, Deafened, and Poisoned conditions on the tgt.",
+    "higherLevels": "Using a Higher-Level Spell Slot: Healing increases by 10 for each slot level above 6."
+  },
+  "srd-healing-word": {
+    "description": "A creature you can see within range regains HP equal to 2d4 plus your spellcasting ability mod.",
+    "higherLevels": "Healing increases by 2d4 per slot level above 1."
+  },
+  "srd-heat-metal": {
+    "description": "Choose a visible manufactured metal obj. (e.g. metal weapon or Heavy/Medium metal armor) within rng. It glows red-hot. A creature in physical contact with it takes 2d8 FIRE when cast. Until the spell ends, you can take a BA on later TURNs to deal this dmg again if the obj. is in rng.\n\nIf a creature holding or wearing the obj. takes this dmg, it must PASS a CON save or drop the obj. if able. If it doesn't drop it, it has disadv. on ATKs and ability checks until the start of your next TURN.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 2."
+  },
+  "srd-hellish-rebuke": {
+    "description": "The creature that damaged you is momentarily surrounded by green flames. It makes a DEX save, taking 2d10 FIRE dmg on a FAIL or ½ dmg on a PASS.\n\n*CT:* R, taken in response to taking dmg from a creature you can see ≤60 ft of yourself.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 1."
+  },
+  "srd-heroes-feast": {
+    "description": "Conjure a feast on a surface in an unoccupied 10-ft Cube next to you. Consuming it takes 1 hour, after which it disappears and its benefits begin. ≤12 creatures can partake. A partaker gains for 24 h: RES to Poison dmg, IMM to Frightened and Poisoned, HP max +2d10 and an equal number of HP."
+  },
+  "srd-heroism": {
+    "description": "A willing creature you touch becomes brave. Until the spell ends, it is immune to the Frightened cond. and gains Temp HP equal to your spell mod. at the start of each of its turns.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 1."
+  },
+  "srd-hex": {
+    "description": "Curse a creature you can see in range. Until the spell ends, you deal an extra 1d6 NECR dmg to the target whenever you hit it with an ATK. Choose one ability when you cast the spell; the target has disadv. on ability checks made with that ability.\n\nIf the target drops to 0 HP before the spell ends, you can take a BA on a later turn to curse a new creature.",
+    "higherLevels": "With a slot of level 2, Conc. lasts ≤4 h; 3–4, ≤8 h; 5+, 24 h."
+  },
+  "srd-hideous-laughter": {
+    "description": "1 creature you can see within rng. makes a WIS save. FAIL: it has the Prone and Incapacitated conds. for the dur., laughs uncontrollably if capable, and can't end the Prone cond. on itself. At the end of each of its turns and each time it takes dmg, it repeats the WIS save; it has adv. if the save is triggered by dmg. PASS: the spell ends.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 1."
+  },
+  "srd-hold-monster": {
+    "description": "Choose a creature you can see within range. The target must succeed on a WIS save or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 5."
+  },
+  "srd-hold-person": {
+    "description": "Choose a Humanoid you can see within rng. The tgt. must succeed on a WIS save or have the Paralyzed cond. for the dur. At the end of each of its TURNs, the tgt. repeats the save, ending the spell on itself on a PASS.",
+    "higherLevels": "You can tgt. 1 additional Humanoid for each slot level above 2."
+  },
+  "srd-holy-aura": {
+    "description": "For the dur., you emit a 30-ft EMAN aura. While in it, creatures of your choice have adv. on all saves, and other creatures have disadv. on ATK vs. them. Also, when a Fiend or Undead hits an affected creature with a melee ATK, the attacker must succeed on a CON save or be Blinded until the end of the attacker's next turn."
+  },
+  "srd-hunters-mark": {
+    "description": "Mark 1 creature you can see in rng. as your quarry. Until the spell ends, you deal +1d6 FORCE dmg whenever you hit the tgt. with an ATK. You have adv. on WIS (Perception or Survival) checks to find it.\n\nIf the tgt. drops to 0 HP before the spell ends, you can take a BA to move the mark to a new creature you can see in rng.",
+    "higherLevels": "Conc. can last longer with a slot of level 3-4 (≤8 h) or 5+ (≤24 h)."
+  },
+  "srd-hypnotic-pattern": {
+    "description": "Create a twisting color pattern in a 30-ft Cube within rng. It appears briefly, then vanishes. Each creature in the area that can see it must succeed on a WIS save or be Charmed for the dur. While Charmed, it has the Incapacitated cond. and SPD 0.\n\nThe spell ends for an affected creature if it takes any dmg or if another creature uses an A to shake it out of its stupor."
+  },
+  "srd-ice-knife": {
+    "description": "Create and fling an ice shard at 1 creature in rng. Make a ranged SATK. Hit: 1d10 PIER dmg. Hit or miss, it explodes: tgt and each creature ≤5 ft of it must PASS a DEX save or take 2d6 COLD dmg.",
+    "higherLevels": "COLD dmg +1d6 per slot level above 1."
+  },
+  "srd-ice-storm": {
+    "description": "Hail falls in a 20-ft-rad., 40-ft-high Cyl centered on a pt. within rng. Each creature in the Cyl makes a DEX save. FAIL: 2d10 BLUD + 4d6 COLD dmg; PASS: ½ dmg. Hailstones turn ground in the Cyl into Difficult Terrain until the end of your next turn.",
+    "higherLevels": "BLUD dmg +1d10 per slot level above 4."
+  },
+  "srd-identify": {
+    "description": "Touch an obj. throughout the CT. If it is a magic item or other magical obj., learn its properties and how to use them, whether it requires Attunement, and how many charges it has, if any. Learn whether any ongoing spells affect it and what they are. If a spell created it, learn that spell's name.\n\nIf you instead touch a creature throughout the CT, learn which ongoing spells, if any, currently affect it."
+  },
+  "srd-illusory-script": {
+    "description": "Write on parchment, paper, or similar material; imbue an illusion for the dur. To you and creatures you designate at casting, writing looks normal, appears in your hand, and conveys intended meaning. To all others, it looks like unknown or magical unintelligible script. Alternatively, illusion can alter meaning, handwriting, and language of text, but language must be one you know. If dispelled, original script and illusion both vanish. A creature with Truesight can read the hidden message."
+  },
+  "srd-imprisonment": {
+    "description": "You create a magical restraint to hold a creature you can see within range. The target makes a WIS save. PASS: unaffected and IMM to this spell for 24 h. FAIL: imprisoned.\n\nWhile imprisoned, the target doesn't need to breathe, eat, or drink and doesn't age. DIV spells can't locate or perceive it, and it can't teleport.\n\nApply 1 effect of your choice until the spell ends:\n\n- **Burial.** Entombed beneath earth in a hollow globe of magical force just large enough to contain it. Nothing can pass into or out of the globe.\n- **Chaining.** Chains rooted in the ground hold it in place. It has the Restrained cond. and can't be moved by any means.\n- **Hedged Prison.** Trapped in a demiplane warded vs. teleportation and planar travel. The demiplane is your choice of a labyrinth, cage, tower, or similar.\n- **Minimus Containment.** Becomes 1 inch tall and is trapped inside an indestructible gemstone or similar obj. Light passes through (target can see out, others can see in), but nothing else can pass through by any means.\n- **Slumber.** Has the Unconscious cond. and can't be awoken.\n\n**Ending the Spell.** When you cast it, specify a trigger that ends it. It can be as simple or elaborate as you choose, but the GM must agree it is highly likely within the next decade. The trigger must be an observable action (e.g. making a specific offering at your god's temple, saving your true love, or defeating a specific monster).\n\nA *Dispel Magic* spell can end it only if cast with a level 9 spell slot, targeting either the prison or the component used to create it."
+  },
+  "srd-incendiary-cloud": {
+    "description": "A 20-ft-rad. Sphere of embers and smoke centered on a pt. within 150 ft is Heavily Obscured. Lasts the dur. or until a strong wind (e.g. Gust of Wind) disperses it.\n\nWhen the cloud appears, each creature in it makes a DEX save, taking 10d8 FIRE dmg FAIL or ½ dmg PASS. A creature also makes this save when the Sphere moves into its space, or when it enters the Sphere or ends its TURN there. A creature makes this save only once per TURN.\n\nAt the start of each of your TURNs, the cloud moves 10 ft away from you in a direction you choose."
+  },
+  "srd-inflict-wounds": {
+    "description": "A creature you touch makes a CON save, taking 2d10 NECR dmg FAIL or ½ dmg PASS.",
+    "higherLevels": "Dmg increases by 1d10 per slot level above 1."
+  },
+  "srd-insect-plague": {
+    "description": "Swarming locusts fill a 20-ft-rad. Sphere centered on a pt. you choose within rng. It remains for the dur.; its area is Lightly Obscured and Difficult Terrain.\n\nWhen the swarm appears, each creature in it makes a CON save, taking 4d10 PIER dmg FAIL or ½ dmg PASS. A creature also makes this save when it enters the spell's area for the first time on a TURN or ends its TURN there. A creature makes this save only once per TURN.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 5."
+  },
+  "srd-instant-summons": {
+    "description": "Touch the sapphire used in the casting and an obj. weighing ≤10 lb. whose longest dimension is ≤6 ft. The spell leaves an Invisible mark on the obj. and invisibly inscribes the obj.'s name on the sapphire. Each casting requires a different sapphire.\n\nThereafter, you can take a Magic action to speak the obj.'s name and crush the sapphire. The obj. instantly appears in your hand regardless of physical or planar distance, and the spell ends.\n\nIf another creature is holding or carrying the obj., crushing the sapphire doesn't transport it; instead you learn who that creature is and where it is currently located."
+  },
+  "srd-invisibility": {
+    "description": "A creature you touch gains the Invisible condition until the spell ends. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 2."
+  },
+  "srd-irresistible-dance": {
+    "description": "One creature you can see within rng. must make a WIS save. PASS: tgt. dances comically until the end of its next turn, spending all movement to dance in place.\n\nFAIL: tgt. has Charmed for the dur. While Charmed, it dances comically, must use all movement to dance in place, has disadv. on DEX saves and ATKs, and other creatures have adv. on ATKs vs. it. On each of its TURNs, the tgt. can take an A to collect itself and repeat the save, ending the spell on itself on a success."
+  },
+  "srd-jump": {
+    "description": "Touch a willing creature. Once on each of its turns until the spell ends, it can jump ≤30 ft by spending 10 ft of movement.",
+    "higherLevels": "Target 1 additional creature for each slot level above 1."
+  },
+  "srd-knock": {
+    "description": "Choose a visible obj. within rng. (door, box, chest, manacles, padlock, or other obj. with a mundane or magical means preventing access). A tgt. held shut by a mundane lock, stuck, or barred becomes unlocked, unstuck, or unbarred. If it has multiple locks, only 1 is unlocked. If held shut by Arcane Lock, that spell is suppressed for 10 min, during which the tgt. can be opened and closed. On casting, a loud knock audible ≤300 ft emanates from the tgt."
+  },
+  "srd-legend-lore": {
+    "description": "Name or describe a famous person, place, or obj. The spell brings a brief summary of significant lore about it to your mind, as described by the GM. The lore may include important details, amusing revelations, or secret lore never widely known. The more you already know about the thing, the more precise and detailed the information is. The information is accurate but may be couched in figurative language or poetry, as determined by the GM. If the thing you chose isn't actually famous, you hear sad musical notes played on a trombone, and the spell fails."
+  },
+  "srd-lesser-restoration": {
+    "description": "Touch a creature. End 1 of Blinded, Deafened, Paralyzed, or Poisoned on it."
+  },
+  "srd-levitate": {
+    "description": "One creature or loose obj. you can see within rng. rises vertically ≤20 ft and stays suspended for dur. Can levitate an obj. ≤500 lb. An unwilling creature that succeeds on a CON save is unaffected.\n\nThe tgt. can move only by pushing or pulling against a fixed obj. or surface within reach (e.g. a wall or ceiling), moving as if climbing. You can change the tgt.'s altitude ≤20 ft in either direction on your TURN. If you are the tgt., you can move up or down as part of your move. Otherwise, you can take a Magic A to move the tgt., which must remain within rng.\n\nWhen the spell ends, the tgt. floats gently to the ground if still aloft."
+  },
+  "srd-light": {
+    "description": "Touch 1 Large or smaller obj. not worn or carried by another. Until spell ends, obj. sheds Bright Light in a 20-ft rad. and Dim Light for an additional 20 ft. Light color is your choice.\n\nCovering obj. with something opaque blocks the light. Spell ends if cast again."
+  },
+  "srd-lightning-bolt": {
+    "description": "A 100-ft-long, 5-ft-wide Line of lightning blasts from you in a chosen direction. Each creature in the Line makes a DEX save, taking 8d6 LGTN dmg on a FAIL or ½ dmg on a PASS.",
+    "higherLevels": "Dmg increases by 1d6 for each slot level above 3."
+  },
+  "srd-locate-animals-or-plants": {
+    "description": "Name or describe a kind of Beast, Plant creature, or nonmagical plant. Learn direction and distance to the nearest match within 5 miles, if any."
+  },
+  "srd-locate-creature": {
+    "description": "Describe or name a familiar creature. You sense its direction if within 1,000 ft; if moving, you know its direction of movement. Locate a specific known creature or nearest creature of a specific kind (e.g., human or unicorn) if you have seen such a creature within 30 ft ≥ once. Doesn't locate a creature in a different form (e.g., under Flesh to Stone or Polymorph). Can't locate if any thickness of lead blocks a direct path."
+  },
+  "srd-locate-object": {
+    "description": "Describe or name a familiar obj. You sense the direction to its location if within 1,000 ft of you. If the obj is in motion, you know the direction of its movement.\n\nThe spell can locate a specific obj known to you if you have seen it up close—within 30 ft—at least once. Alternatively, it can locate the nearest obj of a particular kind, such as a certain kind of apparel, jewelry, furniture, tool, or weapon.\n\nThis spell can't locate an obj if any thickness of lead blocks a direct path b/w you and the obj."
+  },
+  "srd-longstrider": {
+    "description": "Touch a creature. Its SPD increases by 10 ft until the spell ends.",
+    "higherLevels": "You can tgt. 1 additional creature for each slot level above 1."
+  },
+  "srd-mage-armor": {
+    "description": "Touch a willing creature not wearing armor. Until the spell ends, its base AC becomes 13 + its DEX mod. Ends early if the target dons armor."
+  },
+  "srd-mage-hand": {
+    "description": "A spectral, floating hand appears at a point you choose within rng. It lasts for the dur. It vanishes if >30 ft from you or if you cast this spell again.\n\nWhen you cast the spell, you can use the hand to manipulate an obj., open an unlocked door or container, stow an item in or retrieve it from an open container, or pour out a vial.\n\nAs a Magic A on your later turns, you can control the hand again. As part of that A, you can move it ≤30 ft.\n\nThe hand can't attack, activate magic items, or carry >10 pounds."
+  },
+  "srd-magic-circle": {
+    "description": "Create a 10-ft-rad., 20-ft-tall cyl. of magical energy centered on a pt. on the ground you can see within rng. Glowing runes mark where the Cylinder intersects the floor or another surface. Choose one or more of these types: Celestials, Elementals, Fey, Fiends, or Undead. For each creature of a chosen type:\n\n- It can't willingly enter the cyl. by nonmagical means. If it tries teleportation or interplanar travel to do so, it must first PASS a CHA save.\n- It has disadv. on ATKs vs. targets within the cyl.\n- Targets within the cyl. can't be possessed by it or gain the Charmed or Frightened cond. from it.\n\nEach casting, you can reverse its magic, preventing a creature of the specified type from leaving the cyl. and protecting targets outside it.",
+    "higherLevels": "The dur. increases by 1 h for each slot level above 3."
+  },
+  "srd-magic-jar": {
+    "description": "Your body becomes catatonic as your soul enters the spell's M container. While in the container, you perceive from its space; you can't move or take R. Your only action is to project your soul ≤100 ft out, either returning to your living body (ending the spell) or attempting to possess a Humanoid.\n\nYou can attempt to possess any Humanoid ≤100 ft away that you can see (creatures warded by *Protection from Evil and Good* or *Magic Circle* can't be possessed). The tgt. makes a CHA save. FAIL: your soul enters its body and its soul is trapped in the container. PASS: it resists, and you can't attempt to possess it again for 24 h.\n\nWhile possessing a creature, you control it. Your HP, Hit Point Dice, STR, DEX, CON, SPD, and senses are replaced by the creature's; you otherwise keep your statistics. The possessed soul perceives from the container with its own senses but can't move and is Incapacitated.\n\nWhile possessing a body, you can take a Magic action to return to the container if it is ≤100 ft away, returning the host's soul to its body. If the host body dies while you're in it, the creature dies and you make a CHA save vs. your own spellcasting DC. You return to the container only if you succeed and it is ≤100 ft away. Otherwise, you die.\n\nIf the container is destroyed or the spell ends, your soul returns to your body. If your body is >100 ft away or dead, you die. If another creature's soul is in the container when it is destroyed, that soul returns to its body if the body is alive and ≤100 ft away; otherwise, that creature dies. When the spell ends, the container is destroyed."
+  },
+  "srd-magic-missile": {
+    "description": "Create 3 glowing darts of magical force. Each dart strikes a creature you choose that you can see within rng. A dart deals 1d4 + 1 FORCE dmg to its tgt. All darts strike simultaneously; direct them at 1 creature or several.",
+    "higherLevels": "The spell creates 1 more dart for each slot level above 1."
+  },
+  "srd-magic-mouth": {
+    "description": "Implant a message in an object in range, uttered when a trigger condition is met. Choose an object you can see that isn't being worn or carried by another creature. Speak the message (≤25 words, deliverable over ≤10 min). Determine the circumstance that triggers delivery.\n\nWhen triggered, a magical mouth appears on the object and recites the message in your voice at the volume you spoke. If the object has a mouth or mouth-like feature (e.g., a statue's mouth), the magical mouth appears there, so words seem to come from it. On casting, choose whether the spell ends after delivering its message or remains and repeats whenever the trigger occurs.\n\nThe trigger can be as general or detailed as you like, but must be based on visual or audible conditions occurring within 30 ft of the object. For example, it can trigger when a creature moves within 30 ft of the obj. or a silver bell rings within 30 ft of it."
+  },
+  "srd-magic-weapon": {
+    "description": "Touch a nonmagical weapon. Until the spell ends, it becomes a magic weapon with a +1 bonus to ATK and dmg rolls. The spell ends early if you cast it again.",
+    "higherLevels": "Bonus +2 with a level 3–5 spell slot; +3 with a level 6+ slot."
+  },
+  "srd-magnificent-mansion": {
+    "description": "You conjure a shimmering door in rng. for the dur.; it is 5 ft wide, 10 ft tall, and leads to an extradimensional dwelling. You and any creatures you designate when casting can enter while the door is open. You can open or close it (no A required) if within 30 ft. While closed, the door is imperceptible.\n\nBeyond is a magnificent foyer with numerous chambers. The atmosphere is clean, fresh, and warm.\n\nYou can create any floor plan, ≤ 50 contiguous 10-ft Cubes. Furnished and decorated as you choose. It contains sufficient food for a nine-course banquet for ≤ 100 people. Furnishings and objects created by the spell dissipate into smoke if removed.\n\n100 near-transparent servants attend all who enter. You determine their appearance and attire. They are invulnerable and obey your commands. Each can perform tasks a human could, but can't attack or take any action that would directly harm another creature (e.g. fetch, clean, mend, fold clothes, light fires, serve food, pour wine). Servants can't leave the dwelling.\n\nWhen the spell ends, creatures or objects left inside are expelled into unoccupied spaces nearest the entrance."
+  },
+  "srd-major-image": {
+    "description": "You create the image of an obj., creature, or other visible phenomenon ≤ a 20-ft Cube. It appears at a spot you can see in rng. and lasts for the dur. It seems real incl. sounds, smells, and temperature appropriate to the thing depicted, but can't deal dmg or cause cond.\n\nIf within rng. of the illusion, you can take a Magic A to move it to any other spot in rng. As it moves, you can alter its appearance so its movements seem natural for the image (e.g. walking). Similarly, you can make it produce different sounds at different times, even carrying on a conversation.\n\nPhys. interaction reveals it as an illusion, as things pass through it. A creature that takes a Study A to examine it can determine it is an illusion with a successful INT (Investigation) check vs. your SSDC. If a creature discerns the illusion, it can see through the image, and its other sensory qualities become faint to that creature.",
+    "higherLevels": "If cast with a level 4+ slot, the spell lasts until dispelled, without requiring Conc."
+  },
+  "srd-mass-cure-wounds": {
+    "description": "Healing energy bursts from a point you can see in range. Choose ≤6 creatures in a 30-ft-radius Sphere centered there. Each tgt. regains HP equal to 5d8 + your spellcasting ability mod.",
+    "higherLevels": "Healing increases by 1d8 per slot level above 5."
+  },
+  "srd-mass-heal": {
+    "description": "You restore ≤700 HP, divided as you choose among any number of creatures you can see within 60 ft. Healed creatures also have Blinded, Deafened, and Poisoned removed."
+  },
+  "srd-mass-healing-word": {
+    "description": "≤6 creatures of your choice that you can see within rng. regain HP equal to 2d4 + your spellcasting ability mod.",
+    "higherLevels": "Using a Higher-Level Spell Slot: Healing increases by 1d4 for each slot level above 3."
+  },
+  "srd-mass-suggestion": {
+    "description": "Suggest a course of activity (≤25 words) to ≤12 creatures you can see within range that can hear and understand you. The suggestion must sound achievable and can't involve anything that would obviously deal dmg to any of the targets or their allies.\n\nEach target must succeed on a WIS save or be Charmed for the duration or until you or your allies deal damage to it. A Charmed target pursues the suggestion to the best of its ability. The activity can last the entire duration, but the spell ends for a target if it completes the activity sooner.",
+    "higherLevels": "With a 7th-level slot, duration is 10 d; 8th, 30 d; 9th, 366 d."
+  },
+  "srd-maze": {
+    "description": "You banish a creature you can see within range into a labyrinthine demiplane. It remains for the duration or until it escapes.\n\nThe target can take a Study action to try to escape, making a DC 20 INT (Investigation) check. On a success, it escapes and the spell ends.\n\nWhen the spell ends, the target reappears in the space it left or, if occupied, in the nearest unoccupied space."
+  },
+  "srd-meld-into-stone": {
+    "description": "Step into a stone obj. or surface large enough to fully contain your body, merging yourself and your equipment with it for the dur. You must touch the stone to do so. Nothing of your presence remains visible or otherwise detectable by nonmagical senses.\n\nWhile merged, you can't see outside it, and WIS (Perception) checks to hear sounds outside are made with disadv. You remain aware of time and can cast spells on yourself. You can use 5 ft of movement to leave where you entered, ending the spell. Otherwise you can't move.\n\nMinor physical damage to the stone doesn't harm you, but partial destruction or a shape change (so you no longer fit) expels you and deals 6d6 FORCE dmg. Complete destruction (or transmutation into another substance) expels you and deals 50 FORCE dmg. If expelled, you move to an unoccupied space closest to where you first entered and have the Prone condition."
+  },
+  "srd-mending": {
+    "description": "Repair one break or tear ≤1 ft in any dimension in a touched obj. (e.g. broken chain link, two halves of a broken key, torn cloak, or leaking wineskin), leaving no trace of dmg. Can physically repair a magic item, but can't restore its magic."
+  },
+  "srd-message": {
+    "description": "Point at a creature in range and whisper a message. Only the target hears it and can whisper a reply only you hear.\n\nYou can cast through solid objects if you know the target and that it is beyond the barrier. Magical silence, 1 ft of stone, metal, or wood, or a thin sheet of lead blocks the spell."
+  },
+  "srd-meteor-swarm": {
+    "description": "Blazing fire orbs plummet to the ground at 4 different points you can see in rng. Each creature in a 40-ft-rad. Sphere centered on each pt makes a DEX save. FAIL: 20d6 FIRE + 20d6 BLUD dmg. PASS: ½ dmg. A creature in >1 Sphere's area is affected only once. A nonmagical obj. in the area that isn't worn or carried also takes the dmg and starts burning if flammable."
+  },
+  "srd-mind-blank": {
+    "description": "Until the spell ends, one willing creature you touch has IMM to PSYC dmg and Charmed. Nothing can sense its emotions or alignment, read its thoughts, or magically detect its location. No spell, including Wish, can gather info about it, observe it remotely, or control its mind."
+  },
+  "srd-mind-spike": {
+    "description": "You spike the mind of 1 creature you can see in rng. Tgt makes a WIS save, taking 3d8 PSYC dmg FAIL or ½ dmg PASS. FAIL: you always know the tgt's location until the spell ends while both of you are on the same plane of existence. While you have this knowledge, the tgt can't become hidden from you, and if it has the Invisible cond., it gains no benefit from that cond. vs. you.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 2."
+  },
+  "srd-minor-illusion": {
+    "description": "Create a sound or an image of an obj. within rng. for the dur. The illusion ends if cast again.\n\nA creature that takes the Study A to examine it can determine it is an illusion with a successful INT (Investigation) check vs. your SSDC. The illusion becomes faint to a creature that discerns it.\n\n**Sound.** Volume ranges from whisper to scream; can be your or another's voice or any sound you choose. It continues throughout the dur., or you can make discrete sounds at different times before the spell ends.\n\n**Image.** An image of an obj. (e.g. a chair, muddy footprints, or a small chest) must be ≤ a 5-ft Cube. It can't create sound, light, smell, or other sensory effects. Physical interaction reveals it as an illusion since things pass through it."
+  },
+  "srd-mirage-arcane": {
+    "description": "Make terrain in an area ≤1 mile square look, sound, smell, and feel like another terrain, or alter/add structures. Doesn't disguise, conceal, or add creatures. Includes audible, visual, tactile, and olfactory elements; can turn clear ground into Difficult Terrain (or vice versa) or otherwise impede movement. Removed illusory terrain pieces disappear immediately. Truesight sees true form, but other illusion elements remain and can still be physically interacted with."
+  },
+  "srd-mirror-image": {
+    "description": "Three illusory duplicates of yourself appear in your space. Until the spell ends, they move with you and mimic your actions, shifting position so it is impossible to track which image is real. Each time a creature hits you with an ATK during the spell's dur., roll a d6 for each remaining duplicate. If any die rolls ≥3, one duplicate is hit instead of you and is destroyed. Duplicates otherwise ignore all other dmg and effects. The spell ends when all 3 duplicates are destroyed. A creature is unaffected by this spell if it has the Blinded cond., Blindsight, or Truesight."
+  },
+  "srd-mislead": {
+    "description": "You gain the Invisible cond. while an illusory double of you appears where you stand. The double lasts for the dur., but the invisibility ends immediately after you make an ATK, deal dmg, or cast a spell.\n\nAs a Magic action, you can move the double ≤ twice your SPD and make it gesture, speak, and behave as you choose. It is intangible and invulnerable.\n\nYou can see through its eyes and hear through its ears as if located where it is."
+  },
+  "srd-misty-step": {
+    "description": "Teleport ≤30 ft to an unoccupied space you can see, briefly surrounded by silvery mist."
+  },
+  "srd-modify-memory": {
+    "description": "One creature you can see within 30 ft makes a WIS save, with adv. if you are fighting it. FAIL: Charmed for dur.; while Charmed this way it is also Incapacitated and unaware of its surroundings, though it can hear you. If it takes dmg or is targeted by another spell, the spell ends and no memories are modified.\n\nWhile the charm lasts, you can affect its memory of an event it experienced within the last 24 h that lasted ≤10 min. You can permanently erase all memory of it, make the recall perfectly clear, change details, or implant another event's memory. You must speak to describe the change, and the target must understand your language for it to take root; its mind fills gaps. If the spell ends before you finish, the memory is unchanged; otherwise the modified memory takes hold when the spell ends.\n\nA modified memory need not change behavior, especially if it contradicts the creature's nature, alignment, or beliefs. An illogical memory is dismissed as a bad dream, and the GM may rule one too nonsensical to affect it. *Remove Curse* or *Greater Restoration* on the target restores its true memory.",
+    "higherLevels": "Alter memory of an event up to 7 days ago (level 6 spell slot), 30 days ago (level 7 spell slot), 365 days ago (level 8 spell slot), or anytime in the target's past (level 9 spell slot)."
+  },
+  "srd-moonbeam": {
+    "description": "A silvery beam shines down in a 5-ft-rad., 40-ft-high Cyl centered on a pt. within rng. Until the spell ends, Dim Light fills the Cyl, and you can take a Magic A on later turns to move the Cyl ≤60 ft.\n\nWhen the Cyl appears, each creature in it makes a CON save. FAIL: 2d10 RADI dmg, and if shape-shifted (e.g., via Polymorph), it reverts to its true form and can't shape-shift until it leaves the Cyl. PASS: ½ dmg only. A creature also makes this save when the area moves into its space, when it enters the area, or when it ends its TURN there. A creature makes this save only once per TURN.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 2."
+  },
+  "srd-move-earth": {
+    "description": "Choose a terrain area ≤40 ft on a side within rng. For the dur., reshape dirt, sand, or clay as you choose: raise/lower elevation, create/fill a trench, erect/flatten a wall, or form a pillar. Changes can't exceed ½ the area's largest dimension (e.g., a 40-ft square allows a pillar up to 20 ft high, elevation change up to 20 ft, or a trench up to 20 ft deep). Changes take 10 min to complete. Since transformation is slow, creatures in the area usually can't be trapped or injured by the ground's movement.\n\nAt the end of every 10 min you spend Conc. on the spell, you can choose a new terrain area within rng.\n\nThis spell can't manipulate natural stone or stone construction. Rocks and structures shift to accommodate the new terrain; if your shaping would make a structure unstable, it might collapse.\n\nThis spell doesn't directly affect plant growth; moved earth carries any plants with it."
+  },
+  "srd-nondetection": {
+    "description": "For the dur., hide a touched tgt. from Divination spells. The tgt. can be a willing creature, or a place or obj. ≤10 ft in any dimension. The tgt. can't be targeted by any Divination spell or perceived through magical scrying sensors."
+  },
+  "srd-pass-without-trace": {
+    "description": "For the dur., you radiate a concealing aura in a 30-ft EMAN. While in it, you and each creature you choose gain a +10 bonus to DEX (Stealth) checks and leave no tracks."
+  },
+  "srd-passwall": {
+    "description": "A passage appears at a visible point on a wooden, plaster, or stone surface (e.g., wall, ceiling, floor) within rng. and lasts for the dur. Choose the opening's dimensions: ≤5 ft wide, ≤8 ft tall, and ≤20 ft deep. The passage doesn't destabilize the surrounding structure.\n\nWhen the opening disappears, creatures or objects still inside are safely ejected to the nearest unoccupied space to the surface on which you cast the spell."
+  },
+  "srd-phantasmal-force": {
+    "description": "A creature you can see within rng. makes an INT save. FAIL: you create a phantasmal obj., creature, or other phenomenon ≤ a 10-ft cube, in its mind, perceivable only to the tgt for the dur. The phantasm incl. sound, temperature, and other stimuli.\n\nThe tgt can take a Study action to examine the phantasm with an INT (Investigation) check vs. your SSDC. PASS: the tgt realizes it is an illusion and the spell ends.\n\nWhile affected, the tgt treats the phantasm as real and rationalizes illogical outcomes from interacting with it. If it falls through an illusory bridge and survives, it still believes the bridge exists and blames something else. An affected tgt can take dmg from the illusion if the phantasm represents a dangerous creature or hazard. On each of your turns, such a phantasm can deal 2d8 PSYC dmg to the tgt if it is in the phantasm's area or ≤ 5 ft of the phantasm. The tgt perceives the dmg as a type appropriate to the illusion."
+  },
+  "srd-phantasmal-killer": {
+    "description": "Tap into the nightmares of a creature you can see within rng. to create an illusion of its deepest fears, visible only to it. The tgt. makes a WIS save. FAIL: 4d10 PSYC dmg and disadv. on ability checks and ATKs for the dur. PASS: ½ dmg and the spell ends.\n\nFor the dur., the tgt. repeats the WIS save at the end of each of its TURNs. FAIL: takes the PSYC dmg again. PASS: the spell ends.",
+    "higherLevels": "The dmg increases by 1d10 for each slot level above 4."
+  },
+  "srd-phantom-steed": {
+    "description": "A Large, quasi-real horselike creature appears on the ground in an unoccupied space of your choice within range. You decide its appearance; it is equipped with a saddle, bit, and bridle. Equipment created by the spell vanishes if carried >10 ft from the steed.\n\nFor the dur., you or a creature you choose can ride the steed. The steed uses the Riding Horse stat block, except its SPD is 100 ft and it can travel 13 miles in 1 h. When the spell ends, the steed gradually fades, giving the rider 1 min to dismount. The spell ends early if the steed takes any dmg."
+  },
+  "srd-planar-ally": {
+    "description": "You beseech a known otherworldly entity (a god, demon prince, or similar cosmic power) for aid. It sends a loyal Celestial, Elemental, or Fiend to appear in an unoccupied space within rng. If you name a specific creature, you can request it, though the GM may send a different one.\n\nThe creature is under no compulsion to obey. You can ask it to perform a service for payment, but it isn't obliged. The task can be simple (e.g., fly you across a chasm, help fight) or complex (spy, protect you in a dungeon). You must be able to communicate with it to bargain.\n\nPayment varies: a Celestial might require a large gold/magic item donation to a temple, a Fiend might demand a living sacrifice or treasure, or some might require you to undertake a quest.\n\nPricing:\n- Task measured in min: 100 GP per min\n- Task measured in h: 1,000 GP per h\n- Task measured in d (≤10 d): 10,000 GP per d\n\nGM can adjust based on circumstances. If the task aligns with the creature's ethos, payment may be halved or waived. Nonhazardous tasks typically take ½ the suggested payment; especially dangerous tasks may require more. Creatures rarely accept suicidal tasks.\n\nAfter completing the task or when the agreed duration expires, the creature returns to its home plane after reporting back if possible. If you can't agree on a price, it immediately returns to its home plane."
+  },
+  "srd-planar-binding": {
+    "description": "A Celestial, Elemental, Fey, or Fiend must stay in rng. throughout casting (typically summoned and trapped in the center of an inverted Magic Circle). When casting ends, it must PASS a CHA save or be bound to serve you for the dur. If another spell summoned or created it, extend that spell's dur. to match this spell's.\n\nA bound creature must follow your commands to the best of its ability (e.g. accompany you on an adventure, guard a location, or deliver a message). If the creature is Hostile, it strives to twist your commands to achieve its own objectives. If it completes your commands before the spell ends, it travels to report to you on the same plane. If you're on another plane, it returns to the binding site and stays until the spell ends.",
+    "higherLevels": "The dur. increases with a slot of level 6 (10 d), 7 (30 d), 8 (180 d), and 9 (366 d)."
+  },
+  "srd-plane-shift": {
+    "description": "You and ≤8 willing creatures linking hands in a circle are transported to another plane. You may specify a destination in general terms (e.g., a city on the Elemental Plane of Fire or a palace on the 2nd level of the Nine Hells); you appear in or near it, as determined by the GM.\n\nAlternatively, if you know the sigil sequence of a teleportation circle on another plane, the spell can take you to that circle. If the circle is too small for all transported creatures, they appear in the closest unoccupied spaces next to it."
+  },
+  "srd-plant-growth": {
+    "description": "The casting time determines the effect.\n\n**Overgrowth (Action).** Choose a pt. within rng. All normal plants in a 100-ft rad. Sphere centered on it become thick and overgrown. A creature moving through that area must spend 4 ft of movement per 1 ft moved. You can exclude one or more areas of any size within the spell's area.\n\n**Enrichment (8 hours).** All plants in a half-mile radius centered on a pt. within rng. become enriched for 365 d. They yield twice the normal food when harvested. They can benefit from only 1 Plant Growth per year."
+  },
+  "srd-poison-spray": {
+    "description": "Spray toxic mist at a creature in range. Make a ranged spell attack vs. the target. Hit: 1d12 Poison dmg.\n\n**CTP+.** Dmg increases by 1d12 at lvl 5 (2d12), 11 (3d12), and 17 (4d12)."
+  },
+  "srd-polymorph": {
+    "description": "Attempt to transform a creature you can see within range into a Beast. The tgt. must succeed on a WIS save or shape-shift into a Beast form for the dur. The form can be any Beast you choose with CR no higher than the target's CR, or no higher than the target's level if the target has no CR. The tgt.'s game statistics are replaced by the chosen Beast's stat block, but it retains its alignment, personality, creature type, HP, and Hit Point Dice.\n\nThe tgt. gains Temporary HP equal to the Beast form's HP. These vanish if any remain when the spell ends. The spell ends early on the tgt. if it has no Temporary HP left.\n\nThe tgt.'s actions are limited by the new form's anatomy, and it can't speak or cast spells.\n\nThe tgt.'s gear melds into the new form. It can't use or benefit from that equipment."
+  },
+  "srd-power-word-heal": {
+    "description": "One creature you can see in range regains all HP. Any Charmed, Frightened, Paralyzed, Poisoned, and Stunned conditions on it end. If Prone, it can use its Reaction to stand."
+  },
+  "srd-power-word-kill": {
+    "description": "Compel 1 creature you can see within rng. to die. If tgt. has ≤100 HP, it dies. Otherwise, it takes 12d12 PSYC dmg."
+  },
+  "srd-power-word-stun": {
+    "description": "Overwhelm the mind of 1 creature you can see within rng. If the tgt has ≤150 HP, it has the Stunned cond. Otherwise, its SPD is 0 until the start of your next turn.\n\nThe Stunned tgt makes a CON save at the end of each of its turns, ending the cond on itself on a PASS."
+  },
+  "srd-prayer-of-healing": {
+    "description": "Choose up to five creatures that remain within range for the entire casting. They gain the benefits of a SR and regain 2d8 HP. A creature can't benefit again until it finishes a LR.",
+    "higherLevels": "Healing increases by 1d8 per spell slot level above 2."
+  },
+  "srd-prestidigitation": {
+    "description": "Create a magical effect within rng. Choose 1 option. If cast multiple times, ≤3 non-inst. effects can be active at once.\n\n- **Sensory Effect.** Inst., harmless sensory effect (e.g. sparks, wind puff, faint notes, odd odor).\n- **Fire Play.** Inst. light or snuff a candle, torch, or small campfire.\n- **Clean or Soil.** Inst. clean or soil an obj. ≤1 cubic foot.\n- **Minor Sensation.** Chill, warm, or flavor ≤1 cubic foot of nonliving material for 1 h.\n- **Magic Mark.** A color, small mark, or symbol appears on an obj. or surface for 1 h.\n- **Minor Creation.** Create a nonmagical trinket or illus. image that fits in your hand; lasts until the end of your next turn. A trinket deals no dmg and has no monetary worth."
+  },
+  "srd-prismatic-spray": {
+    "description": "Eight rays flash from you in a 60-ft Cone. Each creature in the Cone makes a DEX save. For each tgt., roll 1d8 to determine the affecting ray.\n\n| 1d8 | Ray |\n| --- | --- |\n| 1 | **Red.** FAIL: 12d6 FIRE dmg. PASS: ½ dmg. |\n| 2 | **Orange.** FAIL: 12d6 ACID dmg. PASS: ½ dmg. |\n| 3 | **Yellow.** FAIL: 12d6 LGTN dmg. PASS: ½ dmg. |\n| 4 | **Green.** FAIL: 12d6 POIS dmg. PASS: ½ dmg. |\n| 5 | **Blue.** FAIL: 12d6 COLD dmg. PASS: ½ dmg. |\n| 6 | **Indigo.** FAIL: tgt. has Restrained and makes a CON save at the end of each of its turns. 3 successes end the cond.; 3 failures give Petrified until freed by an effect like *Greater Restoration*. Successes and failures needn't be consecutive; track both until 3 of a kind. |\n| 7 | **Violet.** FAIL: tgt. has Blinded and makes a WIS save at the start of your next turn. PASS: cond. ends. FAIL: cond. ends and creature teleports to another plane (GM's choice). |\n| 8 | **Special.** Tgt. is struck by 2 rays. Roll twice, rerolling any 8. |"
+  },
+  "srd-prismatic-wall": {
+    "description": "A shimmering, multicolored, opaque vertical wall of light forms, up to 90 ft long, 30 ft high, and 1 inch thick, centered on a point in rng. Alternatively, shape a globe ≤30 ft in diameter centered on a point in rng. Lasts dur. If placed in a space occupied by a creature, spell ends instantly with no effect.\n\nThe wall sheds Bright Light within 100 ft and Dim Light for an additional 100 ft. You and creatures you designate at casting can pass through and be near it without harm. Another creature that can see the wall and moves within 20 ft of it or starts its TURN there must succeed on a CON save or have the Blinded cond. for 1 min.\n\nThe wall has 7 layers, each a different color. A creature reaching into or passing through the wall does so 1 layer at a time through all layers. Each layer forces a DEX save or the creature is affected per the Prismatic Layers table.\n\nThe wall (AC 10) can be destroyed 1 layer at a time, in order red to violet, by means specific to each layer. A destroyed layer is gone for the dur. *Antimagic Field* has no effect on the wall; *Dispel Magic* affects only the violet layer.\n\n**Prismatic Layers**\n\n| Order | Effects |\n| --- | --- |\n| 1 | **Red.** *FAIL:* 12d6 FIRE dmg. *PASS:* ½ dmg. *Additional:* Nonmagical ranged attacks can't pass through; destroyed if it takes ≥25 COLD dmg. |\n| 2 | **Orange.** *FAIL:* 12d6 ACID dmg. *PASS:* ½ dmg. *Additional:* Magical ranged attacks can't pass through; destroyed by a strong wind (e.g. *Gust of Wind*). |\n| 3 | **Yellow.** *FAIL:* 12d6 LGTN dmg. *PASS:* ½ dmg. *Additional:* Destroyed if it takes ≥60 FORCE dmg. |\n| 4 | **Green.** *FAIL:* 12d6 POIS dmg. *PASS:* ½ dmg. *Additional:* *Passwall* or another spell of equal or greater level that can open a portal on a solid surface destroys it. |\n| 5 | **Blue.** *FAIL:* 12d6 COLD dmg. *PASS:* ½ dmg. *Additional:* Destroyed if it takes ≥25 FIRE dmg. |\n| 6 | **Indigo.** *FAIL:* Tgt has Restrained and makes a CON save at the end of each of its TURNs. 3 successes end the cond.; 3 failures give Petrified until freed by an effect like *Greater Restoration*. Successes and failures needn't be consecutive; track both until 3 of a kind. *Additional:* Spells can't be cast through; destroyed by Bright Light from *Daylight*. |\n| 7 | **Violet.** *FAIL:* Tgt has Blinded and makes a WIS save at the start of your next TURN. PASS: cond. ends. FAIL: cond. ends and the creature teleports to another plane (GM's choice). *Additional:* Destroyed by *Dispel Magic*. |"
+  },
+  "srd-private-sanctum": {
+    "description": "You secure an area within range. The area is a Cube from 5 ft to 100 ft on each side. Lasts for the dur.\n\nOn casting, choose any of these properties:\n- Sound can't pass through the barrier at the edge of the warded area.\n- The barrier appears dark and foggy, blocking vision (incl. Darkvision) through it.\n- Sensors from Divination spells can't appear inside or pass through the perimeter barrier.\n- Creatures in the area can't be targeted by Divination spells.\n- Nothing can teleport into or out of the warded area.\n- Planar travel is blocked within the warded area.\n\nCasting on the same spot every day for 365 days makes it last until dispelled.",
+    "higherLevels": "Increase the Cube's size by 100 ft for each slot level above 4."
+  },
+  "srd-produce-flame": {
+    "description": "A flickering flame appears in your hand for the dur. It emits no heat, ignites nothing, and sheds Bright Light in a 20-ft rad. and Dim Light for an additional 20 ft. The spell ends if you cast it again.\n\nUntil the spell ends, you can take a Magic action to hurl fire at a creature or obj. ≤60 ft of you. Make a ranged SATK. On a hit, the tgt. takes 1d8 FIRE dmg.\n\n**CTP+.** The dmg increases by 1d8 at lvl 5 (2d8), 11 (3d8), and 17 (4d8)."
+  },
+  "srd-programmed-illusion": {
+    "description": "Create an illusion of an object, creature, or other visible phenomenon within range that activates on a specific trigger; imperceptible until then. Max 30-ft Cube. You decide its behavior and sounds at casting. Scripted performance lasts ≤5 min.\n\nWhen the trigger occurs, the illusion appears and performs as described. After performing, it disappears and is dormant for 10 min, then can activate again.\n\nTrigger can be as general or detailed as desired, but must be based on visual or audible phenomena within 30 ft of the area.\n\nPhysical interaction reveals it as illusory (things pass through). A creature using the Study action can determine it is an illusion with a successful INT (Investigation) check vs. your SSDC. A creature that discerns it can see through the image, and any noise it makes sounds hollow to that creature."
+  },
+  "srd-project-image": {
+    "description": "Create an illusory, intangible copy of yourself for the dur. It appears at any location within range you've seen before, ignoring obstacles, and looks and sounds like you. If it takes any dmg, it disappears and the spell ends.\n\nYou can see through its eyes and hear through its ears as if in its space. As a Magic A, you can move it ≤60 ft and make it gesture, speak, and behave as you choose; it perfectly mimics your mannerisms.\n\nPhysical interaction reveals it as illusory (things pass through). A creature using the Study A can determine it's an illusion with a successful INT (Investigation) check vs. your SSDC. If a creature discerns the illusion, it can see through the image, and any noise the image makes sounds hollow to that creature."
+  },
+  "srd-protection-from-energy": {
+    "description": "For the dur., the willing creature you touch has RES to 1 dmg type of your choice: ACID, COLD, FIRE, LGTN, or THUN."
+  },
+  "srd-protection-from-evil-and-good": {
+    "description": "Until the spell ends, 1 willing creature you touch is protected vs. Aberrations, Celestials, Elementals, Fey, Fiends, and Undead. Such creatures have disadv. on ATK vs. the tgt. The tgt can't be possessed by them or gain the Charmed or Frightened cond. from them. If already possessed, Charmed, or Frightened by such a creature, the tgt has adv. on any new save vs. the relevant effect."
+  },
+  "srd-protection-from-poison": {
+    "description": "Touch a creature to end the Poisoned condition on it. For the duration, the target has adv. on saves to avoid or end the Poisoned condition and RES to POIS dmg."
+  },
+  "srd-purify-food-and-drink": {
+    "description": "Remove poison and rot from nonmagical food and drink in a 5-ft-rad. sphere centered on a pt. within rng."
+  },
+  "srd-raise-dead": {
+    "description": "Touch revives a dead creature dead ≤10 d that wasn't Undead when it died. It returns with 1 HP; poisons affecting it at death are neutralized. Mortal wounds close, but missing body parts aren't restored. If it lacks body parts/organs integral to survival (e.g., its head), the spell automatically fails. The tgt takes a -4 penalty to D20 Tests; each LR it finishes reduces the penalty by 1 until 0."
+  },
+  "srd-ray-of-enfeeblement": {
+    "description": "A creature in rng. makes a CON save. PASS: it has disadv. on the next attack roll it makes before the start of your next turn. FAIL: it has disadv. on STR-based d20 tests for the dur. and subtracts 1d8 from all its dmg rolls. It repeats the save at the end of each of its turns, ending the spell on a success."
+  },
+  "srd-ray-of-frost": {
+    "description": "Ranged SATK vs. a creature in rng.; hit: 1d8 COLD dmg and SPD -10 ft until SONT.\n\n**CTP+.** Dmg +1d8 at lvl 5 (2d8), 11 (3d8), 17 (4d8)."
+  },
+  "srd-ray-of-sickness": {
+    "description": "Shoot a greenish ray at a creature within range. Make a ranged spell attack vs. the target. HIT: 2d8 Poison dmg and the target is Poisoned until the end of your next turn.",
+    "higherLevels": "Dmg increases by 1d8 per spell slot level above 1."
+  },
+  "srd-regenerate": {
+    "description": "A creature you touch regains 4d8 + 15 HP. For the dur., the tgt. regains 1 HP at the start of each of its turns, and any severed body parts regrow after 2 min."
+  },
+  "srd-reincarnate": {
+    "description": "Touch a dead Humanoid or piece of one. If dead ≤10 d, the spell forms a new body and calls the soul into it. Roll 1d10 on the table for the body's species, or the GM chooses another playable species.\n\n| 1d10 | Species | 1d10 | Species |\n|---|---|---|---|\n| 1 | Roll again | 6 | Goliath |\n| 2 | Dragonborn | 7 | Halfling |\n| 3 | Dwarf | 8 | Human |\n| 4 | Elf | 9 | Orc |\n| 5 | Gnome | 10 | Tiefling |\n\nThe reincarnated creature makes any choices its species' description offers and recalls its former life. It keeps its original capabilities except it loses its previous species' traits and gains the new species' traits."
+  },
+  "srd-remove-curse": {
+    "description": "Touch ends all curses on 1 creature or obj. If the obj is a cursed magic item, its curse remains, but the spell breaks the owner's attunement so it can be removed or discarded."
+  },
+  "srd-resilient-sphere": {
+    "description": "A sphere encloses a Large or smaller creature or obj. within rng. An unwilling creature must pass a DEX save or be enclosed for the dur.\n\nNothing can cross the barrier either way, including objects, energy, and spell effects. Creatures inside can breathe. The sphere is immune to all dmg. Outside attacks and effects can't damage creatures or obj. inside, and creatures inside can't damage anything outside.\n\nThe sphere is weightless and just big enough to hold its contents. An enclosed creature can use an action to push its walls and roll it at up to half its SPD. Other creatures can pick it up and move it.\n\nDisintegrate destroys the sphere when targeted at it and leaves everything inside unharmed."
+  },
+  "srd-resistance": {
+    "description": "Touch a willing creature and choose a dmg type: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. Until the spell ends, when it takes dmg of that type, it reduces the total by 1d4. A creature can benefit only once per turn."
+  },
+  "srd-resurrection": {
+    "description": "Touch revives a dead creature dead ≤1 century, that didn't die of old age and wasn't Undead at death. It returns with all HP; poisons affecting it at death are neutralized; mortal wounds close and missing body parts restored.\n\nThe target takes a −4 penalty to D20 Tests. After each Long Rest, the penalty decreases by 1 until 0.\n\nReviving a creature dead ≥365 d taxes you: until you finish a Long Rest, you can't cast spells and have disadv. on D20 Tests."
+  },
+  "srd-reverse-gravity": {
+    "description": "Gravity reverses in a 50-ft-radius, 100-ft-high Cyl centered on a pt. within rng. Creatures and obj. not anchored to the ground fall upward to the Cyl's top. A creature can make a DEX save to grab a fixed obj. it can reach, avoiding the upward fall. If a ceiling or anchored obj. is encountered during the upward fall, creatures and obj. strike it as in a downward fall. If an affected creature or obj. reaches the Cyl's top without striking anything, it hovers there for the dur. When the spell ends, affected obj. and creatures fall downward."
+  },
+  "srd-revivify": {
+    "description": "Touch a creature that died within the last min. It revives with 1 HP. Can't revive a creature that died of old age, and doesn't restore missing body parts."
+  },
+  "srd-rope-trick": {
+    "description": "Touch a rope. One end rises until the rope hangs vertically or reaches a ceiling. At upper end, an Invisible 3-ft-by-5-ft portal opens to an extradimensional space lasting until spell ends. Space reachable by climbing rope; rope can be pulled into or dropped out of it. Space holds ≤8 Medium or smaller creatures. Attacks, spells, and other effects can't pass in or out; creatures inside can see through portal. Anything inside drops out when spell ends."
+  },
+  "srd-sacred-flame": {
+    "description": "Flame-like radiance descends on a creature you can see within range. The target must succeed on a DEX save or take 1d8 RADI dmg. The target gains no benefit from Half Cover or TQC for this save.\n\n**CTP+.** The damage increases by 1d8 at lvl 5 (2d8), 11 (3d8), and 17 (4d8)."
+  },
+  "srd-sanctuary": {
+    "description": "Ward a creature in range. Until the spell ends, any creature targeting the warded creature with an attack roll or a damaging spell must succeed on a WIS save or choose a new tgt. or lose the ATK or spell. Does not protect vs. AoE. Ends if the warded creature makes an attack roll, casts a spell, or deals dmg."
+  },
+  "srd-scorching-ray": {
+    "description": "Hurl 3 fiery rays at one or several targets within range. Make a ranged SATK for each ray. Hit: 2d6 FIRE dmg.",
+    "higherLevels": "Create 1 additional ray per slot level above 2."
+  },
+  "srd-scrying": {
+    "description": "Choose a creature on your plane. It makes a WIS save with the modifiers below. It feels uneasy and doesn't know what it's saving against.\n\n| Your knowledge of the target | Save modifier |\n| --- | --- |\n| Secondhand (heard of it) | +5 |\n| Firsthand (met it) | +0 |\n| Extensive (know it well) | −5 |\n\n| Your physical connection to the target | Save modifier |\n| --- | --- |\n| Picture or other likeness | −2 |\n| Garment or other possession | −4 |\n| Body part, lock of hair, or bit of nail | −10 |\n\nPASS: No effect. You can't use this spell on the target again for 24 h.\n\nFAIL: An Invisible, intangible sensor appears within 10 ft of the target and moves with it, staying within 10 ft for the dur. You can see and hear through it as if there. To anything that can see it, it looks like a glowing orb about the size of your fist.\n\nYou can instead target a location you've seen. The sensor appears there and stays put."
+  },
+  "srd-searing-smite": {
+    "description": "Take this Bonus Action immediately after hitting with a melee weapon or Unarmed Strike. The target takes an extra 1d6 FIRE dmg from the hit. At the start of each of its turns until the spell ends, it takes 1d6 FIRE dmg, then makes a CON save. FAIL: spell continues. PASS: spell ends.",
+    "higherLevels": "All dmg increases by 1d6 per slot level above 1."
+  },
+  "srd-secret-chest": {
+    "description": "Hide a chest and its contents on the Ethereal Plane. Touch the chest and its miniature replica (M components). The chest holds ≤12 cubic feet of nonliving material (3 ft × 2 ft × 2 ft).\n\nWhile the chest is on the Ethereal Plane, you can take a Magic A and touch the replica to recall it; it appears in an unoccupied space on the ground ≤5 ft from you. You can return it to the Ethereal Plane by taking a Magic A to touch both the chest and replica.\n\nAfter 60 d, each day's end has a cumulative 5% chance the spell ends. The spell also ends if you cast it again or if the Tiny replica chest is destroyed. If the spell ends while the larger chest is on the Ethereal Plane, it remains there to be found."
+  },
+  "srd-see-invisibility": {
+    "description": "For the dur., see Invisible creatures and obj. as if visible and see into the Ethereal Plane, where creatures and obj. appear ghostly."
+  },
+  "srd-seeming": {
+    "description": "Give each creature of your choice that you can see within range an illusory appearance. An unwilling target can make a CHA save; on a success, it is unaffected.\n\nYou can give the same or different appearances to targets. The spell can change the appearance of bodies and equipment. Each creature can seem 1 ft shorter or taller and appear heavier or lighter. A target's new appearance must have the same basic arrangement of limbs, but the illusion's extent is otherwise up to you. The spell lasts for the duration.\n\nThe changes fail to hold up to physical inspection (e.g., objects pass through an added hat).\n\nA creature that takes the Study action to examine a target can make an INT (Investigation) check vs. your SSDC. On a success, it becomes aware that the target is disguised."
+  },
+  "srd-sending": {
+    "description": "Send a short message of 25 words or fewer to a creature you have met or one described to you by someone who has met it. The tgt. hears it mentally, recognizes you as sender if it knows you, and can answer similarly immediately. Targets understand the message's meaning. You can send across any distance and even to other planes, but if the tgt. is on a different plane, there is a 5% chance the message doesn't arrive; you know if delivery fails. Upon receiving it, a creature can block your ability to reach it again with this spell for 8 h. If you try during that time, you learn you are blocked and the spell fails."
+  },
+  "srd-sequester": {
+    "description": "Touch an obj. or willing creature to sequester it magically. For the dur., the tgt. has the Invisible cond. and can't be targeted by Divination spells, detected by magic, or viewed remotely with magic.\n\nIf the tgt. is a creature, it enters suspended animation: it has the Unconscious cond., doesn't age, and needs no food, water, or air.\n\nYou can set a condition to end the spell early. It can be anything you choose, but it must occur or be visible ≤1 mile of the tgt. The spell also ends if the tgt. takes any dmg."
+  },
+  "srd-shapechange": {
+    "description": "You shape-shift into another creature for the dur. or until you take a Magic A to shape-shift into a different eligible form. The new form must be a creature with CR ≤ your lvl or CR. You must have seen that sort of creature before; it can't be a Construct or Undead.\n\nWhen you cast the spell, you gain Temporary HP equal to the HP of the first form you shape-shift into. These Temporary HP vanish if any remain when the spell ends.\n\nYour game statistics are replaced by the chosen form's stat block, but you retain your creature type; alignment; personality; INT, WIS, and CHA scores; HP; Hit Point Dice; proficiencies; and ability to communicate. If you have the Spellcasting feature, you retain it too.\n\nUpon shape-shifting, you determine whether your equipment drops to the ground or changes in size and shape to fit the new form while you're in it."
+  },
+  "srd-shatter": {
+    "description": "A loud noise erupts at a point you choose within range. Each creature in a 10-ft-radius Sphere centered there makes a CON save. FAIL: 3d8 Thunder dmg. PASS: ½ dmg. Constructs have disadv. on the save. Nonmagical objects in the area also take the dmg unless worn or carried.",
+    "higherLevels": "Dmg increases by 1d8 per spell slot level above 2."
+  },
+  "srd-shield": {
+    "description": "An unseen force barrier gives you +5 AC, including vs. the triggering attack, and prevents all Magic Missile dmg until your next turn starts. Take this Reaction when an attack roll hits you or Magic Missile targets you."
+  },
+  "srd-shield-of-faith": {
+    "description": "A creature you choose within range gains +2 AC for the duration."
+  },
+  "srd-shillelagh": {
+    "description": "A Club or Quarterstaff you hold is imbued with nature's power. For the duration, you can use your spellcasting ability instead of STR for ATK and dmg rolls of melee attacks with that weapon, and its damage die becomes a d8. If the attack deals damage, it can be FORCE or the weapon's normal damage type (your choice). The spell ends early if you cast it again or if you let go of the weapon.\n\n**CTP+.** The damage die changes at lvl 5 (d10), 11 (d12), and 17 (2d6)."
+  },
+  "srd-shining-smite": {
+    "description": "The tgt. hit by the strike takes extra 2d6 RADI dmg from the ATK. Until the spell ends, the tgt. sheds Bright Light in a 5-ft rad., attack rolls against it have adv., and it can't benefit from the Invisible cond.\n\n^ Taken immediately after hitting a creature with a Melee weapon or Unarmed Strike.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 2."
+  },
+  "srd-shocking-grasp": {
+    "description": "Make a melee SATK vs. a creature you try to touch. Hit: 1d8 LGTN dmg, and the tgt. can't make Opportunity Attacks until the start of its next turn.\n\n**CTP+.** Dmg increases by 1d8 at lvl 5 (2d8), 11 (3d8), and 17 (4d8)."
+  },
+  "srd-silence": {
+    "description": "For the dur., no sound can be created within or pass through a 20-ft-rad. Sphere centered on a pt. you choose within rng. A creature or obj. entirely inside the Sphere has IMM to THUN dmg, and creatures have the Deafened cond. while entirely inside it. Casting a spell with a V component is impossible there."
+  },
+  "srd-silent-image": {
+    "description": "Create a purely visual image of an object, creature, or visible phenomenon ≤15-ft Cube at a spot in range, lasting for the duration; no sound, smell, or other sensory effects.\n\nAs a Magic action, move the image to any spot in range and alter its appearance so movement looks natural (e.g., a creature appears to walk).\n\nPhysical interaction reveals it is an illusion, as things pass through it. A creature using a Study action to examine it can determine it is an illusion with a successful INT (Investigation) check vs. your SSDC. A creature that discerns the illusion can see through the image."
+  },
+  "srd-simulacrum": {
+    "description": "Choose 1 Beast or Humanoid within 10 ft of you for the entire casting. Finish casting by touching both the creature and a same-size pile of ice or snow; the pile becomes the simulacrum, a creature.\n\nIt uses the original's game statistics at time of casting, except it is a Construct, its HP max is half the original's, and it can't cast this spell.\n\nThe simulacrum is Friendly to you and creatures you designate, obeys your commands, and acts on your TURN in combat. It can't gain levels or take SRs or LRs.\n\nIf damaged, its only HP recovery is repairing it during your LR, expending components worth 100 GP per HP restored; it must stay ≤5 ft from you for the repair.\n\nIt lasts until it drops to 0 HP, then reverts to snow and melts. Casting this spell again instantly destroys any simulacrum you created with it."
+  },
+  "srd-sleep": {
+    "description": "Choose creatures in a 5-ft-radius Sphere centered on a point within rng. On a failed WIS save, a chosen creature is Incapacitated until the end of its next turn, when it repeats the save. On a second FAIL, the tgt. is Unconscious for the dur. The spell ends on a tgt. if it takes dmg or someone within 5 ft of it takes an A to shake it out of the spell. Creatures that don't sleep (e.g., elves) or have IMM to the Exhaustion cond. automatically PASS."
+  },
+  "srd-sleet-storm": {
+    "description": "Sleet fills a 40-ft-tall, 20-ft-radius Cylinder centered on a point you choose within range. Until the spell ends, the area is Heavily Obscured, exposed flames are doused, and the ground is Difficult Terrain. A creature entering the Cylinder for the first time on a turn or starting its turn there falls Prone and loses Concentration on a failed DEX save."
+  },
+  "srd-slow": {
+    "description": "Alter time around ≤6 creatures of your choice in a 40-ft Cube within rng. Each target is affected for the duration on a failed WIS save.\n\nAffected target: SPD halved; -2 penalty to AC and DEX saves; can't take R. On its turns, it can take either an A or a BA, not both, and can make only 1 ATK if it takes the Attack action. If it casts a spell with an S component, 25 percent chance the spell fails (gestures too slow).\n\nAn affected target repeats the save at the end of each of its turns, ending the spell on itself on success."
+  },
+  "srd-sorcerous-burst": {
+    "description": "Make a ranged spell attack vs. 1 creature or obj. within range On a hit, deal 1d8 dmg of your choice: ACID, COLD, FIRE, Lightning, Poison, Psychic, or Thunder.\n\nIf you roll an 8 on a d8 for this spell, you can roll another d8 and add it to the dmg. The max number of extra d8s you can add equals your spellcasting ability modifier.\n\n**CTP+:** dmg increases by 1d8 at lvl 5 (2d8), 11 (3d8), and 17 (4d8)."
+  },
+  "srd-spare-the-dying": {
+    "description": "Choose a creature in range with 0 HP that isn't dead. It becomes Stable.\n\n**CTP+.** Range doubles at lvl 5 (30 ft), 11 (60 ft), and 17 (120 ft)."
+  },
+  "srd-speak-with-animals": {
+    "description": "For the duration, understand and speak with Beasts and use any Influence action skill option with them. Most Beasts say little beyond survival or companionship but can at least tell you about nearby locations and monsters, including what they sensed in the past day."
+  },
+  "srd-speak-with-dead": {
+    "description": "You give a corpse within range a semblance of life so it answers your questions. It must have a mouth; the spell fails if the creature was Undead when it died or if the corpse was targeted by this spell in the past 10 d.\n\nUntil the spell ends, ask the corpse ≤5 questions. It knows only what it knew in life, incl. languages. Answers are usually brief, cryptic, or repetitive; it is not compelled to answer truthfully if you are antagonistic or it recognizes you as an enemy. The spell returns only its animating spirit, not its soul; it can't learn new information, doesn't comprehend events since death, and can't speculate about the future."
+  },
+  "srd-speak-with-plants": {
+    "description": "You imbue plants in an immobile 30-ft EMAN with limited sentience and animation, letting them communicate with you and follow simple commands. You can question plants about events in the area within the past day, gaining info about creatures that passed, weather, and other circumstances.\n\nYou can also turn Difficult Terrain caused by plant growth (e.g., thickets and undergrowth) into ordinary terrain for the dur. Or turn ordinary terrain where plants are present into Difficult Terrain for the dur.\n\nPlants can't uproot themselves and move about, but can move branches, tendrils, and stalks for you.\n\nIf a Plant creature is in the area, you can communicate with it as if you shared a common language."
+  },
+  "srd-spider-climb": {
+    "description": "Until the spell ends, one willing creature you touch can move up, down, and across vertical surfaces and along ceilings while leaving its hands free. The target also gains a Climb SPD equal to its SPD.",
+    "higherLevels": "You can target 1 additional creature for each slot level above 2."
+  },
+  "srd-spike-growth": {
+    "description": "Hard spikes and thorns make ground in a 20-ft-radius Sphere centered within range Difficult Terrain for the duration. Creatures take 2d4 Piercing dmg per 5 ft traveled into or within it.\n\nThe ground looks natural. A creature that can't see the area at casting must take a Search action and pass a WIS (Perception or Survival) check vs. your SSDC to spot the hazard before entering."
+  },
+  "srd-spirit-guardians": {
+    "description": "Protective spirits flit around you in a 15-ft EMAN for the dur. If you are good or neutral, their spectral form appears angelic or fey (your choice). If you are evil, they appear fiendish.\n\nWhen you cast this spell, you can designate creatures to be unaffected by it. Any other creature's SPD is halved in the EMAN, and whenever the EMAN enters a creature's space and whenever a creature enters the EMAN or ends its TURN there, the creature must make a WIS save. FAIL: the creature takes 3d8 RADI dmg (if you are good or neutral) or 3d8 NECR dmg (if you are evil). PASS: ½ dmg. A creature makes this save only once per TURN.",
+    "higherLevels": "The dmg increases by 1d8 for each slot level above 3."
+  },
+  "srd-spiritual-weapon": {
+    "description": "Create a floating spectral force shaped like a weapon of your choice; it lasts for the dur. It appears in range in a space you choose. You can immediately make one melee spell attack vs 1 creature ≤5 ft from the force. Hit: FORCE dmg = 1d8 + your spellcasting ability modifier.\n\nAs a BA on later turns, move the force ≤20 ft and repeat the ATK vs a creature ≤5 ft from it.",
+    "higherLevels": "Dmg +1d8 per slot level above 2."
+  },
+  "srd-starry-wisp": {
+    "description": "Launch a mote of light at 1 creature or obj. within range. Make a ranged SATK. On hit: 1d8 RADI dmg; until the end of your next turn, the target emits Dim Light in a 10-ft rad. and can't benefit from Invisible.\n\n**CTP+.** Dmg increases by 1d8 at lvl 5 (2d8), 11 (3d8), and 17 (4d8)."
+  },
+  "srd-stinking-cloud": {
+    "description": "Create a 20-ft-rad. Sphere of yellow, nauseating gas centered on a point within range The cloud is Heavily Obscured and lasts for the dur. or until a strong wind (e.g. Gust of Wind) disperses it.\n\nEach creature that starts its TURN in the Sphere must succeed on a CON save or have the Poisoned cond. until the end of the current TURN. While Poisoned this way, the creature can't take an A or BA."
+  },
+  "srd-stone-shape": {
+    "description": "Touch a stone obj. of Medium size or smaller, or a section of stone ≤5 ft in any dimension, and form it into any shape. You can shape a large rock into a weapon, statue, or coffer, make a small passage through a wall ≤5 ft thick, or shape a stone door or its frame to seal the door. The created obj. can have ≤2 hinges and a latch; finer mechanical detail isn't possible."
+  },
+  "srd-stoneskin": {
+    "description": "Until the spell ends, 1 willing creature you touch has RES to BLUD, PIER, and SLAS dmg."
+  },
+  "srd-storm-of-vengeance": {
+    "description": "A storm cloud centered within range spreads to a 300-ft radius for the duration. Each creature beneath it when it appears makes a CON save. On a failure, it takes 2d6 Thunder dmg and is Deafened for the duration.\n\nAt the start of your later turns, under the cloud:\n- **Turn 2.** Acid rain deals 4d6 Acid dmg to each creature and object.\n- **Turn 3.** Six bolts strike six different creatures or objects. Each target makes a DEX save, taking 10d6 Lightning dmg on failure or half on success.\n- **Turn 4.** Hail deals 2d6 Bludgeoning dmg to each creature.\n- **Turns 5-10.** Wind and freezing rain deal 1d6 Cold dmg to each creature. Until the spell ends, the area is Difficult Terrain and Heavily Obscured, ranged attacks with weapons are impossible there, and strong wind blows through it."
+  },
+  "srd-suggestion": {
+    "description": "Suggest a course of activity (≤25 words) to 1 creature you can see within rng. that can hear and understand you. It must sound achievable and not obviously deal dmg to the tgt. or its allies. The tgt. must succeed on a WIS save or be Charmed for the dur. or until you or your allies deal dmg to it. The Charmed tgt. pursues the suggestion to the best of its ability. If the activity can be completed in less time, the spell ends for the tgt. upon completion."
+  },
+  "srd-summon-dragon": {
+    "description": "You summon a Dragon spirit in an unoccupied space you can see within rng. It uses the Draconic Spirit stat block and disappears at 0 HP or when the spell ends.\n\nThe creature is an ally to you and your allies. It shares your INIT count but acts immediately after you. It obeys your verbal commands (no action required). If given none, it takes the Dodge action and uses its movement to avoid danger.\n\n## Draconic Spirit\n**Large Dragon, Neutral**\n**AC** 14 + spell level\n**HP** 50 + 10 per spell level above 5\n**SPD** 30 ft., Fly 60 ft., Swim 30 ft.\n\n| Ability | MOD | SAVE | Ability | MOD | SAVE | Ability | MOD / SAVE |\n|---|---|---|---|---|---|---|---|\n| STR 19 | +4 | +4 | DEX 14 | +2 | +2 | CON 17 | +3 / +3 |\n| INT 10 | +0 | +0 | WIS 14 | +2 | +2 | CHA 14 | +2 / +2 |\n\n**RES:** Acid, Cold, Fire, Lightning, Poison\n**IMM:** Charmed, Frightened, Poisoned\n**Senses:** Blindsight 30 ft., Darkvision 60 ft.; Passive Perception 12\n**Languages:** Draconic; understands languages you know\n\n**CR:** None (XP 0; PB equals your PB)\n\n**Traits:**\n- **_Shared Resistances:_** When you summon the spirit, choose 1 of its RES. You have RES to that dmg type until the spell ends.\n\n**Actions:**\n- **_Multiattack:_** The spirit makes Rend attacks equal to ½ the spell's level (round down), and uses Breath Weapon.\n- **_Rend:_** _Melee ATK:_ Bonus equals your spell attack mod., reach 10 ft. _Hit:_ 1d6 + 4 + spell level PIER.\n- **_Breath Weapon:_** _DEX SAVE:_ DC equals your SSDC, each creature in a 30-ft Cone. _FAIL:_ 2d6 dmg of a type the spirit has RES to (your choice when you cast the spell). _PASS:_ ½ dmg.",
+    "higherLevels": "Use the slot's level for the spell's level in the stat block."
+  },
+  "srd-sunbeam": {
+    "description": "You launch a sunbeam in a 5-ft-wide, 60-ft-long Line. Each creature in the Line makes a CON save. FAIL: 6d8 RADI dmg and Blinded until the start of your next turn. PASS: ½ dmg only.\n\nUntil the spell ends, you can take a Magic action to create a new Line of radiance.\n\nFor the dur., a mote of brilliant radiance shines above you. It sheds Bright Light in a 30-ft rad. and Dim Light for an additional 30 ft. This light is sunlight."
+  },
+  "srd-sunburst": {
+    "description": "Brilliant sunlight flashes in a 60-ft-rad. Sphere centered on a point you choose within range Each creature in the Sphere makes a CON save. FAIL: 12d6 RADI dmg and Blinded for 1 min. PASS: ½ dmg only.\n\nA creature Blinded by this spell makes another CON save at the end of each of its turns, ending the effect on itself on a success.\n\nThis spell dispels Darkness in its area created by any spell."
+  },
+  "srd-symbol": {
+    "description": "Inscribe a harmful glyph on a surface or inside a closable obj. Glyph covers ≤10-ft dia. An inscribed obj must stay in place; if moved >10 ft from the cast location, the glyph breaks and the spell ends without triggering.\n\nThe glyph is nearly imperceptible; noticing it requires a successful WIS (Perception) check vs. your SSDC.\n\nWhen inscribed, set the trigger and choose the effect: Death, Discord, Fear, Pain, Sleep, or Stunning.\n\n**Trigger.** You decide the trigger when casting. Surface glyphs commonly trigger on touch/step, removing a covering obj, or approaching within a set distance. Obj glyphs commonly trigger on opening the obj or seeing the glyph. You may refine the trigger so only certain creature types activate it (e.g. Aberrations) and set non-trigger conditions (e.g. a password).\n\nOnce triggered, the glyph glows, filling a 60-ft rad. Sphere with Dim Light for 10 min, after which the spell ends. Each creature in the Sphere when it activates is targeted, as is a creature entering the Sphere for the first time on a turn or ending its turn there. A creature is targeted only once per turn.\n\n**Death.** Each tgt. makes a CON save, taking 10d10 NECR dmg FAIL or ½ dmg PASS.\n\n**Discord.** Each tgt. makes a WIS save. FAIL: argues with other creatures for 1 min; incapable of meaningful communication and has disadv. on attack rolls and ability checks.\n\n**Fear.** Each tgt. must succeed on a WIS save or have the Frightened cond. for 1 min. While Frightened, it must move ≥30 ft away from the glyph on each of its turns, if able.\n\n**Pain.** Each tgt. must succeed on a CON save or have the Incapacitated cond. for 1 min.\n\n**Sleep.** Each tgt. must succeed on a WIS save or have the Unconscious cond. for 10 min. It awakens if it takes dmg or someone takes an A to shake it awake.\n\n**Stunning.** Each tgt. must succeed on a WIS save or have the Stunned cond. for 1 min.\n\n^ or glyph triggered"
+  },
+  "srd-telekinesis": {
+    "description": "You can move or manipulate creatures or objects by thought. When you cast the spell and as a Magic action on your later turns before it ends, choose 1 creature or object you can see within range and apply the appropriate effect. You can affect the same tgt. each rnd. or switch at any time, ending the effect on the prior target.\n\n**Creature.** Try to move a Huge or smaller creature. It must succeed on a STR save or you move it ≤30 ft in any direction within range. Until the end of your next turn it has the Restrained cond., and if lifted into the air it is suspended there. It falls at the end of your next turn unless you use this option on it again and it fails the save.\n\n**Object.** Try to move a Huge or smaller obj. If not worn or carried, you automatically move it ≤30 ft in any direction within range. If worn or carried by a creature, that creature must succeed on a STR save or you pull the obj. away and move it ≤30 ft in any direction within range.\n\nYou can exert fine control on obj. with your telekinetic grip, such as manipulating a simple tool, opening a door or container, stowing or retrieving an item from an open container, or pouring the contents from a vial."
+  },
+  "srd-telepathic-bond": {
+    "description": "Form a telepathic link among ≤8 willing creatures of your choice in range, linking each to all others for the dur. Creatures unable to communicate in any language are unaffected. Until the spell ends, targets can communicate telepathically through the bond regardless of shared language, over any distance but not across planes."
+  },
+  "srd-teleport": {
+    "description": "Instantly transport yourself and ≤8 willing creatures you can see within rng., or a single object you can see within rng., to a chosen destination. An obj. must be Large or smaller and not held/carried by an unwilling creature.\n\nThe destination must be known to you and on the same plane. Familiarity determines arrival; the DM rolls 1d100 on the table.\n\n**Teleportation Outcome**\n\n| Familiarity | Mishap | Similar Area | Off Target | On Target |\n| --- | --- | --- | --- | --- |\n| Permanent circle | — | — | — | 01-00 |\n| Linked object | — | — | — | 01-00 |\n| Very familiar | 01-05 | 06-13 | 14-24 | 25-00 |\n| Seen casually | 01-33 | 34-43 | 44-53 | 54-00 |\n| Viewed once or described | 01-43 | 44-53 | 54-73 | 74-00 |\n| False destination | 01-50 | 51-00 | — | — |\n\n**Familiarity terms:**\n- *Permanent circle*: a permanent teleportation circle whose sigil sequence you know.\n- *Linked object*: you possess an obj. taken from the destination within the last 6 months.\n- *Very familiar*: a place you have often visited, carefully studied, or can see when you cast this spell.\n- *Seen casually*: seen more than once but not very familiar.\n- *Viewed once or described*: seen once (possibly by magic) or known through another's description (e.g., a map).\n- *False destination*: a place that doesn't exist.\n\n**Mishap:** Difficult journey; each teleporting creature (or the target obj.) takes 3d10 Force dmg, and the DM rerolls on the table (multiple mishaps can occur, dealing dmg each time).\n\n**Similar Area:** You and your group (or the obj.) appear in the closest visually or thematically similar area.\n\n**Off Target:** You and your group (or the obj.) appear 2d12 miles from the destination in a random direction. Roll 1d8: 1 east, 2 southeast, 3 south, 4 southwest, 5 west, 6 northwest, 7 north, 8 northeast.\n\n**On Target:** You and your group (or the obj.) appear where intended."
+  },
+  "srd-teleportation-circle": {
+    "description": "As you cast, draw a 5-ft-radius circle on the ground with sigils linking your location to a permanent teleportation circle you choose whose sigil sequence you know on the same plane. A shimmering portal opens in the drawn circle and stays until the end of your next turn. Any creature entering instantly appears within 5 ft of the destination circle or in the nearest unoccupied space if the arrival space is occupied.\n\nWhen you first gain the ability to cast this spell, you learn sigil sequences for 2 Material Plane destinations (GM-determined). Each permanent circle has a unique sigil sequence. You may learn more; you can memorize a new sequence after studying it for 1 min.\n\nYou can create a permanent teleportation circle by casting this spell in the same location every day for 365 days."
+  },
+  "srd-thaumaturgy": {
+    "description": "Manifest a minor wonder within rng.; create one effect below. With repeated castings, up to three 1-minute effects can be active at once.\n\n- **Altered Eyes:** Alter your eyes' appearance for 1 min.\n- **Booming Voice:** Voice up to 3× as loud for 1 min; during this time, adv. on CHA (Intimidation) checks.\n- **Fire Play:** Cause flames to flicker, brighten, dim, or change color for 1 min.\n- **Invisible Hand:** Inst. cause an unlocked door or window to fly open or slam shut.\n- **Phantom Sound:** Create an inst. sound from a pt. of your choice within rng. (e.g. thunder rumble, raven cry, ominous whispers).\n- **Tremors:** Cause harmless ground tremors for 1 min."
+  },
+  "srd-thunderwave": {
+    "description": "You unleash thunderous energy. Each creature in a 15-ft Cube originating from you makes a CON save. FAIL: 2d8 Thunder dmg and pushed 10 ft away from you. PASS: ½ dmg only. Unsecured objects entirely within the Cube are also pushed 10 ft away from you. A thunderous boom is audible within 300 ft.",
+    "higherLevels": "Dmg increases by 1d8 per spell slot level above 1."
+  },
+  "srd-time-stop": {
+    "description": "You briefly stop time for all but yourself. No time passes for other creatures while you take 1d4 + 1 turns in a row, during which you can use actions and move normally.\n\nThe spell ends if an action you use or any effect you create during this period affects a creature other than you, or an obj. being worn or carried by someone other than you. It also ends if you move >1,000 ft from where you cast it."
+  },
+  "srd-tiny-hut": {
+    "description": "A 10-ft EMAN springs up around you and stays stationary for the dur. The spell fails if the EMAN can't fully encapsulate all creatures in its area.\n\nCreatures and obj. inside the EMAN when cast can move through freely; all others are barred. Spells of level 3 or lower can't be cast through it, and their effects can't extend into it.\n\nThe interior is comfortable and dry regardless of outside weather. Until the spell ends, you can command the interior to have Dim Light or Darkness (no A required). The EMAN is opaque from outside and any color you choose, but transparent from inside.\n\nThe spell ends early if you leave the EMAN or cast it again."
+  },
+  "srd-tongues": {
+    "description": "A touched creature understands any language it hears spoken or sees signed. Any creature that knows ≥1 language can understand the target if it hears its speech or sees its signs."
+  },
+  "srd-transport-via-plants": {
+    "description": "Creates a magical link between a Large or larger inanimate plant within rng. and another plant at any distance on the same plane. You must have seen or touched the destination plant at least once before. For the dur., any creature can step into the target plant and exit from the destination plant using 5 ft of movement."
+  },
+  "srd-tree-stride": {
+    "description": "Enter a living tree ≥ your size and move to another living tree of the same kind and at least your size, ≤500 ft away (entering costs 5 ft of movement). You instantly know all such trees within 500 ft. As part of the entering move, pass into one of those trees or step out of your current tree, appearing in a spot of your choice ≤5 ft from the destination tree (costs another 5 ft of movement). With no movement left, you appear ≤5 ft from the tree you entered. Usable only once on each of your turns. You must end each turn outside a tree."
+  },
+  "srd-true-polymorph": {
+    "description": "Choose 1 creature or nonmagical obj. you can see within rng. A creature shape-shifts into a different creature or nonmagical obj., or the obj. shape-shifts into a creature (obj. must be neither worn nor carried). Lasts dur. or until tgt. dies/is destroyed; if you maintain Conc. for the full dur., lasts until dispelled.\n\nAn unwilling creature can make a WIS save; PASS = unaffected.\n\n**Creature into Creature.** New form: any kind with CR ≤ tgt.'s CR or level. Tgt.'s game statistics replaced by new form's stat block, but it retains HP, Hit Point Dice, alignment, and personality. Tgt. gains Temporary HP equal to new form's HP; these vanish if any remain when spell ends. Tgt. is limited to actions permitted by new form's anatomy and can't speak or cast spells. Tgt.'s gear melds into new form; creature can't use or benefit from that equipment.\n\n**Object into Creature.** Object becomes any kind of creature whose size is ≤ obj.'s size and CR ≤ 9. Creature is Friendly to you and your allies. In combat it takes its turns immediately after yours and obeys your commands. If spell lasts > 1 h, you no longer control it; it might remain Friendly depending on treatment.\n\n**Creature into Object.** Creature transforms along with whatever it is wearing and carrying, as long as obj.'s size ≤ creature's size. Creature's statistics become those of the obj.; creature has no memory of time spent in this form after spell ends and it returns to normal."
+  },
+  "srd-true-resurrection": {
+    "description": "Touch a creature that died ≤200 years ago from a cause other than old age. It revives with all its HP.\n\nThe spell closes all wounds, neutralizes poison, cures all magical contagions, and lifts any curses affecting the creature when it died. It replaces damaged or missing organs and limbs. If the creature was Undead, it is restored to its non-Undead form.\n\nIf the original body no longer exists, the spell can provide a new body; you must speak the creature's name. The creature then appears in an unoccupied space you choose within 10 ft of you."
+  },
+  "srd-true-seeing": {
+    "description": "For the duration, a willing creature you touch has Truesight out to 120 ft."
+  },
+  "srd-true-strike": {
+    "description": "Make 1 attack with the weapon used in casting. Use your spellcasting ability for the ATK and dmg rolls instead of STR or DEX. If it deals dmg, choose RADI or the weapon's normal dmg type.\n\n**CTP+.** At lvl 5 (1d6), 11 (2d6), and 17 (3d6), the attack deals extra RADI dmg, whether you choose RADI or the weapon's normal type."
+  },
+  "srd-tsunami": {
+    "description": "A wall of water appears at a point you choose within rng. It can be up to 300 ft long, 300 ft high, and 50 ft thick, lasting for the dur.\n\nWhen the wall appears, each creature in its area makes a STR save, taking 6d10 BLUD dmg FAIL or ½ dmg PASS.\n\nAt the start of each of your turns after the wall appears, the wall and any creatures in it move 50 ft away from you. Any Huge or smaller creature inside the wall, or whose space the wall enters when it moves, must succeed on a STR save or take 5d10 BLUD dmg. A creature can take this dmg only once per rnd. At the end of the turn, the wall's height is reduced by 50 ft and the dmg it deals on later rnds is reduced by 1d10. When the wall reaches 0 ft in height, the spell ends.\n\nA creature caught in the wall can move by swimming, but must succeed on a STR (Athletics) check vs. your SSDC to move at all; on a failure it can't move. A creature that moves out of the wall falls to the ground."
+  },
+  "srd-unseen-servant": {
+    "description": "Creates an Invisible, mindless, shapeless Medium force that performs simple tasks at your command until the spell ends. It appears in an unoccupied space on the ground within range. It has AC 10, 1 HP, STR 2, and can't attack. If it drops to 0 HP, the spell ends.\n\nOnce on each of your turns as a BA, you can mentally command the servant to move ≤15 ft and interact with an obj. It can perform simple tasks a human could do (e.g. fetching, cleaning, mending, folding clothes, lighting fires, serving food, pouring drinks). Once commanded, it performs the task to the best of its ability until complete, then waits for your next command.\n\nIf you command it to perform a task that would move it >60 ft away from you, the spell ends."
+  },
+  "srd-vampiric-touch": {
+    "description": "Make a melee SATK vs. 1 creature within reach. Hit: 3d6 NECR dmg, and you regain HP equal to ½ the NECR dmg dealt. Until the spell ends, you can repeat the attack on each of your turns as a Magic action, targeting the same or a different creature.",
+    "higherLevels": "The dmg increases by 1d6 for each slot level above 3."
+  },
+  "srd-vicious-mockery": {
+    "description": "One creature you can see or hear within range must succeed on a WIS save or take 1d6 PSYC dmg and have disadv. on its next attack roll before the end of its next turn.\n\n**CTP+.** Dmg increases by 1d6 at lvl 5 (2d6), 11 (3d6), and 17 (4d6)."
+  },
+  "srd-vitriolic-sphere": {
+    "description": "Point at a location in rng. A glowing 1-ft-dia. ball of acid streaks there and explodes in a 20-ft-rad. Sphere. Each creature in the area makes a DEX save. FAIL: 10d4 ACID dmg, plus another 5d4 ACID dmg at the end of its next turn. PASS: ½ the initial dmg only.",
+    "higherLevels": "The initial dmg increases by 2d4 for each slot level above 4."
+  },
+  "srd-wall-of-fire": {
+    "description": "Create an opaque wall of fire on a solid surface within rng. Wall is ≤60 ft long, 20 ft high, 1 ft thick, or a ring ≤20 ft dia., 20 ft high, 1 ft thick. Lasts for dur.\n\nWhen it appears, each creature in its area makes a DEX save, taking 5d8 FIRE on FAIL or ½ dmg on PASS.\n\nChoose one side at casting. A creature takes 5d8 FIRE dmg when it ends its turn within 10 ft of that side or inside the wall, or when it first enters the wall on a turn. Other side deals no dmg.",
+    "higherLevels": "Dmg increases by 1d8 per slot level above 4."
+  },
+  "srd-wall-of-force": {
+    "description": "An Invisible wall of force appears at a point you choose within range, horizontal, vertical, or angled as you choose. It can float or rest on a solid surface. Forms: a hemispherical dome or globe with rad. ≤10 ft, or a flat surface of ten 10-ft-by-10-ft panels, each contiguous with another. The wall is 1/4 inch thick and lasts for the dur. If it cuts through a creature's space when it appears, the creature is pushed to one side (your choice). Nothing can physically pass through it. It is IMM to all dmg and can't be dispelled by Dispel Magic, but a Disintegrate spell destroys it instantly. The wall extends into the Ethereal Plane and blocks ethereal travel through it."
+  },
+  "srd-wall-of-ice": {
+    "description": "Create a wall of ice on a solid surface in rng. Its form is a hemisphere or globe ≤10 ft rad., or a flat surface of ten 10-ft-square contiguous panels. Any form is 1 ft thick and lasts for dur.\n\nIf the wall cuts through a creature's space when it appears, you choose which side the creature is pushed to; it makes a DEX save, taking 10d6 COLD on FAIL or ½ dmg on PASS.\n\nThe wall is a damageable obj. that can be breached. Each 10-ft section has AC 12, 30 HP, IMM to COLD, POIS, and PSYC, and VUL to FIRE. Reducing a 10-ft section to 0 HP destroys it and leaves frigid air in its space. A creature moving through the frigid air for the first time on a turn makes a CON save, taking 5d6 COLD on FAIL or ½ dmg on PASS.",
+    "higherLevels": "Using a Higher-Level Spell Slot: The appearing-wall dmg increases by 2d6 and the frigid-air dmg increases by 1d6 for each slot level above 6."
+  },
+  "srd-wall-of-stone": {
+    "description": "A nonmagical solid stone wall appears at a chosen point in range. It is 6 inches thick, made of ten 10-ft × 10-ft panels, each contiguous with another. Alternatively, create 10-ft × 20-ft panels only 3 inches thick.\n\nIf the wall cuts through a creature's space when it appears, the creature is pushed to one side (your choice). If a creature would be enclosed on all sides by the wall (or the wall and another solid surface), it can make a DEX save. PASS: it can use its R to move ≤ its SPD so it is no longer enclosed by the wall.\n\nThe wall can be any shape but can't occupy the same space as a creature or object. It needn't be vertical or rest on a firm foundation, but must merge with and be solidly supported by existing stone; thus it can bridge a chasm or form a ramp.\n\nIf you create a span > 20 ft long, you must halve each panel's size to create supports. You can crudely shape the wall (e.g., battlements).\n\nThe wall is a stone object that can be damaged and breached. Each panel has AC 15, 30 HP per inch of thickness, and IMM to POIS and PSYC. Reducing a panel to 0 HP destroys it and may cause connected panels to collapse at the GM's discretion.\n\nIf you maintain Conc. for the full dur., the wall becomes permanent and can't be dispelled. Otherwise, it disappears when the spell ends."
+  },
+  "srd-wall-of-thorns": {
+    "description": "Create a wall of thorny brush on a solid surface within rng., lasting up to 10 min. Choose a wall ≤60 ft long, 10 ft high, 5 ft thick, or a circle 20 ft dia., ≤20 ft high, 5 ft thick. The wall blocks line of sight.\n\nWhen it appears, each creature in its area makes a DEX save, taking 7d8 PIER dmg FAIL or ½ dmg PASS.\n\nMoving through the wall costs 4 ft of movement per 1 ft. The first time a creature enters a space in the wall on a TURN or ends its TURN there, it makes a DEX save, taking 7d8 SLAS dmg FAIL or ½ dmg PASS. A creature makes this save only once per TURN.",
+    "higherLevels": "Both dmg types increase by 1d8 per slot level above 6."
+  },
+  "srd-warding-bond": {
+    "description": "Touch another willing creature to create a mystic connection until the spell ends. While the target is within 60 ft of you, it gains a +1 bonus to AC and saves and has RES to all dmg. Each time it takes dmg, you take the same amount.\nThe spell ends if you drop to 0 HP, if you and the target are separated by more than 60 ft, or if the spell is cast again on either connected creature."
+  },
+  "srd-water-breathing": {
+    "description": "≤10 willing creatures of your choice within rng. can breathe underwater until the spell ends; affected creatures keep normal respiration."
+  },
+  "srd-water-walk": {
+    "description": "Grants the ability to move across any liquid surface (water, acid, mud, snow, quicksand, lava) as if it were harmless solid ground; creatures crossing molten lava can still take heat dmg. ≤10 willing creatures of your choice within rng. gain this for the dur.\n\nAn affected tgt. must take a BA to pass from the liquid's surface into the liquid itself or vice versa, but if the tgt. falls into the liquid, it passes through the surface into the liquid below."
+  },
+  "srd-web": {
+    "description": "Conjure sticky webbing at a point in rng., filling a 20-ft Cube for the dur. Webs = Difficult Terrain; area Lightly Obscured.\n\nUnless anchored between two solid masses (e.g. walls or trees) or layered across a floor, wall, or ceiling, the webs collapse and the spell ends at the start of your next turn. Webs over a flat surface are 5 ft deep.\n\nFirst time a creature enters the webs on a turn or starts its turn there: DEX save or Restrained while in webs or until it breaks free.\n\nA creature Restrained by the webs can take an A to make a STR (Athletics) check vs. your SSDC; success ends the Restrained cond.\n\nWebs are flammable. Any 5-ft Cube of webs exposed to fire burns away in 1 rnd., dealing 2d4 FIRE dmg to any creature that starts its turn in the fire."
+  },
+  "srd-weird": {
+    "description": "Create illusory terrors in minds. Each creature of your choice in a 30-ft rad. Sphere centered on a pt. within rng. makes a WIS save. FAIL: 10d10 PSYC dmg and Frightened for the dur. PASS: ½ dmg only.\n\nA Frightened tgt. makes a WIS save at the end of each of its turns. FAIL: 5d10 PSYC dmg. PASS: the spell ends on that tgt."
+  },
+  "srd-wind-walk": {
+    "description": "You and ≤10 willing creatures of your choice within rng. assume gaseous cloud forms for the dur. While in cloud form, a tgt. has a Fly SPD of 300 ft, can hover, has IMM to Prone, and RES to BLUD, PIER, and SLAS dmg. The only actions a tgt. can take in this form are the Dash action or a Magic action to begin reverting to its normal form. Reverting takes 1 min, during which the tgt. is Stunned. Until the spell ends, the tgt. can revert to cloud form, requiring a Magic action followed by a 1-min transformation. If a tgt. is in cloud form and flying when the effect ends, it descends 60 ft per rnd. for 1 min until it lands safely. If it can't land after 1 min, it falls the remaining distance."
+  },
+  "srd-wind-wall": {
+    "description": "A wall of strong wind rises from the ground at a point you choose within range It can be ≤50 ft long, 15 ft high, 1 ft thick, shaped as you choose if it forms 1 continuous path along the ground. It lasts for the duration.\n\nWhen the wall appears, each creature in its area makes a STR save, taking 4d8 BLUD on FAIL or ½ dmg on PASS.\n\nThe wind keeps fog, smoke, and other gases at bay. Small or smaller flying creatures or obj. can't pass through. Loose, lightweight materials brought into the wall fly upward. Ordinary projectiles (arrows, bolts, etc.) launched at tgt. behind the wall are deflected upward and miss automatically. Boulders hurled by Giants or siege engines and similar projectiles are unaffected. Creatures in gaseous form can't pass through."
+  },
+  "srd-wish": {
+    "description": "Wish is the mightiest mortal spell; speaking aloud alters reality.\n\n**Basic use:** Duplicate any other spell of level 8 or lower. You need not meet its requirements incl. costly components; the spell simply takes effect.\n\nAlternatively, create 1 of the foll. effects:\n- **Object Creation.** Create 1 obj. worth ≤25,000 GP that isn't a magic item, ≤300 ft in any dimension, in an unoccupied space you can see on the ground.\n- **Instant Health.** You and ≤20 creatures you can see regain all HP, and all effects listed in Greater Restoration end on them.\n- **Resistance.** ≤10 creatures you can see gain RES to 1 dmg type you choose; permanent.\n- **Spell Immunity.** ≤10 creatures you can see gain IMM to a single spell or other magical effect for 8 h.\n- **Sudden Learning.** Replace 1 of your feats with another you're eligible for; lose the old feat's benefits, gain the new one's. You can't replace a feat that is a prerequisite for any of your other feats or features.\n- **Roll Redo.** Undo 1 recent event by forcing a reroll of any die roll made within the last rnd. (incl. your last TURN). Reality reshapes to accommodate the new result (e.g., undoing an ally's failed SAVE or a foe's Critical Hit). You may force the reroll with adv. or disadv., and you choose whether to use the reroll or the original roll.\n- **Reshape Reality.** Wish for something not covered above; state it to the GM as precisely as possible. The GM has great latitude; the greater the wish, the greater the likelihood something goes wrong. The spell might simply fail, the effect might be achieved only in part, or you might suffer an unforeseen consequence from your wording. If granted and its effects have consequences for a whole community, region, or world, you are likely to attract powerful foes. If your wish would affect a god, the god's divine servants might instantly intervene to prevent it or to encourage a particular wording. If your wish would undo the multiverse itself, it fails.\n\nThe stress of casting Wish for any effect other than duplicating another spell weakens you. Each time you cast a spell until you finish a LR, you take 1d10 NECR dmg per level of that spell; this dmg can't be reduced or prevented. In addition, your STR score becomes 3 for 2d4 days. For each of those days spent resting and doing nothing more than light activity, your remaining recovery time decreases by 2 days. Finally, there is a 33 percent chance you are unable to cast Wish ever again if you suffer this stress."
+  },
+  "srd-word-of-recall": {
+    "description": "You and ≤5 willing creatures within 5 ft of you instantly teleport to a previously designated sanctuary, appearing in the nearest unoccupied space to the spot designated when the sanctuary was prepared. If no sanctuary was prepared, the spell has no effect. To designate a location (e.g., a temple) as a sanctuary, cast this spell there."
+  },
+  "srd-zone-of-truth": {
+    "description": "You create a 15-ft-radius Sphere centered on a point within range. Until the spell ends, a creature entering the area for the first time on a turn or starting its turn there makes a CHA save. FAIL: it can't speak a deliberate lie while in the rad. You know whether a creature succeeds or fails on this save.\n\nAn affected creature is aware of the spell and can avoid answering questions it would normally answer with a lie. Such a creature can be evasive yet must be truthful."
   }
 }
