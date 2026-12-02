@@ -87,7 +87,7 @@ release. Add a tool name to select part of the graph. For example, run
 ## Project-specific guidance
 
 - Follow existing project conventions and architecture.
-- Run `pnpm run check` and `pnpm run test` after completing relevant code changes or at the designated validation gate.
+- Run `pnpm run check`, `pnpm run typecheck`, and `pnpm run test` after completing relevant code changes or at the designated validation gate.
 - Run normalization when changes affect data processing or generated data.
 - Run affected E2E tests when changes affect application behavior.
 - Run broader regression suites when required by the verification matrix, acceptance criteria, or change impact.
