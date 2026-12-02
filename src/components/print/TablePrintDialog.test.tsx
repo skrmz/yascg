@@ -109,3 +109,97 @@ it("disables printing for empty results and shows a localized warning when the l
   await waitFor(() => expect(onColumns).toHaveBeenCalledOnce());
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
+
+it("keeps heading and legend settings across closing, column changes and language changes", async () => {
+  const user = userEvent.setup();
+  vi.mocked(measureTablePrint).mockImplementation(
+    (columns, _rows, _paper, _orientation, _continued, entries) => ({
+      fontPt: 9,
+      widths: columns.map(() => 100),
+      pages: [[{ key: "row", cells: columns.map(() => "") }]],
+      legend: entries?.length ? { entries, pageIndex: 0 } : undefined,
+    }),
+  );
+  const enColumns = [
+    { id: "ritual", label: "Ritual" },
+    { id: "level", label: "Level" },
+    { id: "concentration", label: "Concentration" },
+  ];
+  const props = {
+    rows: () => testRows,
+    rowCount: testRows.length,
+    filters: [],
+    sort: "",
+    deckName: "",
+    onColumns: vi.fn(),
+  };
+  const { rerender } = render(<TablePrintDialog {...props} columns={enColumns} />);
+  const open = () =>
+    user.click(screen.getByRole("button", { name: /^(Print table|Tabelle drucken)$/ }));
+  const dialog = () => within(screen.getByRole("dialog"));
+  const previewName = /^(Print pages|Druckseiten)$/;
+  const preview = () => within(dialog().getByRole("region", { name: previewName }));
+  const abbreviate = () => dialog().getByRole("checkbox", { name: "Abbreviate column headers" });
+  const include = () => dialog().getByRole("checkbox", { name: "Include abbreviation legend" });
+  await open();
+  expect(abbreviate()).not.toBeChecked();
+  expect(include()).toBeDisabled();
+  expect(include()).not.toBeChecked();
+  await user.click(abbreviate());
+  expect(include()).toBeEnabled();
+  expect(await dialog().findByRole("columnheader", { name: "Concentration" })).toHaveTextContent(
+    "Conc.",
+  );
+  expect(dialog().getByText("Ritual (RIT), Level, Concentration (Conc.)")).toBeVisible();
+  await user.click(include());
+  await waitFor(() => {
+    expect(
+      preview()
+        .getAllByRole("term")
+        .map((term) => term.textContent),
+    ).toEqual(["RIT", "Conc."]);
+    expect(
+      preview()
+        .getAllByRole("definition")
+        .map((term) => term.textContent),
+    ).toEqual(["Ritual", "Concentration"]);
+  });
+  await user.keyboard("{Escape}");
+  await open();
+  expect(abbreviate()).toBeChecked();
+  expect(include()).toBeChecked();
+
+  await user.click(dialog().getByRole("button", { name: "Change visible columns" }));
+  await waitFor(() => expect(props.onColumns).toHaveBeenCalledOnce());
+  rerender(<TablePrintDialog {...props} columns={[enColumns[1]]} />);
+  await open();
+  expect(abbreviate()).toBeChecked();
+  expect(include()).toBeDisabled();
+  expect(include()).not.toBeChecked();
+  expect(
+    within(await dialog().findByRole("region", { name: previewName })).queryByRole("term"),
+  ).toBeNull();
+
+  await act(async () => i18n.changeLanguage("de"));
+  rerender(
+    <TablePrintDialog
+      {...props}
+      columns={[
+        { id: "level", label: "Grad" },
+        { id: "concentration", label: "Konzentration" },
+      ]}
+    />,
+  );
+  const abbreviateDe = dialog().getByRole("checkbox", { name: "Spaltenüberschriften abkürzen" });
+  const includeDe = dialog().getByRole("checkbox", { name: "Abkürzungslegende drucken" });
+  expect(includeDe).toBeChecked();
+  expect(await dialog().findByRole("columnheader", { name: "Konzentration" })).toHaveTextContent(
+    "Konz.",
+  );
+  expect(preview().getByRole("definition")).toHaveTextContent("Konzentration");
+  await user.click(abbreviateDe);
+  expect(includeDe).toBeDisabled();
+  await user.click(abbreviateDe);
+  expect(includeDe).toBeEnabled();
+  expect(includeDe).not.toBeChecked();
+});

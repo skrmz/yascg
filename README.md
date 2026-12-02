@@ -199,11 +199,14 @@ should be investigated rather than "fixed" with CSS scaling.
 
 From **Table**, use **Print table** to preview a table of every matching entry in the
 current sort order. The output uses your enabled data columns and prints their full
-contents. Choose Letter or A4 and portrait or landscape in the preview. If it cannot fit
-the selected columns, change the paper, orientation, or columns. Use the info button for
-printing instructions. Match the preview's paper
-and orientation in the browser print dialog, use 100% scale, and disable browser headers
-and footers. Select **None** for margins because the preview already includes them.
+contents. Choose Letter or A4 in the preview. Choose portrait or landscape. Select
+**Abbreviate column headers** to give the table more space. If the preview shows shortened
+headings, select **Include abbreviation legend** to print their full names. The legend
+appears below the final table or on its own sheet.
+If the selected columns cannot fit, change the paper, orientation, or columns. Use the
+info button for printing instructions. In the browser print dialog, match the paper
+and orientation in the preview. Use 100% scale. Turn off browser headers and footers.
+Select **None** for margins because the preview already includes them.
 
 ## Offline behavior and data safety
 

@@ -1049,12 +1049,27 @@ must print.
   display order. Selection and interactive columns are excluded. Data values and descriptions
   print in full, with their localized labels and fallback status.
 - Table pages use the chosen Letter or A4 paper and portrait or landscape orientation.
-  Column widths fit the printable page and wrap long content. Headers repeat. Rows stay
-  together where practical, and exceptionally long rows continue on separate pages. The
-  font starts at a readable size and has a 6 pt floor. If the layout cannot fit within
+  Displayed headings and values size compact columns, leaving more width for spell names
+  and descriptions. Spell names are bold, with a strong header rule and fine rules between
+  rows that remain visible when background printing is off. Level, concentration, and ritual
+  are centered, and the two boolean fields use localized labels.
+  Headers repeat on table pages. Normal rows stay together, and exceptionally long rows
+  continue on separate pages without losing text. The layout tries 9 pt first and steps down
+  by 0.5 pt to a minimum of 6 pt. If the layout cannot fit within
   those constraints, preview blocks printing and offers adjustments to paper, orientation
   or columns. An info button reveals browser printing instructions. Browser and printer
   settings can still override the application's geometry.
+- **Abbreviate column headers** and **Include abbreviation legend** start unchecked.
+  The dialog keeps both settings when it closes or opens the column settings.
+  A heading uses a shorter form only when its full label matches a single entry in the
+  catalog for the current language. Matching ignores letter case and normalizes Unicode.
+  Preview headers remain accessible by their full labels. The dialog summary lists
+  both forms.
+- The legend is available when at least one selected heading is shortened.
+  Turning off heading abbreviations clears the legend setting.
+  The legend lists only the printed abbreviations in column order. The measured layout
+  places it below the final table when it fits or on one additional sheet. Preview and
+  print use the same pagination and legend placement.
 - Table output is read-only. **Print cards** continues to use the deck's entry order and
   its own card selection, fitting, and continuation rules.
 
@@ -1167,7 +1182,7 @@ duplicate these outcomes as a second invariants list.
 | T1 | Deck table | Switch List/Table, read legacy preferences, resize and use mobile Deck navigation | Both views expose shared guarded deck actions. Mounted bodies retain state, entries and stored order. No Manage deck destination remains. Fresh reload clears selection. | §7 |
 | T2 | Deck table | Filter, sort, page and select across live edits, language changes and incidental inspection | Compact sorting and full-table header sorting share one preference. Results, columns, sort metadata and counts update together. Stable selection excludes removed entries and clears on replacement. Table-row and Library readers preserve global selection and Table state. Explicit Open Preview selects the candidate, chooses List and focuses Preview. | §5, §7 |
 | T3 | Deck table | Remove a selection spanning pages and filters during concurrent edits | Confirmation describes exact scope and refreshes if stale. One write removes the confirmed IDs and preserves remaining order and saved snapshots. | §7 |
-| T4 | Table print | Preview Letter and A4, orientations, multiple pages, long values and infeasible layouts | Output includes all matching rows and enabled data columns, repeats headings, wraps full values and prevents output that would clip or fall below 6 pt. Card printing stays in deck order. | §10 |
+| T4 | Table print | Preview Letter and A4 in both orientations, with long values, infeasible layouts and both legend placements | Output includes all matching rows and enabled data columns, repeats headings, wraps full values and prevents output that would clip or fall below 6 pt. Preview and PDF agree on page count and legend placement. Card printing stays in deck order. | §10 |
 | I1  | Import/export   | Valid custom-spell payload                                                                          | Strict validation; collision/remap/override review applied; atomic commit                                                                                                                                      | §8.1        |
 | I2  | Import/export   | Custom import duplicate IDs, unknown top-level field, missing required field, or SRD-sourced record | Whole batch rejected with a readable error; no fallback parsing; SRD records never relabeled Custom                                                                                                            | §8.1        |
 | I3  | Import/export   | Custom import reserved `srd-` ID                                                                    | Unique UUID remap with old/new mapping; bundled SRD unchanged                                                                                                                                                  | §8.1        |

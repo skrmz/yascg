@@ -4,6 +4,12 @@ import "@/print/table-print.css";
 export interface TablePrintColumn {
   id: string;
   label: string;
+  short?: string;
+}
+
+export interface TablePrintAbbreviation {
+  label: string;
+  short: string;
 }
 
 export interface TablePrintRow {
@@ -16,6 +22,7 @@ export type TablePrintOrientation = "portrait" | "landscape";
 interface ColumnDemand {
   minimum: number;
   preferred: number;
+  compact?: boolean;
 }
 
 export interface TablePrintLine {
@@ -27,6 +34,7 @@ export interface TablePrintLayout {
   fontPt: number;
   widths: number[];
   pages: TablePrintLine[][];
+  legend?: { entries: readonly TablePrintAbbreviation[]; pageIndex: number };
 }
 
 const paperDimensions: Record<PaperSize, readonly [number, number]> = {
@@ -46,11 +54,14 @@ export function* fittingTableColumns(
   available: number,
   demandAt: (fontPt: number) => readonly ColumnDemand[],
 ) {
-  for (const fontPt of [9, 8, 7, 6]) {
+  for (let fontPt = 9; fontPt >= 6; fontPt -= 0.5) {
     const demands = demandAt(fontPt);
     const totalMinimum = demands.reduce((total, { minimum }) => total + minimum, 0);
     if (totalMinimum > available) continue;
-    const weights = demands.map(({ minimum, preferred }) => Math.max(1, preferred - minimum));
+    const allCompact = demands.every(({ compact }) => compact);
+    const weights = demands.map(({ minimum, preferred, compact }) =>
+      allCompact ? minimum : compact ? 0 : Math.max(1, preferred - minimum),
+    );
     const totalWeight = weights.reduce((total, weight) => total + weight, 0);
     const widths = demands.map(
       ({ minimum }, index) => minimum + ((available - totalMinimum) * weights[index]) / totalWeight,
@@ -157,23 +168,18 @@ export function paginateTableRows(
   return pages;
 }
 
-const minimumEms: Record<string, number> = {
-  name: 8,
-  level: 2.5,
-  school: 5,
-  classes: 6,
-  components: 5,
-  castingTime: 6,
-  range: 5,
-  duration: 5,
-  concentration: 5,
-  ritual: 3.5,
-  description: 12,
-  source: 4,
+const flexibleColumns: Readonly<
+  Record<string, { minimum: number; preferred: number; cap: number }>
+> = {
+  name: { minimum: 8, preferred: 16, cap: 22 },
+  classes: { minimum: 6, preferred: 6, cap: 14 },
+  components: { minimum: 5, preferred: 5, cap: 14 },
+  description: { minimum: 12, preferred: 40, cap: 48 },
 };
 
-function makeCell(kind: "th" | "td", content = "") {
+function makeCell(kind: "th" | "td", id: string, content = "") {
   const cell = document.createElement(kind);
+  cell.dataset.column = id;
   const text = document.createElement("div");
   text.className = "table-print-cell-text";
   text.textContent = content;
@@ -187,6 +193,7 @@ export function measureTablePrint(
   paper: PaperSize,
   orientation: TablePrintOrientation,
   continuedLabel: string,
+  abbreviations: readonly TablePrintAbbreviation[] = [],
 ): TablePrintLayout | null {
   if (!columns.length || !rows.length) return null;
 
@@ -200,18 +207,32 @@ export function measureTablePrint(
   const group = document.createElement("colgroup");
   const head = table.createTHead().insertRow();
   const body = table.createTBody().insertRow();
-  const colElements = columns.map(({ label }) => {
-    const { cell, text } = makeCell("th", label);
+  const colElements = columns.map(({ id, label, short }) => {
+    const { cell, text } = makeCell("th", id, short ?? label);
     head.append(cell);
     return { col: group.appendChild(document.createElement("col")), text };
   });
-  const cells = columns.map(() => {
-    const refs = makeCell("td");
+  const cells = columns.map(({ id }) => {
+    const refs = makeCell(id === "name" ? "th" : "td", id);
     body.append(refs.cell);
     return refs;
   });
   table.prepend(group);
   sheet.append(table);
+  const legend = abbreviations.length ? document.createElement("dl") : null;
+  if (legend) {
+    legend.className = "table-print-legend";
+    for (const { short, label } of abbreviations) {
+      const pair = document.createElement("div");
+      const term = document.createElement("dt");
+      const definition = document.createElement("dd");
+      term.textContent = short;
+      definition.textContent = label;
+      pair.append(term, definition);
+      legend.append(pair);
+    }
+    sheet.append(legend);
+  }
   document.body.append(sheet);
 
   try {
@@ -221,29 +242,40 @@ export function measureTablePrint(
     const sheetStyle = getComputedStyle(sheet);
     const cellStyle = getComputedStyle(cells[0].cell);
     const horizontalChrome =
-      Number.parseFloat(cellStyle.paddingLeft) +
-      Number.parseFloat(cellStyle.paddingRight) +
-      Number.parseFloat(cellStyle.borderRightWidth);
+      Number.parseFloat(cellStyle.paddingLeft) + Number.parseFloat(cellStyle.paddingRight) + 1;
     const verticalChrome =
       Number.parseFloat(cellStyle.paddingTop) +
       Number.parseFloat(cellStyle.paddingBottom) +
       Number.parseFloat(cellStyle.borderBottomWidth);
+    const headingWeight = getComputedStyle(head.cells[0]).fontWeight;
+    const bodyWeights = cells.map(({ cell }) => getComputedStyle(cell).fontWeight);
+    const usableHeight =
+      sheet.clientHeight -
+      Number.parseFloat(sheetStyle.paddingTop) -
+      Number.parseFloat(sheetStyle.paddingBottom) -
+      3;
     const candidates = fittingTableColumns(usableWidth, (fontPt) => {
       const em = (fontPt * 96) / 72;
       const font = `${fontPt}pt ${sheetStyle.fontFamily}`;
-      return columns.map(({ id, label }) => {
-        const cap = (id === "description" ? 40 : 18) * em;
-        context.font = `bold ${font}`;
-        let preferred = context.measureText(label).width;
-        context.font = font;
+      return columns.map(({ id, label, short }, index) => {
+        const flexible = flexibleColumns[id];
+        const cap = (flexible?.cap ?? 12) * em;
+        context.font = `${headingWeight} ${font}`;
+        const headingWidth = context.measureText(short ?? label).width;
+        let valueWidth = (flexible?.preferred ?? 0) * em;
+        context.font = `${bodyWeights[index]} ${font}`;
         for (const row of rows) {
-          if (preferred >= cap) break;
+          if (valueWidth >= cap) break;
           const value = row.cells[id]?.slice(0, 180) ?? "";
-          preferred = Math.max(preferred, context.measureText(value.split("\n", 1)[0]).width);
+          for (const line of value.split("\n")) {
+            valueWidth = Math.max(valueWidth, context.measureText(line).width);
+          }
         }
+        const preferred = Math.max(headingWidth, Math.min(valueWidth, cap)) + horizontalChrome;
         return {
-          minimum: (minimumEms[id] ?? 5) * em + horizontalChrome,
-          preferred: Math.min(preferred, cap) + horizontalChrome,
+          minimum: flexible ? flexible.minimum * em + horizontalChrome : preferred,
+          preferred,
+          compact: !flexible,
         };
       });
     });
@@ -274,12 +306,7 @@ export function measureTablePrint(
         col.style.width = `${(fit.widths[index] / usableWidth) * 100}%`;
       });
       if (colElements.some(({ text }) => text.scrollWidth > text.clientWidth + 1)) continue;
-      const availableHeight =
-        sheet.clientHeight -
-        Number.parseFloat(sheetStyle.paddingTop) -
-        Number.parseFloat(sheetStyle.paddingBottom) -
-        head.getBoundingClientRect().height -
-        3;
+      const availableHeight = usableHeight - head.getBoundingClientRect().height;
       const pages = paginateTableRows(
         printLines,
         availableHeight,
@@ -287,7 +314,15 @@ export function measureTablePrint(
         nameIndex,
         continuedLabel,
       );
-      if (pages?.length) return { ...fit, pages };
+      if (!pages?.length) continue;
+      if (!legend) return { ...fit, pages };
+
+      const legendHeight = legend.getBoundingClientRect().height;
+      if (legendHeight > usableHeight) continue;
+      const lastPage = pages[pages.length - 1];
+      const rowsHeight = lastPage.reduce((total, row) => total + measure.row(row.cells).height, 0);
+      if (rowsHeight + legendHeight > availableHeight) pages.push([]);
+      return { ...fit, pages, legend: { entries: abbreviations, pageIndex: pages.length - 1 } };
     }
     return null;
   } finally {

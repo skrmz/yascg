@@ -14,32 +14,67 @@
   table-layout: fixed;
   border-spacing: 0;
   border-collapse: separate;
-  border-inline-start: 0.5pt solid #777;
-  border-block-start: 0.5pt solid #777;
   font: inherit;
 }
 
 .table-print-sheet :is(th, td) {
-  padding: 2pt 3pt;
-  border-inline-end: 0.5pt solid #777;
-  border-block-end: 0.5pt solid #777;
+  padding: 1.5pt 2pt;
+  border-block-end: 0.5pt solid #aaa;
   vertical-align: top;
   text-align: start;
 }
 
 .table-print-sheet thead th {
   background: #eee;
+  border-block-end: 1pt solid #444;
   font-weight: 700;
 }
 
 .table-print-sheet tbody th {
-  font-weight: 400;
+  font-weight: 700;
+}
+
+.table-print-sheet tbody tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.table-print-sheet [data-column="level"],
+.table-print-sheet [data-column="concentration"],
+.table-print-sheet [data-column="ritual"] {
+  text-align: center;
 }
 
 .table-print-cell-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 2;
+}
+
+.table-print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2pt 10pt;
+  margin: 0;
+}
+
+table + .table-print-legend {
+  padding-block-start: 5pt;
+}
+
+.table-print-legend > div {
+  display: flex;
+  align-items: baseline;
+  gap: 3pt;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.table-print-legend dt {
+  font-weight: 700;
+}
+
+.table-print-legend dd {
+  margin: 0;
 }
 
 .table-print-measure {

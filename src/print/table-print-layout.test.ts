@@ -20,8 +20,19 @@ describe("table print layout", () => {
     expect(comfortable.fontPt).toBe(9);
     expect(comfortable.widths[0] + comfortable.widths[1]).toBeCloseTo(180);
     expect(comfortable.widths[1]).toBeGreaterThan(comfortable.widths[0]);
+    expect(fittingTableColumns(128, columnDemand).next().value?.fontPt).toBe(8.5);
     expect([...fittingTableColumns(90, columnDemand)]).toEqual([{ fontPt: 6, widths: [42, 48] }]);
     expect([...fittingTableColumns(89, columnDemand)]).toEqual([]);
+  });
+
+  it("allocates room saved by a compact heading to flexible columns", () => {
+    const fit = (headingWidth: number) =>
+      fittingTableColumns(180, () => [
+        { minimum: headingWidth, preferred: headingWidth, compact: true },
+        { minimum: 50, preferred: 100 },
+      ]).next().value?.widths;
+    expect(fit(80)).toEqual([80, 100]);
+    expect(fit(40)).toEqual([40, 140]);
   });
 
   it("keeps short rows together and continues long Unicode text without dropping any characters", () => {

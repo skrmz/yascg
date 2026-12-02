@@ -1,16 +1,15 @@
 import { openTableOutput } from "./workspace-controls";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
-test("print continues long rows with repeated headers and fits all columns on each PDF page", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1500, height: 900 });
-  await page.addInitScript(() => {
-    window.print = () => undefined;
-  });
-  await page.goto("/");
+const a4 = [210, 297].map((mm) => (mm * 72) / 25.4);
+const letter = [612, 792];
 
-  const description = `Opening sentence. ${"Keep this entire text on its print pages. ".repeat(350)}Closing sentence.`;
+async function addCustomPrintSpell(page: Page, description: string[]) {
+  const search = page.getByLabel("Search spells");
+  await search.fill("Bless");
+  await expect(
+    page.getByRole("button", { name: "Add Bless to active deck", exact: true }),
+  ).toBeVisible();
   const spell = {
     id: "long-table-test",
     source: "Custom",
@@ -24,7 +23,7 @@ test("print continues long rows with repeated headers and fits all columns on ea
     ritual: false,
     classes: ["Wizard"],
     components: { verbal: true, somatic: true, material: false },
-    description: [description],
+    description,
   };
   await page.getByRole("button", { name: "Custom spell import/export" }).click();
   const importer = page.getByRole("dialog", { name: "Import / export custom spells" });
@@ -37,9 +36,41 @@ test("print continues long rows with repeated headers and fits all columns on ea
   await expect(importer.getByRole("status")).toContainText("Imported 1");
   await page.keyboard.press("Escape");
 
-  await page.getByLabel("Search spells").fill(spell.name);
+  await search.fill(spell.name);
   await expect(page.getByText("1 result", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Append all" }).click();
+}
+
+async function expectPrintedPages(page: Page, dialog: Locator, dimensions: number[]) {
+  const previewSheets = dialog.locator(".table-print-sheet");
+  const pageCount = await previewSheets.count();
+  await dialog.getByRole("button", { name: "Print table" }).click();
+  const printSheets = page.locator(".table-print-output .table-print-sheet");
+  await expect(printSheets).toHaveCount(pageCount);
+  expect(await printSheets.allTextContents()).toEqual(await previewSheets.allTextContents());
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+  const mediaBoxes = [...pdf.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+  expect(mediaBoxes).toHaveLength(pageCount);
+  for (const [, width, height] of mediaBoxes) {
+    expect(Math.abs(Number(width) - dimensions[0])).toBeLessThan(2);
+    expect(Math.abs(Number(height) - dimensions[1])).toBeLessThan(2);
+  }
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 900 });
+  await page.addInitScript(() => {
+    window.print = () => undefined;
+  });
+  await page.goto("/");
+});
+
+test("print continues long rows with repeated headers and fits all columns on each PDF page", async ({
+  page,
+}) => {
+  const description = `Opening sentence. ${"Keep this entire text on its print pages. ".repeat(350)}Closing sentence.`;
+  await addCustomPrintSpell(page, [description]);
   await page.getByRole("button", { name: "Table", exact: true }).click();
   await openTableOutput(page);
   await page.getByRole("button", { name: "Columns", exact: true }).click();
@@ -86,14 +117,82 @@ test("print continues long rows with repeated headers and fits all columns on ea
   expect(fragments).toBe(description);
   await expect(sheets.nth(1).getByRole("rowheader")).toContainText("Continued");
 
-  await dialog.getByRole("button", { name: "Print table" }).click();
-  await expect(page.locator(".table-print-output .table-print-sheet")).toHaveCount(pageCount);
-  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
-  const mediaBoxes = [...pdf.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
-  const dimensions = mediaBoxes.map(([, width, height]) => [Number(width), Number(height)]);
-  expect(dimensions).toHaveLength(pageCount);
-  for (const [width, height] of dimensions) {
-    expect(Math.abs(width - (210 * 72) / 25.4)).toBeLessThan(2);
-    expect(Math.abs(height - (297 * 72) / 25.4)).toBeLessThan(2);
+  await expectPrintedPages(page, dialog, a4);
+});
+
+test("short headings free width and the legend fits under the table across paper sizes", async ({
+  page,
+}) => {
+  await page.getByLabel("Search spells").fill("Bless");
+  await page.getByRole("button", { name: "Add Bless to active deck", exact: true }).click();
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await openTableOutput(page);
+  await page.getByRole("button", { name: "Print table" }).click();
+  const dialog = page.getByRole("dialog", { name: "Table print preview" });
+  const sheets = dialog.locator(".table-print-sheet");
+  const concentration = sheets.getByRole("columnheader", { name: "Concentration" });
+  const spellName = sheets.getByRole("columnheader", { name: "Spell name" });
+  await expect(concentration).toBeVisible();
+  const fullConcentration = (await concentration.boundingBox())!.width;
+  const fullSpellName = (await spellName.boundingBox())!.width;
+  await dialog.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
+  await expect(concentration).toHaveText("Conc.");
+  expect((await concentration.boundingBox())!.width).toBeLessThan(fullConcentration);
+  expect((await spellName.boundingBox())!.width).toBeGreaterThan(fullSpellName);
+  await dialog.getByRole("checkbox", { name: "Include abbreviation legend" }).check();
+  const legend = sheets.locator("table + .table-print-legend");
+  for (const [paper, size] of [
+    ["letter", letter],
+    ["A4", a4],
+  ] as const) {
+    for (const orientation of ["portrait", "landscape"]) {
+      await dialog.getByLabel("Paper size").selectOption(paper);
+      await dialog.getByLabel("Orientation").selectOption(orientation);
+      await expect(sheets).toHaveCount(1);
+      await expect(legend.getByRole("term")).toHaveText(["CT", "rng.", "dur.", "Conc."]);
+      await expect(legend.getByRole("definition")).toHaveText([
+        "Casting time",
+        "Range",
+        "Duration",
+        "Concentration",
+      ]);
+      await expectPrintedPages(
+        page,
+        dialog,
+        orientation === "portrait" ? size : [...size].reverse(),
+      );
+    }
   }
+});
+
+test("prints one legend-only sheet when an intact final row fills the table page", async ({
+  page,
+}) => {
+  // These paragraphs produce 69 lines at 9 pt, leaving less than one legend line on A4.
+  const paragraphs = Array.from({ length: 35 }, (_, index) => `Paragraph ${index + 1}.`);
+  await addCustomPrintSpell(page, paragraphs);
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await openTableOutput(page);
+  await page.getByRole("button", { name: "Columns", exact: true }).click();
+  const columns = page.getByRole("dialog", { name: "Columns" });
+  await columns.getByRole("checkbox", { name: "Components" }).uncheck();
+  await columns.getByRole("checkbox", { name: "Description" }).check();
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: "Print table" }).click();
+  const dialog = page.getByRole("dialog", { name: "Table print preview" });
+  await dialog.getByLabel("Paper size").selectOption("A4");
+  await dialog.getByLabel("Orientation").selectOption("portrait");
+  await dialog.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
+  const sheets = dialog.locator(".table-print-sheet");
+  await expect(sheets).toHaveCount(1);
+  const description = sheets.first().locator('tbody [data-column="description"]');
+  expect(await description.textContent()).toBe(paragraphs.join("\n\n"));
+  await dialog.getByRole("checkbox", { name: "Include abbreviation legend" }).check();
+  await expect(sheets).toHaveCount(2);
+  expect(await description.textContent()).toBe(paragraphs.join("\n\n"));
+  await expect(sheets.first().getByRole("rowheader")).toHaveText("Long table test spell");
+  await expect(sheets.last().getByRole("table")).toHaveCount(0);
+  await expect(sheets.last().getByRole("term")).toHaveText(["CT", "rng.", "dur.", "Conc."]);
+  await expectPrintedPages(page, dialog, a4);
 });
