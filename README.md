@@ -27,7 +27,7 @@ paper. All data stays in your browser unless you export it as JSON.
 
 ## Quick start
 
-Local development requires **Node.js 24.11+** and **pnpm v12+** with the unified **Vite+
+Local development requires **Node.js 24.15+** and **pnpm v12+** with the unified **Vite+
 (`vp`)** toolchain. Node.js 26 LTS is also supported; the repository's `.nvmrc` pins the
 intended major version (24).
 
@@ -36,7 +36,7 @@ pnpm install
 pnpm run dev
 ```
 
-Run `pnpm run check` and `pnpm run test` before submitting changes. The complete command
+Run `pnpm run check`, `pnpm run typecheck`, and `pnpm run test` before submitting changes. The complete command
 reference, E2E setup, architecture, and testing workflow are in the
 [development guide](docs/DEVELOPMENT.md#toolchain-and-commands).
 

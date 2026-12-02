@@ -20,7 +20,7 @@ and printing settings, see the [README](../README.md).
 
 ## Toolchain and commands
 
-Requires **Node.js 24 LTS (24.11 or newer)** and **pnpm v12+** with the unified **Vite+
+Requires **Node.js 24 LTS (24.15 or newer)** and **pnpm v12+** with the unified **Vite+
 (`vp`)** toolchain (Vite, Rolldown, Vitest, Oxlint, Oxfmt). Node.js 26 LTS also satisfies the
 runtime requirements, but **24 is the project's intended major version**.
 
@@ -40,6 +40,7 @@ The repository root `.nvmrc` (containing `24`) is the source of truth for that v
 | `pnpm run backgrounds:prepare`          | Normalize card-background source images to JPEG; `--dry-run` reports.   |
 | `pnpm run dev` (`vp dev`)               | Start the development server in the local Workers runtime.              |
 | `pnpm run check` (`vp check`)           | Format, lint, and type-check.                                           |
+| `pnpm run typecheck`                    | Run the pinned TypeScript compiler with `tsc --noEmit`.                 |
 | `pnpm run test` (`vp test`)             | Run unit and integration tests.                                         |
 | `pnpm run build`                        | Run `normalize:srd`, then `vp build`.                                   |
 | `pnpm run preview` (`vp preview`)       | Preview the production build in the local Workers runtime.              |
@@ -48,9 +49,11 @@ The repository root `.nvmrc` (containing `24`) is the source of truth for that v
 | `pnpm exec playwright install chromium` | Install the Chromium browser for E2E tests.                             |
 | `pnpm run test:e2e`                     | Run the Playwright end-to-end tests.                                    |
 
-Run `vp check` and `vp test` after relevant changes. Changing data processing or application
-behavior also requires normalization and the affected E2E tests. The complete review checklist
-is maintained in [AGENTS.md](../AGENTS.md).
+Run `pnpm run check`, `pnpm run typecheck`, and `pnpm run test` after relevant changes. `vp check`
+type-checks through Vite+'s tsrs; `pnpm run typecheck` runs the pinned TypeScript compiler
+(`tsc --noEmit`) and is the gate for compiler or `tsconfig` regressions. Changing data processing
+or application behavior also requires normalization and the affected E2E tests. The complete
+review checklist is maintained in [AGENTS.md](../AGENTS.md).
 
 ### Version and build metadata
 
@@ -509,6 +512,7 @@ Vite's public directory and include both files in the Workbox JSON precache. See
 ```powershell
 pnpm install
 pnpm run check
+pnpm run typecheck
 pnpm run test
 pnpm run normalize:srd
 pnpm run build

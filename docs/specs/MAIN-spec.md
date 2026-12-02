@@ -80,7 +80,7 @@ spells `Custom` and bundled spells `SRD 5.2.1`.
 
 ## 3. Technology and Architecture
 
-- **Runtime/toolchain:** Node.js 24.11+ (24 LTS, pinned by `.nvmrc`) or 26 LTS, pnpm v12+,
+- **Runtime/toolchain:** Node.js 24.15+ (24 LTS, pinned by `.nvmrc`) or 26 LTS, pnpm v12+,
   React, TypeScript (strict), and the unified Vite+ (`vp`) toolchain. The complete command
   reference is in [DEVELOPMENT](../DEVELOPMENT.md#toolchain-and-commands).
 - **Hosting:** the static SPA deploys to Cloudflare Workers Static Assets using
