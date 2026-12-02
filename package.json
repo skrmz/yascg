@@ -15,7 +15,8 @@
     "test:agent": "vp test --reporter=agent --silent=passed-only",
     "check": "vp check",
     "fix": "vp check --fix",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@dnd-kit/dom": "0.5.3",
@@ -64,7 +65,7 @@
     "jsdom": "^31.0.1",
     "sharp": "^0.35.5",
     "tsx": "^4.23.15",
-    "typescript": "~6.0.2",
+    "typescript": "~7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "wrangler": "^4.153.0"
