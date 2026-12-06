@@ -193,7 +193,7 @@ Custom Spells Guide entry. Add `menu.privacyPolicy` and `privacy.title` to
 - English: "Privacy Policy"
 - German: "Datenschutzerklärung"
 
-Add `docs/privacy-policy.md` and `docs/privacy-policy.de.md`. The German document is authoritative;
+Add `docs/legal/privacy-policy.md` and `docs/legal/privacy-policy.de.md`. The German document is authoritative;
 the English document is a translation and should say so.
 
 Required policy content (both languages):
@@ -361,8 +361,8 @@ Created:
 - `src/components/PrivacyDialog.tsx`
 - `src/components/PrivacyDialog.test.tsx`
 - `src/legal/config.ts`
-- `docs/privacy-policy.md`
-- `docs/privacy-policy.de.md`
+- `docs/legal/privacy-policy.md`
+- `docs/legal/privacy-policy.de.md`
 - `docs/privacy-and-legal.md`
 - `src/data/font-licenses.txt`
 - `e2e/privacy.spec.ts`

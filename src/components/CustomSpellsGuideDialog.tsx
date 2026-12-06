@@ -9,8 +9,11 @@ import { Button } from "@/ui/Button.tsx";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
 import enGuide from "../../docs/custom-spells-guide.md?raw";
 import deGuide from "../../docs/custom-spells-guide.de.md?raw";
+import enMissingSpells from "../../docs/missing-spells-from-phb.en.md?raw";
+import deMissingSpells from "../../docs/missing-spells-from-phb.de.md?raw";
 
 const GUIDES = { en: enGuide, de: deGuide } as const;
+const MISSING_SPELLS = { en: enMissingSpells, de: deMissingSpells } as const;
 
 type CopyStatus = "idle" | "copied" | "failed";
 
@@ -90,7 +93,14 @@ export function CustomSpellsGuideDialog({
 }) {
   const { t, i18n } = useTranslation();
   const locale = toUiLocale(i18n.resolvedLanguage ?? "en");
-  const blocks = useMemo(() => parseMarkdown(GUIDES[locale], { links: "anchor" }), [locale]);
+  const blocks = useMemo(() => {
+    const filename = `missing-spells-from-phb.${locale}.md`;
+    const href = `data:text/markdown;charset=utf-8,${encodeURIComponent(MISSING_SPELLS[locale])}`;
+    return parseMarkdown(GUIDES[locale], {
+      links: "anchor",
+      downloadLinks: new Map([[filename, href]]),
+    });
+  }, [locale]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

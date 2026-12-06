@@ -1,4 +1,48 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+
+const spellListDownloads = [
+  {
+    locale: "en",
+    menu: "Open menu",
+    guide: "Custom Spells Guide",
+    link: "Download the list of non-SRD spells",
+    results: "339 results",
+  },
+  {
+    locale: "de",
+    menu: "Menü öffnen",
+    guide: "Leitfaden für eigene Zauber",
+    link: "Liste der nicht im SRD enthaltenen Zauber herunterladen",
+    results: "339 Ergebnisse",
+  },
+] as const;
+
+for (const { locale, menu, guide, link, results } of spellListDownloads) {
+  test(`downloads the ${locale} missing spell list as Markdown while offline`, async ({
+    page,
+    context,
+  }) => {
+    await page.addInitScript(
+      (language) => localStorage.setItem("spellCards.language", language),
+      locale,
+    );
+    await page.goto("/");
+    await expect(page.getByText(results, { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: menu }).click();
+    await page.getByRole("menuitem", { name: guide }).click();
+    const downloadLink = page
+      .getByRole("dialog", { name: guide })
+      .getByRole("link", { name: link });
+    await context.setOffline(true);
+    const [download] = await Promise.all([page.waitForEvent("download"), downloadLink.click()]);
+    const filename = `missing-spells-from-phb.${locale}.md`;
+    expect(download.suggestedFilename()).toBe(filename);
+    expect(await readFile(await download.path(), "utf8")).toBe(
+      await readFile(new URL(`../docs/${filename}`, import.meta.url), "utf8"),
+    );
+  });
+}
 
 async function switchLanguage(page: import("@playwright/test").Page, option: RegExp) {
   await page.getByRole("button", { name: /Spell data language|Sprache der Zauber/ }).click();

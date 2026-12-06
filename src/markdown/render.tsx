@@ -55,7 +55,7 @@ function renderInline(nodes: readonly InlineNode[], keyPrefix: string): ReactNod
             href={node.href}
             target={node.download ? undefined : "_blank"}
             rel="noopener noreferrer"
-            download={node.download ? "" : undefined}
+            download={node.download === true ? "" : node.download}
             className="text-primary underline underline-offset-2 hover:text-primary/80"
           >
             {node.value}

@@ -12,7 +12,7 @@ export interface LinkInline {
   href: string;
   value: string;
   /** Set when the Markdown link title is `download`, requesting a file download. */
-  download?: boolean;
+  download?: true | string;
 }
 
 /** Structured indicator for a component description; `value` is the localized letter. */
@@ -27,6 +27,8 @@ export type InlineNode = MarkdownInline | LinkInline | ComponentInline;
 export interface ParseMarkdownOptions {
   /** `"text"` renders links as plain text; `"anchor"` allows safe external links. */
   links?: "text" | "anchor";
+  /** Maps download links to trusted, caller-supplied URLs. */
+  downloadLinks?: ReadonlyMap<string, string>;
 }
 
 const SAFE_LINK_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
@@ -150,17 +152,16 @@ export function parseInline(
         nodes.push({ type: "code", value: plainText(token) });
         break;
       case "link": {
-        const href =
-          options.links === "anchor" ? safeHref((token as { href?: unknown }).href) : null;
+        const { href: destination, title } = token as { href: string; title?: string };
+        const isDownload = title?.toLowerCase() === "download";
+        const bundledHref = isDownload ? options.downloadLinks?.get(destination) : undefined;
+        const href = options.links === "anchor" ? (bundledHref ?? safeHref(destination)) : null;
         if (href) {
-          const title = (token as { title?: unknown }).title;
           nodes.push({
             type: "link",
             href,
             value: plainText(token),
-            ...(typeof title === "string" && title.toLowerCase() === "download"
-              ? { download: true }
-              : {}),
+            ...(isDownload ? { download: bundledHref ? destination : true } : {}),
           });
         } else {
           nodes.push(...parseInline(tokenChildren(token), options));

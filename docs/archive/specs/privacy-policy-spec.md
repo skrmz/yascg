@@ -20,10 +20,8 @@ The privacy policy is intended for a German audience and references German and E
 ### Privacy Policy Content
 
 The implemented policy is authoritative and lives in
-[`docs/privacy-policy.de.md`](../../privacy-policy.de.md) (German, authoritative) and
-[`docs/privacy-policy.md`](../../privacy-policy.md) (English translation). This specification does
-not duplicate the policy text. Keep the policy aligned with the verified behavior and the release
-checks in [`privacy-policy-checks.md`](privacy-policy-checks.md).
+[`docs/legal/privacy-policy.de.md`](../../legal/privacy-policy.de.md) (German, authoritative) and
+[`docs/legal/privacy-policy.md`](../../legal/privacy-policy.md) (English translation). This specification does not duplicate the policy text. Keep the policy aligned with the verified behavior and the release checks in [`privacy-policy-checks.md`](privacy-policy-checks.md).
 
 ## 2. Host Google Fonts Locally
 
