@@ -6,8 +6,8 @@ import { parseMarkdown } from "@/markdown/parse.ts";
 import { BlockList } from "@/markdown/render.tsx";
 import { Button } from "@/ui/Button.tsx";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
-import enPolicy from "../../docs/privacy-policy.md?raw";
-import dePolicy from "../../docs/privacy-policy.de.md?raw";
+import enPolicy from "../../docs/legal/privacy-policy.md?raw";
+import dePolicy from "../../docs/legal/privacy-policy.de.md?raw";
 
 const POLICIES = { en: enPolicy, de: dePolicy } as const;
 

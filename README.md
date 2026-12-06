@@ -275,6 +275,6 @@ copyright notices are in [font-licenses.txt](src/data/font-licenses.txt), served
 - [Official subclass catalog](docs/subclasses.md) — the canonical 2024 subclass list.
 - [Privacy and legal audit](docs/privacy-and-legal.md) — verified storage/network behavior, font
   licensing, Impressum assessment, and Cloudflare verification checklist.
-- [Privacy Policy](docs/privacy-policy.md) / [Datenschutzerklärung](docs/privacy-policy.de.md) —
+- [Privacy Policy](docs/legal/privacy-policy.md) / [Datenschutzerklärung](docs/legal/privacy-policy.de.md) —
   the in-app policy text (German is authoritative).
 - [Agent and contributor guidance](AGENTS.md).

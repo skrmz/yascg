@@ -6,17 +6,17 @@ and printing settings, see the [README](../README.md).
 
 ## Documentation map
 
-| Document                                                      | Owns                                                                                                                      |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [README](../README.md)                                        | Product overview, quick start, user help, printing settings, backup guidance, attribution                                 |
-| [Product specification](specs/MAIN-spec.md)                   | Current behavioral contract and verification matrix                                                                       |
-| **This guide**                                                | Contributor setup, commands, module map, implementation details, debugging, tests                                         |
-| [SRD data pipeline](srd-data-pipeline.md)                     | Raw source shape, normalization, translations, generated artifacts, migrations, subclass reconciliation, drift protection |
-| [Short-description import guide](short-descriptions-import.md) | Artifact validation, SRD snapshot refresh, and reviewed JSON imports |
-| [Cloudflare deployment guide](cloudflare-deployment-guide.md) | Workers Static Assets configuration, Workers Builds, deployment operations, `compatibility_date`                          |
-| [Custom spell import guide](custom-spell-import-guide.md)     | Custom-spell JSON format, examples, collisions, SRD override import/export                                                |
-| [Official subclass catalog](subclasses.md)                    | Canonical official 2024 subclass list                                                                                     |
-| [AGENTS.md](../AGENTS.md)                                     | Agent/contributor workflow, tests to run, review checklist, documentation ownership                                       |
+| Document                                                       | Owns                                                                                                                      |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [README](../README.md)                                         | Product overview, quick start, user help, printing settings, backup guidance, attribution                                 |
+| [Product specification](specs/MAIN-spec.md)                    | Current behavioral contract and verification matrix                                                                       |
+| **This guide**                                                 | Contributor setup, commands, module map, implementation details, debugging, tests                                         |
+| [SRD data pipeline](srd-data-pipeline.md)                      | Raw source shape, normalization, translations, generated artifacts, migrations, subclass reconciliation, drift protection |
+| [Short-description import guide](short-descriptions-import.md) | Artifact validation, SRD snapshot refresh, and reviewed JSON imports                                                      |
+| [Cloudflare deployment guide](cloudflare-deployment-guide.md)  | Workers Static Assets configuration, Workers Builds, deployment operations, `compatibility_date`                          |
+| [Custom spell import guide](custom-spell-import-guide.md)      | Custom-spell JSON format, examples, collisions, SRD override import/export                                                |
+| [Official subclass catalog](subclasses.md)                     | Canonical official 2024 subclass list                                                                                     |
+| [AGENTS.md](../AGENTS.md)                                      | Agent/contributor workflow, tests to run, review checklist, documentation ownership                                       |
 
 ## Toolchain and commands
 
@@ -395,15 +395,15 @@ ISO A4), and technical diagnostics that are logged but not shown.
 ## Privacy and local data
 
 The in-app Privacy Policy is opened from the header menu and rendered by
-`src/components/PrivacyDialog.tsx` from `docs/privacy-policy.md` and
-`docs/privacy-policy.de.md` (`?raw` imports). German is authoritative; English is a translation.
+`src/components/PrivacyDialog.tsx` from `docs/legal/privacy-policy.md` and
+`docs/legal/privacy-policy.de.md` (`?raw` imports). German is authoritative; English is a translation.
 `parseMarkdown(..., { links: "anchor" })` and `BlockList` provide the same safe rendering as the
 custom-spells guide. `{{controllerName}}`, `{{controllerEmail}}`, and `{{lastUpdated}}` are
 replaced from `src/legal/config.ts`; the controller name and email are configured there, while a
 postal address is still missing and remains an optional documentation TODO.
 
 Storage inventory and verified network behavior are documented in
-[privacy-and-legal.md](privacy-and-legal.md). In short: Dexie/IndexedDB holds user content,
+[privacy-and-legal.md](legal/privacy-and-legal.md). In short: Dexie/IndexedDB holds user content,
 `localStorage` holds `spellCards.language`, and Cache Storage holds only app assets and bundled
 datasets. Existing deletion mechanisms are unchanged and no bulk deletion exists. Do not add
 bulk-delete/reset behavior or change storage keys/schema as part of privacy work. The privacy E2E
