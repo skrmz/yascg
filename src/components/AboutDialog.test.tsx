@@ -10,6 +10,13 @@ async function setLocale(code: string) {
   });
 }
 
+function getAttribution(dialog: HTMLElement) {
+  const paragraph = dialog.querySelector<HTMLParagraphElement>('p[lang="en"]');
+  expect(paragraph).not.toBeNull();
+  expect(paragraph?.textContent).toBe(SRD_ATTRIBUTION);
+  return paragraph as HTMLParagraphElement;
+}
+
 afterEach(async () => {
   await setLocale("en");
 });
@@ -28,7 +35,24 @@ describe("AboutDialog", () => {
 
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getAllByRole("listitem").length).toBeGreaterThan(0);
-    expect(within(dialog).getByText(SRD_ATTRIBUTION)).not.toBeNull();
+    getAttribution(dialog);
+  });
+
+  it("renders the attribution links as external links", () => {
+    render(<AboutDialog open onOpenChange={() => {}} />);
+
+    const dialog = screen.getByRole("dialog");
+    getAttribution(dialog);
+
+    const links = within(dialog).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://www.dndbeyond.com/srd",
+      "https://creativecommons.org/licenses/by/4.0/",
+    ]);
+    for (const link of links) {
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    }
   });
 
   it("renders localized content", async () => {
@@ -39,7 +63,7 @@ describe("AboutDialog", () => {
     const features = within(dialog).getAllByRole("listitem");
     expect(features.length).toBeGreaterThan(0);
     expect(features.every((item) => (item.textContent ?? "").trim().length > 0)).toBe(true);
-    expect(within(dialog).getByText(SRD_ATTRIBUTION)).not.toBeNull();
+    getAttribution(dialog);
   });
 
   it("closes on Escape", async () => {
