@@ -1,4 +1,3 @@
-import { openTableOutput } from "./workspace-controls";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const a4 = [210, 297].map((mm) => (mm * 72) / 25.4);
@@ -72,7 +71,6 @@ test("print continues long rows with repeated headers and fits all columns on ea
   const description = `Opening sentence. ${"Keep this entire text on its print pages. ".repeat(350)}Closing sentence.`;
   await addCustomPrintSpell(page, [description]);
   await page.getByRole("button", { name: "Table", exact: true }).click();
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Columns", exact: true }).click();
   const columnDialog = page.getByRole("dialog", { name: "Columns" });
   const checkboxes = columnDialog.getByRole("checkbox");
@@ -126,7 +124,6 @@ test("short headings free width and the legend fits under the table across paper
   await page.getByLabel("Search spells").fill("Bless");
   await page.getByRole("button", { name: "Add Bless to active deck", exact: true }).click();
   await page.getByRole("button", { name: "Table", exact: true }).click();
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Print table" }).click();
   const dialog = page.getByRole("dialog", { name: "Table print preview" });
   const sheets = dialog.locator(".table-print-sheet");
@@ -172,7 +169,6 @@ test("prints one legend-only sheet when an intact final row fills the table page
   const paragraphs = Array.from({ length: 35 }, (_, index) => `Paragraph ${index + 1}.`);
   await addCustomPrintSpell(page, paragraphs);
   await page.getByRole("button", { name: "Table", exact: true }).click();
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Columns", exact: true }).click();
   const columns = page.getByRole("dialog", { name: "Columns" });
   await columns.getByRole("checkbox", { name: "Components" }).uncheck();

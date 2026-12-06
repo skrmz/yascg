@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useApp } from "@/state/AppProvider.tsx";
 import { CARD_DESIGN_LABEL_KEYS, CARD_DESIGNS, type CardDesign } from "@/cards/design.ts";
@@ -11,6 +11,7 @@ import {
 } from "@/cards/backgrounds.ts";
 import { AppError, translateMessage } from "@/locales/messages.ts";
 import { Button } from "@/ui/Button.tsx";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/Collapsible.tsx";
 import { Label, NativeSelect } from "@/ui/Field.tsx";
 import { CardLegendDialog } from "../deck/CardLegendDialog.tsx";
 import { PersonalBackgroundsDialog } from "../deck/PersonalBackgroundsDialog.tsx";
@@ -82,7 +83,7 @@ export function CardAppearance({ openRequest = 0 }: { openRequest?: number }) {
 
   return (
     <>
-      <details ref={disclosure} className="app-no-print border-t border-border">
+      <details open ref={disclosure} className="app-no-print border-t border-border">
         <summary
           ref={summary}
           className="cursor-pointer content-center rounded px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
@@ -110,7 +111,7 @@ export function CardAppearance({ openRequest = 0 }: { openRequest?: number }) {
               {t("card.design.legend")}
             </Button>
           </div>
-          <div className="min-w-0">
+          <Collapsible className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-0 flex-1">
                 <Label htmlFor="card-background-select">{t("card.background.label")}</Label>
@@ -170,9 +171,21 @@ export function CardAppearance({ openRequest = 0 }: { openRequest?: number }) {
               >
                 {t("card.background.useOwn")}
               </Button>
+              <CollapsibleTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("card.background.showHelp")}
+                >
+                  <Info size={16} aria-hidden="true" />
+                </Button>
+              </CollapsibleTrigger>
             </div>
-          </div>
-          <p className="text-xs text-muted-foreground">{t("card.background.hint")}</p>
+            <CollapsibleContent className="text-xs text-muted-foreground">
+              {t("card.background.hint")}
+            </CollapsibleContent>
+          </Collapsible>
         </div>
       </details>
       {backgroundError && (

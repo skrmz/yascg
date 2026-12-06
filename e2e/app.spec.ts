@@ -163,7 +163,7 @@ test("opens spell details from the persistent header button", async ({ page }) =
     .click();
 
   const details = page.getByRole("region", { name: "Spell preview" });
-  await details.getByRole("button", { name: "Read full spell" }).click();
+  await details.getByRole("button", { name: "Show details" }).click();
 
   const dialog = page.getByRole("dialog", { name: "Fireball" });
   await expect(dialog).toBeVisible();
@@ -183,12 +183,14 @@ test("opens card actions from the header action bar only", async ({ page }) => {
     .click();
 
   const details = page.getByRole("region", { name: "Spell preview" });
-  await expect(details.getByRole("button", { name: "Spell actions", exact: true })).toBeVisible();
+  await expect(
+    details.getByRole("button", { name: "Edit component notes", exact: true }),
+  ).toBeVisible();
 
   await page.locator(".card-preview-frame").click({ button: "right" });
   await expect(page.getByRole("menuitem")).toHaveCount(0);
 
-  await details.getByRole("button", { name: "Read full spell" }).click();
+  await details.getByRole("button", { name: "Show details" }).click();
   await expect(page.getByRole("dialog", { name: "Fireball" })).toBeVisible();
 });
 

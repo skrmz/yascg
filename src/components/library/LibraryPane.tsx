@@ -1,15 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Check,
-  MoreHorizontal,
-  Plus,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Check, MoreHorizontal, Plus, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/state/AppProvider.tsx";
 import { resolveContentLanguage } from "@/content-language.ts";
@@ -323,7 +314,6 @@ export function LibraryPane({ active = true }: { active?: boolean }) {
                 disabled={activeDeck === null || results.length === 0}
                 onClick={() => void onAppendAll()}
               >
-                <Sparkles size={13} aria-hidden="true" />
                 {t("library.appendAll")}
               </Button>
               <Button
@@ -379,7 +369,6 @@ export function LibraryPane({ active = true }: { active?: boolean }) {
                 disabled={activeDeck === null || results.length === 0}
                 onSelect={() => void onAppendAll()}
               >
-                <Sparkles size={15} aria-hidden="true" />
                 {t("library.appendAll")}
               </DropdownMenuItem>
               <DropdownMenuItem

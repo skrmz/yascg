@@ -1,9 +1,4 @@
-import {
-  openDeckRename,
-  openSpellAction,
-  openTableFilters,
-  openTableOutput,
-} from "./workspace-controls";
+import { openDeckRename, openSpellAction, openTableFilters } from "./workspace-controls";
 import { expect, test, type Page } from "@playwright/test";
 
 const deckNames = [
@@ -182,13 +177,11 @@ test("Table inspection preserves candidate selection, filters, page, selection a
   await page.getByRole("button", { name: "Table", exact: true }).click();
   const table = page.getByRole("table", { name: "Active deck table", exact: true });
   const search = page.getByRole("searchbox", { name: "Search spell names" });
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Columns", exact: true }).click();
   const columns = page.getByRole("dialog", { name: "Columns", exact: true });
   await columns.getByRole("checkbox", { name: "Description" }).check();
   await columns.getByRole("checkbox", { name: "Classes" }).check();
   await page.keyboard.press("Escape");
-  await page.getByText("Table view & print", { exact: true }).click();
   await search.fill("a");
   await table.getByRole("button", { name: "Spell name", exact: true }).click();
   await table.getByRole("checkbox", { name: "Select Acid Splash", exact: true }).check();
@@ -427,7 +420,6 @@ test("table printing uses every matching page and full values in enabled column 
   await table.getByRole("button", { name: "Spell name" }).click();
   await expect(table.locator("tbody tr")).toHaveCount(10);
 
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Print table", exact: true }).click();
   const print = page.getByRole("dialog", { name: "Table print preview" });
   const preview = print.locator(".table-print-preview");
@@ -454,7 +446,6 @@ test("table printing uses every matching page and full values in enabled column 
   );
   await page.keyboard.press("Escape");
 
-  await openTableOutput(page);
   await page.getByRole("button", { name: "Print table", exact: true }).click();
   await print.getByLabel("Paper size").selectOption("A4");
   await print.getByLabel("Orientation").selectOption("landscape");
@@ -545,10 +536,8 @@ test("mobile keeps one Deck tab with accessible compact rows and a scrollable fu
   );
   await page.getByRole("button", { name: "Table", exact: true }).click();
 
-  await openTableOutput(page);
-  await expect(page.getByRole("button", { name: "Full table and print columns" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Columns" })).toBeVisible();
   await page.getByRole("checkbox", { name: "Full table", exact: true }).check();
-  await page.getByText("Table view & print", { exact: true }).click();
   const table = page.getByRole("table", { name: "Active deck table" });
   await expect(table).toBeVisible();
   expect(

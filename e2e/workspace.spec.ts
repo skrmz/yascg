@@ -354,7 +354,7 @@ for (const width of [390, 820, 1024]) {
     await page.getByRole("button", { name: "Table", exact: true }).click();
     await touchTarget(page.getByRole("combobox", { name: "Sort by" }));
     await touchTarget(page.locator(".deck-table-filters summary"));
-    await touchTarget(page.getByText("Table view & print", { exact: true }));
+    await touchTarget(page.getByRole("button", { name: "Columns", exact: true }));
     await page.getByRole("tab", { name: "Preview", exact: true }).click();
     await openCardAppearance(page);
     await touchTarget(page.getByRole("button", { name: "Legend", exact: true }));
@@ -406,7 +406,7 @@ for (const width of [390, 1024, 1440]) {
     await print.getByRole("button", { name: "Card appearance", exact: true }).press("Enter");
     await expect(print).toBeHidden();
     await expect(page.getByLabel("Card design")).toBeVisible();
-    await expect(page.getByText("Card appearance", { exact: true })).toBeFocused();
+    await expect(page.locator("summary").filter({ hasText: /^Card appearance$/ })).toBeFocused();
   });
 }
 

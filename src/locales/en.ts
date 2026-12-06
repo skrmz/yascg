@@ -521,7 +521,7 @@ export const en = {
     actions: "Spell actions",
     unavailable:
       "This spell is unavailable in the current language. Select another spell to preview its card.",
-    show: "Read full spell",
+    show: "Show details",
     edit: "Edit",
     editNotes: "Edit component notes",
     openPreview: "Open Preview",
@@ -787,6 +787,7 @@ export const en = {
     appearance: "Card appearance",
     background: {
       label: "Card background",
+      showHelp: "Show background help",
       hint: "Appearance applies to card previews and card printing. Design and bundled backgrounds last for this session. The app saves your personal background selection on this device.",
       none: "None",
       previous: "Previous background",

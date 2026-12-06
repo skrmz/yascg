@@ -82,7 +82,8 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
   const returnFocus = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const columnsTrigger = useRef<HTMLButtonElement>(null);
-  const outputDisclosure = useRef<HTMLDetailsElement>(null);
+  const sortFieldId = useId();
+  const sortDirectionId = useId();
   const previewExit = useRef(false);
 
   useEffect(() => {
@@ -278,20 +279,21 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
     >
       <div className="deck-table-content">
         <div className="deck-table-toolbar">
-          <div className="deck-table-tool-row deck-table-query">
-            <label className="deck-table-search">
-              <Search size={16} aria-hidden="true" />
-              <span className="sr-only">{t("deckTable.search")}</span>
-              <Input
-                ref={searchRef}
-                id="deck-table-search-input"
-                type="search"
-                value={preferences.filters.name}
-                placeholder={t("deckTable.search")}
-                onChange={(event) => patchFilters({ name: event.target.value })}
-              />
-            </label>
+          <label className="deck-table-search">
+            <Search size={16} aria-hidden="true" />
+            <span className="sr-only">{t("deckTable.search")}</span>
+            <Input
+              ref={searchRef}
+              id="deck-table-search-input"
+              type="search"
+              value={preferences.filters.name}
+              placeholder={t("deckTable.search")}
+              onChange={(event) => patchFilters({ name: event.target.value })}
+            />
+          </label>
+          <div className="deck-table-tool-row deck-table-sort">
             <NativeSelect
+              id={sortFieldId}
               aria-label={t("deckTable.sortBy")}
               className="deck-table-sort-field"
               value={preferences.sort?.column ?? ""}
@@ -311,6 +313,24 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
                 </option>
               ))}
             </NativeSelect>
+            {preferences.sort && (
+              <NativeSelect
+                id={sortDirectionId}
+                aria-label={t("deckTable.sortDirection")}
+                className="deck-table-sort-direction"
+                value={preferences.sort.direction}
+                onChange={(event) => {
+                  if (preferences.sort)
+                    setSort({
+                      column: preferences.sort.column,
+                      direction: event.target.value === "descending" ? "descending" : "ascending",
+                    });
+                }}
+              >
+                <option value="ascending">{t("deckTable.ascendingDirection")}</option>
+                <option value="descending">{t("deckTable.descendingDirection")}</option>
+              </NativeSelect>
+            )}
           </div>
           <div className="deck-table-tool-row deck-table-options">
             <TableFilters
@@ -349,94 +369,68 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
                 </Button>
               </div>
             </TableFilters>
-            {preferences.sort && (
-              <NativeSelect
-                aria-label={t("deckTable.sortDirection")}
-                className="deck-table-sort-direction"
-                value={preferences.sort.direction}
-                onChange={(event) => {
-                  if (preferences.sort)
-                    setSort({
-                      column: preferences.sort.column,
-                      direction: event.target.value === "descending" ? "descending" : "ascending",
-                    });
-                }}
-              >
-                <option value="ascending">{t("deckTable.ascendingDirection")}</option>
-                <option value="descending">{t("deckTable.descendingDirection")}</option>
-              </NativeSelect>
-            )}
-            <details ref={outputDisclosure} className="deck-table-output">
-              <summary>{t("deckTable.viewAndPrint")}</summary>
-              <div className="deck-table-tool-row px-3 pb-3">
-                <Dialog open={columnsOpen && active} onOpenChange={setColumnsOpen}>
-                  <DialogTrigger asChild>
-                    <Button
-                      ref={columnsTrigger}
-                      type="button"
-                      variant="outline"
-                      className="deck-table-wrap-button"
-                    >
-                      <Columns3 size={15} aria-hidden="true" />
-                      <span className="deck-table-compact-columns">
-                        {t("deckTable.fullAndPrintColumns")}
-                      </span>
-                      <span className="deck-table-wide-columns">{t("deckTable.columns")}</span>
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent
-                    title={t("deckTable.columns")}
-                    description={t("deckTable.columnsDescription")}
-                    onCloseAutoFocus={(event) => {
-                      if (!active) {
-                        restoreFocus(event);
-                        return;
-                      }
-                      event.preventDefault();
-                      columnsTrigger.current?.focus();
-                    }}
+            <div className="deck-table-tool-row deck-table-output">
+              <Dialog open={columnsOpen && active} onOpenChange={setColumnsOpen}>
+                <DialogTrigger asChild>
+                  <Button
+                    ref={columnsTrigger}
+                    type="button"
+                    variant="outline"
+                    className="deck-table-wrap-button"
                   >
-                    <div className="deck-table-column-choices">
-                      {OPTIONAL_COLUMNS.map((column) => (
-                        <Checkbox
-                          key={column}
-                          label={t(`deckTable.column.${column}`)}
-                          checked={preferences.columns.includes(column)}
-                          onChange={(event) => toggleColumn(column, event.target.checked)}
-                        />
-                      ))}
-                    </div>
-                  </DialogContent>
-                </Dialog>
-                {active ? (
-                  <TablePrintDialog
-                    columns={printColumns}
-                    rows={printRows}
-                    rowCount={matching.length}
-                    filters={filterSummary}
-                    sort={currentSort}
-                    deckName={activeDeck?.name ?? ""}
-                    onColumns={() => {
-                      if (outputDisclosure.current) outputDisclosure.current.open = true;
-                      setColumnsOpen(true);
-                    }}
-                    disabled={disabled || dataLoading}
-                  />
-                ) : null}
-                <div className="deck-table-full-toggle">
-                  <Checkbox
-                    label={t("deckTable.fullTable")}
-                    checked={preferences.fullTable}
-                    onChange={(event) =>
-                      setPreferences((previous) => ({
-                        ...previous,
-                        fullTable: event.target.checked,
-                      }))
+                    <Columns3 size={15} aria-hidden="true" />
+                    {t("deckTable.columns")}
+                  </Button>
+                </DialogTrigger>
+                <DialogContent
+                  title={t("deckTable.columns")}
+                  description={t("deckTable.columnsDescription")}
+                  onCloseAutoFocus={(event) => {
+                    if (!active) {
+                      restoreFocus(event);
+                      return;
                     }
-                  />
-                </div>
+                    event.preventDefault();
+                    columnsTrigger.current?.focus();
+                  }}
+                >
+                  <div className="deck-table-column-choices">
+                    {OPTIONAL_COLUMNS.map((column) => (
+                      <Checkbox
+                        key={column}
+                        label={t(`deckTable.column.${column}`)}
+                        checked={preferences.columns.includes(column)}
+                        onChange={(event) => toggleColumn(column, event.target.checked)}
+                      />
+                    ))}
+                  </div>
+                </DialogContent>
+              </Dialog>
+              {active ? (
+                <TablePrintDialog
+                  columns={printColumns}
+                  rows={printRows}
+                  rowCount={matching.length}
+                  filters={filterSummary}
+                  sort={currentSort}
+                  deckName={activeDeck?.name ?? ""}
+                  onColumns={() => setColumnsOpen(true)}
+                  disabled={disabled || dataLoading}
+                />
+              ) : null}
+              <div className="deck-table-full-toggle">
+                <Checkbox
+                  label={t("deckTable.fullTable")}
+                  checked={preferences.fullTable}
+                  onChange={(event) =>
+                    setPreferences((previous) => ({
+                      ...previous,
+                      fullTable: event.target.checked,
+                    }))
+                  }
+                />
               </div>
-            </details>
+            </div>
           </div>
           <div className="deck-table-tool-row deck-table-summary">
             <p className="deck-table-status" role="status">

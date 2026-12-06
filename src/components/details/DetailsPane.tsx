@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MoreHorizontal } from "lucide-react";
+import { Copy, Eye, MoreHorizontal, PenLine } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/state/AppProvider.tsx";
 import { resolveContentLanguage } from "@/content-language.ts";
@@ -11,6 +11,8 @@ import type { DeckIdentity } from "@/db/active-deck.ts";
 import { createCustomSpellCopy } from "@/db/custom-spells.ts";
 import { message, translateMessage, type MessageDescriptor } from "@/locales/messages.ts";
 import { Button } from "@/ui/Button.tsx";
+import { Tooltip, TooltipProvider } from "@/ui/Tooltip.tsx";
+import { useWorkspaceMode } from "@/components/workspace-layout.ts";
 import { SourceBadge } from "@/ui/Badge.tsx";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
 import { CustomSpellForm } from "./CustomSpellForm.tsx";
@@ -61,6 +63,7 @@ export function DetailsPane({
 }
 
 function SpellPreview({ previewActive }: { previewActive: boolean }) {
+  const isWide = useWorkspaceMode() === "wide";
   const {
     selectedSpell,
     selectedSpellId,
@@ -240,6 +243,12 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
   const spell = selectedSpell;
   const isCustom = spell.source === "Custom";
   const canCreateEditableCopy = spell.source === "SRD-5.2.1" && deckEntry !== undefined;
+  const editLabel = t(isCustom ? "details.edit" : "details.editNotes");
+  const copyLabel = t(isCustom ? "details.duplicate" : "details.createEditableCopy");
+  const copySpell = () => {
+    if (isCustom) void duplicateSpell(spell.id);
+    else startCopy();
+  };
   const contentLanguage = resolveContentLanguage(spell, language);
   const detailsOpen = detailsSpellId !== null && detailsSpellId === spell.id;
   const openDetails = () => setDetailsSpellId(spell.id);
@@ -304,38 +313,59 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
             {t("details.add")}
           </Button>
           <Button variant="outline" size="sm" onClick={openDetails} aria-label={t("details.show")}>
+            <Eye size={16} aria-hidden="true" />
             {t("details.show")}
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="icon" variant="ghost" aria-label={t("details.actions")}>
-                <MoreHorizontal size={16} aria-hidden="true" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem onSelect={() => setEditing(true)}>
-                {t(isCustom ? "details.edit" : "details.editNotes")}
-              </DropdownMenuItem>
-              {canCreateEditableCopy && (
-                <DropdownMenuItem onSelect={startCopy}>
-                  {t("details.createEditableCopy")}
-                </DropdownMenuItem>
+          {isWide && (
+            <TooltipProvider delayDuration={200}>
+              <Tooltip label={editLabel} contentClassName="[@media(hover:none)]:hidden">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label={editLabel}
+                  onClick={() => setEditing(true)}
+                >
+                  <PenLine size={16} aria-hidden="true" />
+                </Button>
+              </Tooltip>
+              {(canCreateEditableCopy || isCustom) && (
+                <Tooltip label={copyLabel} contentClassName="[@media(hover:none)]:hidden">
+                  <Button size="icon" variant="ghost" aria-label={copyLabel} onClick={copySpell}>
+                    <Copy size={16} aria-hidden="true" />
+                  </Button>
+                </Tooltip>
               )}
-              {isCustom && (
-                <>
-                  <DropdownMenuItem onSelect={() => void duplicateSpell(spell.id)}>
-                    {t("details.duplicate")}
-                  </DropdownMenuItem>
+            </TooltipProvider>
+          )}
+          {(!isWide || isCustom) && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="icon" variant="ghost" aria-label={t("details.actions")}>
+                  <MoreHorizontal size={16} aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {!isWide && (
+                  <>
+                    <DropdownMenuItem onSelect={() => setEditing(true)}>
+                      {editLabel}
+                    </DropdownMenuItem>
+                    {(canCreateEditableCopy || isCustom) && (
+                      <DropdownMenuItem onSelect={copySpell}>{copyLabel}</DropdownMenuItem>
+                    )}
+                  </>
+                )}
+                {isCustom && (
                   <DropdownMenuItem
                     className="text-red-300"
                     onSelect={() => setConfirmDelete(true)}
                   >
                     {t("details.delete")}
                   </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
 

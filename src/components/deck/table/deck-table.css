@@ -32,7 +32,7 @@
 
 .deck-table-search {
   position: relative;
-  flex: 1 1 9rem;
+  flex: 1 1 12rem;
   min-inline-size: 0;
 }
 
@@ -50,8 +50,7 @@
 }
 
 .deck-table-sort-field {
-  flex: 0 1 11rem;
-  width: min(45%, 11rem);
+  width: min(100%, 11rem);
   text-overflow: ellipsis;
 }
 
@@ -60,20 +59,17 @@
   max-inline-size: 100%;
 }
 
-.deck-table-filters,
-.deck-table-output {
+.deck-table-filters {
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   background: var(--card);
 }
 
-.deck-table-filters[open],
-.deck-table-output[open] {
+.deck-table-filters[open] {
   flex-basis: 100%;
 }
 
-.deck-table-filters summary,
-.deck-table-output summary {
+.deck-table-filters summary {
   align-content: center;
   padding: 0.625rem 0.75rem;
   cursor: pointer;
@@ -121,7 +117,6 @@
 
 .deck-table-field select:focus-visible,
 .deck-table-filters summary:focus-visible,
-.deck-table-output summary:focus-visible,
 .deck-table-scroll:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
@@ -129,7 +124,7 @@
 
 .deck-table-wrap-button {
   block-size: auto;
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--touch-target, 0px));
   max-inline-size: 100%;
   white-space: normal;
 }
@@ -260,7 +255,6 @@
 }
 
 .deck-table-compact,
-.deck-table-compact-columns,
 .deck-table-full-toggle {
   display: none;
 }
@@ -327,12 +321,8 @@
     flex-wrap: wrap;
   }
 
-  .deck-table-query {
-    flex: 1 1 22rem;
-  }
-
   .deck-table-summary,
-  .deck-table-options:has(details[open]) {
+  .deck-table-options:has(.deck-table-filters[open]) {
     flex-basis: 100%;
   }
 }
@@ -343,13 +333,12 @@
   }
 
   .deck-table-workspace[data-full-table="false"] .deck-table-compact,
-  .deck-table-workspace[data-full-table="false"] .deck-table-compact-columns,
   .deck-table-full-toggle {
     display: block;
   }
 
-  .deck-table-workspace[data-full-table="false"] .deck-table-wide-columns {
-    display: none;
+  .deck-table-output > button.deck-table-print {
+    min-inline-size: 2.75rem;
   }
 
   .deck-table-pagination button,

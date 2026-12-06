@@ -530,7 +530,7 @@ export const de = {
     actions: "Zauberaktionen",
     unavailable:
       "Dieser Zauber ist in der aktuellen Sprache nicht verfügbar. Wähle einen anderen Zauber für die Kartenvorschau.",
-    show: "Vollständigen Zauber lesen",
+    show: "Details anzeigen",
     edit: "Bearbeiten",
     editNotes: "Komponentennotizen bearbeiten",
     openPreview: "Vorschau öffnen",
@@ -802,6 +802,7 @@ export const de = {
     appearance: "Kartengestaltung",
     background: {
       label: "Kartenhintergrund",
+      showHelp: "Hilfe zum Hintergrund anzeigen",
       hint: "Die Gestaltung gilt für Kartenvorschau und Kartendruck. Design und mitgelieferte Hintergründe gelten für diese Sitzung. Die App speichert die Auswahl eines eigenen Hintergrunds auf diesem Gerät.",
       none: "Kein Hintergrund",
       previous: "Vorheriger Hintergrund",

@@ -17,7 +17,7 @@ paper. All data stays in your browser unless you export it as JSON.
 - Preview and print spell cards with safe Markdown and access the full spell details. The
   automatic layout uses one card at 8 pt or larger when the description fits and adds
   continuation cards for longer text. You can also force one card, shrinking text to 6 pt.
-- Choose the **Classic** card layout (the default) or a denser **Compact** layout, with a Legend
+- Choose the **Classic** card layout or a denser **Compact** (the default) layout, with a Legend
   for Compact abbreviations and icons. The selection applies to preview and print and is not
   stored across reloads.
 - Work offline after the app shell and bundled data are cached. The interface is localized in
@@ -52,9 +52,9 @@ API or secrets. Build, preview, Workers Builds, and `compatibility_date` operati
 
 Browse the library and add spells to the **Active Deck** without leaving the Library.
 Each successful addition names the spell in a notice. Open a spell name to inspect it in
-**Preview**, then use **Read full spell** for its complete rules. Create custom spells from
-the Library and edit them from **Spell actions** in Preview. Use **Edit component notes**
-there for restricted SRD edits. Decks contain at most one entry per spell.
+**Preview**, then use **Show details** for its complete rules. Create custom spells from
+the Library and edit them in Preview. On smaller screens, open **Spell actions** to edit.
+Use **Edit component notes** for restricted SRD edits. Decks contain at most one entry per spell.
 **Append all** skips spells already in the deck and reports how many it added and skipped.
 **Replace deck** replaces the active entries after confirmation.
 
@@ -122,8 +122,8 @@ Both views share Save, Open, and **Print cards**. On Wide screens, Table uses th
 and Deck columns while Library stays available. Use **Sort by** in either table layout.
 Choose **Use deck order** to reset display sorting and keep the filters.
 Under **Filters**, **Apply table sort to deck** reorders matching spells across every page.
-Other spells keep their positions. Use **Table view & print** to open the full table, choose
-columns, or print matching rows. Column choices apply to Full table and Print table.
+Other spells keep their positions. Use **Full table** in the compact layout, **Columns** to choose
+fields, or **Print table** to print matching rows. Column choices apply to Full table and Print table.
 Select all covers every matching page. **Remove selected** includes entries outside the
 current filters. The confirmation gives the removal count and scope.
 

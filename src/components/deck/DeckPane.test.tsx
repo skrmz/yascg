@@ -491,12 +491,10 @@ describe("DeckPane disclosures", () => {
 });
 
 describe("CardAppearance design selector", () => {
-  it("starts collapsed and offers both designs", async () => {
-    const user = userEvent.setup();
+  it("starts expanded and offers both designs", () => {
     render(<CardAppearance />);
     const select = screen.getByLabelText("Card design") as HTMLSelectElement;
-    expect(select.closest("details")).not.toHaveAttribute("open");
-    await user.click(screen.getByText("Card appearance"));
+    expect(select.closest("details")).toHaveAttribute("open");
     expect(Array.from(select.options, (option) => option.textContent)).toEqual([
       "Classic",
       "Compact",
@@ -517,7 +515,6 @@ describe("CardAppearance design selector", () => {
       holder.cardDesign = design;
       const user = userEvent.setup();
       render(<CardAppearance />);
-      await user.click(screen.getByText("Card appearance"));
       await user.click(screen.getByRole("button", { name: "Legend" }));
       const dialog = screen.getByRole("dialog", { name: "Card legend" });
       expect(within(dialog).getByText(/editable spell text in either card design/)).not.toBeNull();
@@ -548,12 +545,27 @@ describe("CardAppearance background selector", () => {
     expect(holder.setCardBackground).toHaveBeenCalledWith(id);
   });
 
+  it("reveals background help on keyboard activation and can hide it again", async () => {
+    const user = userEvent.setup();
+    render(<CardAppearance />);
+    const help = screen.getByRole("button", { name: "Show background help" });
+    const hint = /Appearance applies to card previews and card printing/;
+
+    expect(screen.queryByText(hint)).toBeNull();
+    help.focus();
+    await user.keyboard("{Enter}");
+    expect(help).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(hint)).toBeVisible();
+    await user.keyboard("{Enter}");
+    expect(help).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText(hint)).toBeNull();
+  });
+
   it("keeps a background write error visible after closing appearance", async () => {
     const user = userEvent.setup();
     holder.setCardBackground.mockRejectedValueOnce(new Error("Storage failed"));
     render(<CardAppearance />);
     const appearance = screen.getByText("Card appearance");
-    await user.click(appearance);
     await user.selectOptions(screen.getByLabelText("Card background"), CARD_BACKGROUNDS[0].id);
     await user.click(appearance);
     expect(screen.getByRole("alert")).toHaveTextContent("The background change could not be saved");

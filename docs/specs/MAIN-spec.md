@@ -303,9 +303,10 @@ Primary workflow controls have 44×44px effective targets in Compact/Split and o
 with a coarse primary pointer; fine-pointer Wide retains its existing density.
 At short viewport heights (including browser zoom), the Deck uses a single whole-pane scroll
 region so pinned controls cannot squeeze its entries out of reach. The page remains fixed.
-The shared Deck header shows the name, count, status, List/Table switch, Save, Open, and
-**Print cards**. Select the name for guarded inline rename. Select the status for persistence
-help. Both disclosures start closed and keep their state when switching views. Validation
+The shared Deck header shows the name, count, status, List/Table switch, icon-only Save and
+**Print cards**, labeled Open, and a direct **Card appearance** button. Select the name for
+guarded inline rename. Select the status for persistence help. Both disclosures start closed
+and keep their state when switching views. Validation
 and action errors stay visible. Save As, New deck, transfer, and Clear entries are in Deck actions.
 Deck entry names wrap without truncation. Narrow deck entries use two aligned rows with the
 name above and the **Single card only** checkbox and actions below. When the entry list's
@@ -334,11 +335,13 @@ A localized **Preview scale** selector defaults to **Physical (100%)** and offer
 up to 200%. Screen transforms and visual wrapper bounds never change physical card geometry,
 fit inputs/results, pagination, the details dialog, or printed output. Full spell metadata and the complete canonical
 description are available on demand in a responsive, scrollable details dialog, opened from the
-persistent localized **Read full spell** header control. Add and Read full spell remain direct.
-**Spell actions** groups eligible edit, copy, duplicate, and delete actions. Card-body clicks
+persistent localized **Show details** header control. Add and Show details remain direct.
+Wide layouts show eligible edit, copy, and duplicate actions as icon buttons. **Spell actions**
+groups those actions on smaller layouts and contains Delete for custom spells at all sizes. Card-body clicks
 remain passive. Card count and scale share a control row when space permits.
-**Card appearance** is a disclosure below the cards, including when no card can be shown.
-**Print cards** and Deck actions can reveal and focus that same disclosure.
+**Card appearance** starts expanded below the cards, including when no card can be shown.
+The deck toolbar and print cards dialog can reveal and focus that same disclosure. An info button
+beside the background controls reveals the background help.
 Interaction controls are excluded from print. The reader uses the
 resolved selected spell, never card DOM or fit output, and closes immediately if the selected
 spell changes.
@@ -680,8 +683,8 @@ migration keep the token absent and block Save until the user uses Open or Save 
   Switching changes neither entries, stored order, fit modes, revision, nor saved association.
   An active List drag is cancelled before the List hides. Hidden bodies cannot receive focus.
   The existing presentation key reads legacy `cards` as List and preserves `table`.
-  Small table containers use accessible compact rows by default. **Table view & print**
-  groups the scrollable **Full table** choice, column settings, and **Print table**.
+  Small table containers use accessible compact rows by default and offer a **Full table** checkbox.
+  **Columns** and the icon-only **Print table** trigger are direct toolbar controls.
   Column settings apply to Full table and table printing. Compact rows keep their fields.
 - The default columns are Select, Spell name, Level, Components, Casting time, Range,
   Duration, Concentration, and Actions. Select, Spell name, and Actions remain visible. The
@@ -705,8 +708,8 @@ migration keep the token absent and block Save until the user uses Open or Save 
   Reader content resolves live by ID. Deletion, a hidden source context, or collection replacement
   closes incidental inspection. Language changes refresh the resolved text and preserve custom
   authored content. Missing and untranslated references keep their existing inspection paths.
-- Default order follows the active deck, including changes made in List. Use **Sort by**
-  and **Sort direction** in either layout or the column headers in Full table. All sortable
+- Default order follows the active deck, including changes made in List. Use the grouped
+  **Sort by** and **Sort direction** controls in either layout or the column headers in Full table. All sortable
   columns are available, including hidden columns. Description is excluded. Sorting is stable
   and uses deck position to break ties. Choose **Use deck order** to clear sorting and retain
   filters. This changes display order only. Under **Filters**, **Apply table sort to deck**
@@ -909,7 +912,7 @@ never rewrite stored spell text.
   `Somatic`/`Gestisch` accessible labels.
 - **Footer:** source and `Card X of N` for continuations.
 - Components use V/S/M indicators; absent components display `—`. Material details may use one
-  line with ellipsis on the first card; full details remain available through Read full spell.
+  line with ellipsis on the first card; full details remain available through Show details.
 - Fixed fields (school, range, duration and other header/metadata strings) never disappear:
   truncate with visible ellipsis if they cannot fit. The spell name wraps within the header
   instead of truncating; measurement includes the resulting header height. Full untruncated
@@ -1204,7 +1207,7 @@ duplicate these outcomes as a second invariants list.
 | P8  | Cards/print     | Cross-browser verification                                                                          | Chromium geometry verified; Chrome/Firefox/Safari remain the target for current and future validation                                                                                                          | §10         |
 | P9  | Cards/print     | Offline card preview and print                                                                      | Self-hosted UI and card fonts load from precache; typography and measurement work without network                                                                                                               | §9, §11     |
 | P10 | Cards/print     | Compact abbreviated casting-time parsing                                                            | `A`, `BA`/`B`, `R`, and localized `MIN`/`HR`/`min`/`Std.` values parse to the same base, glyph, accessible label, qualifier, caret, notes, fit, and print behavior as full text; stored text is never transformed at render | §9          |
-| U1 | Preview UI | Preview-only default pane and explicit full-rules reading | Preview and Read full spell have distinct accessible names. Spell actions contains eligible editing actions. A single Card appearance disclosure stays available with or without a selected card. Preview reader closes on selected-spell change. Card-body clicks remain passive and print stays unchanged. | §5 |
+| U1 | Preview UI | Preview-only default pane and explicit full-rules reading | Preview and Show details have distinct accessible names. Wide layouts expose eligible editing actions directly. Smaller layouts group them in Spell actions. Card appearance starts expanded and stays available with or without a selected card. Preview reader closes on selected-spell change. Card-body clicks remain passive and print stays unchanged. | §5 |
 | U2 | Workspace | Compact / Split / Wide and container boundaries | Modes follow measured container width, including viewport mismatch. 720px starts Split and 1200px starts Wide. Pane minima and one relevant tab list hold. Explicit inspection and same-spell reselection reveal Preview outside active Table. Incidental selection never navigates. Wide Table uses both right columns and hides List and Preview. Assembly returns on List. State and focus survive resizing without page scrolling. | §5 |
 | U3  | Preview         | Physical / Fit width and continuation rows | Physical is the default; centered visual bounds scale up to 200%; rows wrap without overlap; physical dimensions, fit result, card count, text and print remain unchanged | §5, §9 |
 | U4  | Library filters | Progressive disclosure and live results | Level/Class/Source initially visible; Advanced opens for active advanced filters; sticky polite match count updates immediately; Reset clears query and filters; All/SRD/Custom expose pressed state; specific-source reselection is stable | §5 |

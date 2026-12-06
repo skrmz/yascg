@@ -5,8 +5,6 @@ export const deckTableEn = {
   columns: "Columns",
   columnsDescription:
     "Choose columns for Full table and Print table. Compact rows keep the same fields.",
-  fullAndPrintColumns: "Full table and print columns",
-  viewAndPrint: "Table view & print",
   sortBy: "Sort by",
   sortDirection: "Sort direction",
   ascendingDirection: "Ascending",
@@ -81,8 +79,6 @@ export const deckTableDe: typeof deckTableEn = {
   columns: "Spalten",
   columnsDescription:
     "Wähle Spalten für die vollständige Tabelle und den Tabellendruck. Kompakte Zeilen behalten dieselben Felder.",
-  fullAndPrintColumns: "Spalten für Tabelle und Druck",
-  viewAndPrint: "Tabellenansicht & Druck",
   sortBy: "Sortieren nach",
   sortDirection: "Sortierrichtung",
   ascendingDirection: "Aufsteigend",

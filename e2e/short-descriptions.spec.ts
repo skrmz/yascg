@@ -81,7 +81,7 @@ test("applies a short description to an editable copy, undoes it, and prints the
   await expect(page.getByText("The active deck entry now uses your custom copy.")).toBeVisible();
 
   const details = page.getByRole("region", { name: "Spell preview" });
-  await details.getByRole("button", { name: "Read full spell" }).click();
+  await details.getByRole("button", { name: "Show details" }).click();
   const dialog = page.getByRole("dialog", { name: "Fireball" });
   await expect(dialog.getByText(new RegExp(SHORT_PHRASE))).toBeVisible();
   await page.keyboard.press("Escape");

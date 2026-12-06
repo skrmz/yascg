@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { render as renderReact, screen, fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import i18n from "@/i18n.ts";
@@ -8,7 +8,17 @@ import { makeEntry } from "@/db/active-deck.ts";
 import { makeCustomSpell, makeSpell } from "@/test/fixtures/spells.ts";
 import { CARD_BACKGROUNDS } from "@/cards/backgrounds.ts";
 import { TooltipProvider } from "@/ui/Tooltip.tsx";
+import { WorkspaceLayoutContext, type WorkspaceMode } from "@/components/workspace-layout.ts";
+import type { ReactNode } from "react";
 import { DetailsPane } from "./DetailsPane.tsx";
+
+function render(ui: ReactNode, mode: WorkspaceMode = "compact") {
+  return renderReact(ui, {
+    wrapper: ({ children }) => (
+      <WorkspaceLayoutContext.Provider value={mode}>{children}</WorkspaceLayoutContext.Provider>
+    ),
+  });
+}
 
 interface FitResultStub {
   pages: unknown[][];
@@ -119,10 +129,11 @@ describe("DetailsPane empty selection", () => {
 });
 
 describe("DetailsPane preview-only default layout", () => {
-  it("renders the persistent Read full spell button", () => {
-    render(<DetailsPane />);
-    expect(screen.getByRole("button", { name: "Read full spell" })).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Spell actions" })).not.toBeNull();
+  it("shows direct spell actions on desktop", () => {
+    render(<DetailsPane />, "wide");
+    expect(screen.getByRole("button", { name: "Show details" })).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Edit component notes" })).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "Spell actions" })).toBeNull();
   });
 
   it("opens the edit flow from Spell actions", async () => {
@@ -227,7 +238,7 @@ describe("DetailsPane preview-only default layout", () => {
     const user = userEvent.setup();
     render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
 
     const dialog = screen.getByRole("dialog", { name: "Fireball" });
     expect(within(dialog).getByText("A test spell.")).not.toBeNull();
@@ -243,7 +254,7 @@ describe("DetailsPane preview-only default layout", () => {
     const user = userEvent.setup();
     const { rerender } = render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     expect(screen.getByRole("dialog", { name: "Fireball" })).not.toBeNull();
 
     holder.spell = makeSpell({ id: "srd-light", name: "Light", description: ["Second spell."] });
@@ -251,7 +262,7 @@ describe("DetailsPane preview-only default layout", () => {
 
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     const dialog = screen.getByRole("dialog", { name: "Light" });
     expect(within(dialog).getByText("Second spell.")).not.toBeNull();
     expect(within(dialog).queryByText("First spell.")).toBeNull();
@@ -282,7 +293,7 @@ describe("DetailsPane dialog content", () => {
     const user = userEvent.setup();
     render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("Subclasses")).not.toBeNull();
     expect(within(dialog).getByText("War Domain, Arcana")).not.toBeNull();
@@ -293,7 +304,7 @@ describe("DetailsPane dialog content", () => {
     const user = userEvent.setup();
     render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     const dialog = screen.getByRole("dialog");
     const value = within(dialog).getByText("Subclasses").nextElementSibling;
     expect(value?.textContent).toBe("\u2014");
@@ -312,7 +323,7 @@ describe("DetailsPane dialog content", () => {
     const user = userEvent.setup();
     render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("Speak the word")).not.toBeNull();
     expect(within(dialog).getByText("Trace a sigil")).not.toBeNull();
@@ -334,7 +345,7 @@ describe("DetailsPane dialog content", () => {
     const user = userEvent.setup();
     render(<DetailsPane />);
 
-    await user.click(screen.getByRole("button", { name: "Read full spell" }));
+    await user.click(screen.getByRole("button", { name: "Show details" }));
     expect(
       within(screen.getByRole("dialog")).getByText("A ruby (100 gp, consumed)"),
     ).not.toBeNull();

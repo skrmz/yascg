@@ -10,8 +10,16 @@ export async function openCardAppearance(page: Page) {
 }
 
 export async function openSpellAction(page: Page, name: string) {
-  await page.getByRole("button", { name: /^(Spell actions|Zauberaktionen)$/ }).click();
-  await page.getByRole("menuitem", { name, exact: true }).click();
+  const directAction = page.getByRole("button", { name, exact: true });
+  const menu = page.getByRole("button", { name: /^(Spell actions|Zauberaktionen)$/ });
+  const menuItem = page.getByRole("menuitem", { name, exact: true });
+  await expect(directAction.or(menu).first()).toBeVisible();
+  if (await directAction.isVisible()) {
+    await directAction.click();
+    return;
+  }
+  await menu.click();
+  await menuItem.click();
 }
 
 export async function openDeckRename(page: Page) {
@@ -24,10 +32,5 @@ export async function openDeckRename(page: Page) {
 
 export async function openTableFilters(page: Page) {
   const summary = page.locator(".deck-table-filters summary");
-  if ((await summary.locator("..").getAttribute("open")) === null) await summary.click();
-}
-
-export async function openTableOutput(page: Page) {
-  const summary = page.getByText("Table view & print", { exact: true });
   if ((await summary.locator("..").getAttribute("open")) === null) await summary.click();
 }

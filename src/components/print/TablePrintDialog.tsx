@@ -19,6 +19,7 @@ import { Checkbox } from "@/ui/Checkbox.tsx";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/Collapsible.tsx";
 import { Dialog, DialogContent, DialogTrigger } from "@/ui/Dialog.tsx";
 import { NativeSelect } from "@/ui/Field.tsx";
+import { Tooltip, TooltipProvider } from "@/ui/Tooltip.tsx";
 
 interface TablePrintInput {
   columns: readonly TablePrintColumn[];
@@ -130,17 +131,23 @@ export function TablePrintDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={disabled || rowCount === 0}
-            aria-describedby={rowCount === 0 ? noMatchesId : undefined}
-          >
-            <Printer size={14} aria-hidden="true" />
-            {t("tablePrint.action")}
-          </Button>
-        </DialogTrigger>
+        <TooltipProvider delayDuration={200}>
+          <Tooltip label={t("tablePrint.action")} contentClassName="[@media(hover:none)]:hidden">
+            <DialogTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="deck-table-print"
+                disabled={disabled || rowCount === 0}
+                aria-label={t("tablePrint.action")}
+                aria-describedby={rowCount === 0 ? noMatchesId : undefined}
+              >
+                <Printer size={14} aria-hidden="true" />
+              </Button>
+            </DialogTrigger>
+          </Tooltip>
+        </TooltipProvider>
         {rowCount === 0 ? (
           <span id={noMatchesId} className="text-xs text-muted-foreground">
             {t("tablePrint.noMatches")}

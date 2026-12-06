@@ -13,7 +13,17 @@ import { isSortable, useSortable } from "@dnd-kit/react/sortable";
 import { ShowDetailsContext, type DeckPresentation } from "../workspace-layout.ts";
 import { DeckTable } from "./table/DeckTable.tsx";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Trash2, Wrench } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  FolderOpen,
+  GripVertical,
+  MoreHorizontal,
+  Printer,
+  Save,
+  Trash2,
+  Wrench,
+} from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/state/AppProvider.tsx";
 import { resolveContentLanguage } from "@/content-language.ts";
@@ -22,6 +32,7 @@ import type { CardFitMode } from "@/domain/spells";
 import type { EntryResolution } from "@/services/data/resolution.ts";
 import { translateMessage } from "@/locales/messages.ts";
 import { Button } from "@/ui/Button.tsx";
+import { Tooltip, TooltipProvider } from "@/ui/Tooltip.tsx";
 import { Checkbox } from "@/ui/Checkbox.tsx";
 import { Input, Label, NativeSelect } from "@/ui/Field.tsx";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
@@ -214,6 +225,7 @@ export function DeckPane({
   const effectiveDirty = dirty || draftChanged;
 
   const saveDisabled = !activeDeck || deckBusy || !dirty || deckStatus === "invalid";
+  const saveLabel = t(activeDeck?.savedDeckId === undefined ? "deck.saveAs" : "deck.save");
 
   const startEdit = () => {
     if (editingRef.current || !activeDeck) return;
@@ -527,29 +539,46 @@ export function DeckPane({
                 if (editingRef.current) void flushNameCommit();
               }}
             >
-              <Button
-                size="sm"
-                onClick={() =>
-                  void (activeDeck?.savedDeckId === undefined ? requestSaveAs() : onSave())
-                }
-                disabled={saveDisabled}
-                title={t("deck.persistenceHint")}
-              >
-                {t(activeDeck?.savedDeckId === undefined ? "deck.saveAs" : "deck.save")}
-              </Button>
+              <TooltipProvider delayDuration={200}>
+                <Tooltip
+                  label={`${saveLabel} · ${t("deck.persistenceHint")}`}
+                  contentClassName="max-w-64 [@media(hover:none)]:hidden"
+                >
+                  <Button
+                    size="icon"
+                    onClick={() =>
+                      void (activeDeck?.savedDeckId === undefined ? requestSaveAs() : onSave())
+                    }
+                    disabled={saveDisabled}
+                    aria-label={saveLabel}
+                  >
+                    <Save size={16} aria-hidden="true" />
+                  </Button>
+                </Tooltip>
+              </TooltipProvider>
             </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => setPrintOpen(true)}
-              disabled={printable === 0}
-              aria-label={t("deck.print")}
-            >
-              {t("deck.print")}
-            </Button>
+            <TooltipProvider delayDuration={200}>
+              <Tooltip label={t("deck.print")} contentClassName="[@media(hover:none)]:hidden">
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => setPrintOpen(true)}
+                  disabled={printable === 0}
+                  aria-label={t("deck.print")}
+                >
+                  <Printer size={16} aria-hidden="true" />
+                </Button>
+              </Tooltip>
+            </TooltipProvider>
             <Button size="sm" variant="outline" onClick={() => void requestOpen()}>
+              <FolderOpen size={16} aria-hidden="true" />
               {t("deck.open")}
             </Button>
+            {onOpenAppearance && (
+              <Button size="sm" variant="outline" onClick={onOpenAppearance}>
+                {t("card.appearance")}
+              </Button>
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="icon" variant="ghost" aria-label={t("deck.actions")}>
@@ -566,11 +595,6 @@ export function DeckPane({
                 <DropdownMenuItem onSelect={() => void requestImportExport()}>
                   {t("deck.importExport")}
                 </DropdownMenuItem>
-                {onOpenAppearance && (
-                  <DropdownMenuItem onSelect={onOpenAppearance}>
-                    {t("card.appearance")}
-                  </DropdownMenuItem>
-                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="text-red-300"
