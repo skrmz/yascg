@@ -503,7 +503,7 @@ export const de = {
       customSpells:
         "Erstelle eigene Zauber oder bearbeitbare SRD-Kopien, bearbeite lokale Komponentennotizen und kürze Texte mit Abkürzen oder mitgelieferten Kurzbeschreibungen.",
       decks:
-        "Erstelle ein aktives Deck, speichere benannte Decks, ordne Einträge und verwalte große Decks in der Tabellenansicht mit Filtern, Sortierung und Auswahl über mehrere Seiten.",
+        "Erstelle und speichere Decks. In der Tabelle kannst du sortieren, filtern, über mehrere Seiten auswählen und Angriffe, Rettungswürfe, Effekte und Hinweise sehen.",
       cardDesigns:
         "Wähle klassische oder kompakte Karten, lege einen mitgelieferten oder eigenen Hintergrund fest und sieh dir Karten in Originalgröße an oder skaliere die Vorschau.",
       printing:

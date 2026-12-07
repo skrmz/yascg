@@ -41,6 +41,122 @@ async function addFireball(page: Page) {
   await page.getByRole("button", { name: "Add Fireball to active deck" }).click();
 }
 
+test("reviewed spell columns and keyboard details work in German offline", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const upstreamRequests: string[] = [];
+  context.on("request", (request) => {
+    const url = new URL(request.url());
+    if (/^https?:$/.test(url.protocol) && url.origin !== new URL(baseURL!).origin) {
+      upstreamRequests.push(url.href);
+    }
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => {
+    window.print = () => undefined;
+  });
+  await page.goto("/");
+  await importDeck(page, [
+    "Chromatic Orb",
+    "Ice Knife",
+    "Fireball",
+    "Alarm",
+    "Jump",
+    "Missing Test Spell",
+  ]);
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await page.getByRole("button", { name: "Columns", exact: true }).click();
+  const columns = page.getByRole("dialog", { name: "Columns", exact: true });
+  for (const label of ["Level", "Components", "Duration", "Concentration"]) {
+    await columns.getByRole("checkbox", { name: label, exact: true }).uncheck();
+  }
+  for (const label of ["Attack / Save", "Effect", "Notes"]) {
+    const checkbox = columns.getByRole("checkbox", { name: label, exact: true });
+    await expect(checkbox).not.toBeChecked();
+    await checkbox.check();
+  }
+  await page.keyboard.press("Escape");
+  const fullTable = page.getByRole("table", { name: "Active deck table" });
+  const missingEffect = fullTable
+    .getByRole("row")
+    .filter({ hasText: "Missing Test Spell" })
+    .locator('td[data-column="effect"]');
+  await expect(missingEffect).toHaveText("");
+  await page.getByRole("button", { name: "Print table", exact: true }).click();
+  const print = page.getByRole("dialog", { name: "Table print preview" });
+  await expect(print.getByRole("columnheader", { name: "Effect", exact: true })).toBeVisible();
+  const missingPrintRow = print.getByRole("row").filter({ hasText: "Missing Test Spell" });
+  await expect(missingPrintRow.locator('td[data-column="effect"]')).toHaveText("");
+  await expect(print.locator(".table-print-preview")).toContainText("On a hit or miss");
+  await expect(print.locator(".table-print-preview")).toContainText("50+ GP");
+  await expect(print.locator(".table-print-preview")).toContainText("30 feet by spending 10 feet");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("banner").getByRole("status")).toHaveText("Offline ready");
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("button", { name: /Spell data language/ }).click();
+  await page.getByRole("option", { name: /Deutsch/ }).click();
+  await page
+    .getByRole("dialog", { name: "Some cards are not available in this language" })
+    .getByRole("button", { name: "Switch language", exact: true })
+    .click();
+
+  const table = page.getByRole("table", { name: "Tabelle des aktiven Decks" });
+  for (const label of [
+    "Zaubername",
+    "Zeitaufwand",
+    "Reichweite",
+    "Angriff / Rettungswurf",
+    "Effekt",
+    "Hinweise",
+  ]) {
+    await expect(table.getByRole("columnheader", { name: label, exact: true })).toBeVisible();
+  }
+  const orb = table.getByRole("row").filter({ hasText: /50\+ GM/ });
+  await expect(orb).toContainText("Fernkampf-Zauberangriff");
+  const details = orb.getByRole("button", { name: /Vollständigen Zauber .* lesen/ });
+  await details.focus();
+  await page.keyboard.press("Enter");
+  const reader = page.getByRole("dialog");
+  await expect(reader).toContainText("Bei einem Treffer kann die Kugel");
+  for (const type of ["Säure", "Kälte", "Feuer", "Blitz", "Gift", "Schall"]) {
+    await expect(reader.locator(".deck-table-summary-details")).toContainText(type);
+  }
+  await page.keyboard.press("Escape");
+  await expect(details).toBeFocused();
+  await page.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
+  const germanPrint = page.getByRole("dialog", { name: "Tabellen-Druckvorschau" });
+  const germanPreview = germanPrint.locator(".table-print-preview");
+  await expect(germanPreview).toContainText("bei einem Fehlschlag");
+  await expect(germanPreview).toContainText("50+ GM");
+  await expect(germanPreview).toContainText("3 m Bewegung");
+  await germanPrint.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
+  const germanOutput = page.locator(".table-print-output");
+  await expect(germanOutput).toContainText("3 m Bewegung");
+  await expect(germanOutput).toContainText("50+ GM");
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("tab", { name: "Deck", exact: true }).click();
+  const compact = page.getByRole("list", { name: "Deck-Einträge", exact: true });
+  const compactOrb = compact.getByRole("listitem").filter({ hasText: /50\+ GM/ });
+  await expect(compactOrb.getByText("Fernkampf-Zauberangriff")).toBeVisible();
+  await expect(compactOrb.locator("dt")).toHaveText([
+    "Zeitaufwand",
+    "Reichweite",
+    "Angriff / Rettungswurf",
+    "Effekt",
+    "Hinweise",
+  ]);
+  const missingCompactRow = compact.getByRole("listitem").filter({ hasText: "Missing Test Spell" });
+  const compactEffect = missingCompactRow
+    .locator("dl > div")
+    .filter({ has: page.getByText("Effekt", { exact: true }) });
+  await expect(compactEffect.locator("dd")).toHaveText("");
+  expect(upstreamRequests).toEqual([]);
+});
+
 async function storedActiveDeck(page: Page) {
   return page.evaluate(
     () =>

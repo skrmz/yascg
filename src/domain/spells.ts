@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { SrdMechanics } from "./srd-mechanics.ts";
 
 export const SPELL_SCHOOLS = [
   "Abjuration",
@@ -98,6 +99,7 @@ export interface Spell {
    * or exported.
    */
   overridden?: boolean;
+  mechanics?: SrdMechanics;
 }
 
 export const LIMITS = {

@@ -685,15 +685,30 @@ migration keep the token absent and block Save until the user uses Open or Save 
   The existing presentation key reads legacy `cards` as List and preserves `table`.
   Small table containers use accessible compact rows by default and offer a **Full table** checkbox.
   **Columns** and the icon-only **Print table** trigger are direct toolbar controls.
-  Column settings apply to Full table and table printing. Compact rows keep their fields.
+  Column settings apply to Full table and table printing. Compact rows also show the selected
+  Casting time, Range, Attack / Save, Effect, and Notes columns alongside their fixed fields.
 - The default columns are Select, Spell name, Level, Components, Casting time, Range,
   Duration, Concentration, and Actions. Select, Spell name, and Actions remain visible. The
-  table also supports School, Classes, Ritual, Description, and Source. Details expose full
+  table also supports School, Classes, Ritual, Description, Source, Attack / Save, Effect,
+  and Notes. Details expose full
   values and descriptions. An unavailable translation shows the labeled English spell
   if available. Unresolved references retain their stored name and are removable. Unknown values
   stay distinct from valid negative values and sort last in both directions. Boolean columns
   show a checkmark for Yes and a blank cell for No, with localized text for assistive technology
   and in print.
+- Use **Columns** to turn on Attack / Save, Effect, and Notes. These columns are off by default
+  and display only. Attack / Save shows both when applicable. A dash means the spell review
+  found neither. Attack / Save and Notes use question marks for unknown values. A custom
+  spell can show its explicit save ability. Unresolved references use question marks in
+  Attack / Save and Notes.
+- Effect uses the reviewed summary or the first verified damage or healing event. Open the
+  spell from the row to read secondary events and conditions. Table print includes these
+  conditions. Effect stays blank when no reviewed value is available, including for custom
+  spells and unresolved references. This applies to compact rows, Full table, details,
+  and table print. The app localizes labels and reviewed summaries in English and German.
+  Casting time abbreviates recognized simple values and retains compound or special values.
+- Notes shows concentration, duration except instantaneous, ritual, V/S/M, significant
+  material costs or consumption, and verified scaling or restrictions in that order.
 - Search matches the displayed spell name after case and whitespace normalization. School
   and Classes allow multiple choices, Concentration and Ritual offer Any/Yes/No, and Casting
   time uses normalized values from the active deck. Filter groups combine with AND and
@@ -710,7 +725,8 @@ migration keep the token absent and block Save until the user uses Open or Save 
   authored content. Missing and untranslated references keep their existing inspection paths.
 - Default order follows the active deck, including changes made in List. Use the grouped
   **Sort by** and **Sort direction** controls in either layout or the column headers in Full table. All sortable
-  columns are available, including hidden columns. Description is excluded. Sorting is stable
+  columns are available, including hidden columns. Description and the three summary columns
+  are display only. Sorting is stable
   and uses deck position to break ties. Choose **Use deck order** to clear sorting and retain
   filters. This changes display order only. Under **Filters**, **Apply table sort to deck**
   explicitly reorders every matching entry across all pages in a single

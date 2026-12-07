@@ -77,6 +77,15 @@ test("print continues long rows with repeated headers and fits all columns on ea
   for (const box of await checkboxes.all()) await box.check();
   await page.keyboard.press("Escape");
 
+  const row = page.getByRole("row").filter({ hasText: "Long table test spell" });
+  await row.getByRole("button", { name: /Read full spell/ }).click();
+  const reader = page.getByRole("dialog");
+  const detailsEffect = reader
+    .locator(".deck-table-summary-details > div")
+    .filter({ has: page.getByText("Effect", { exact: true }) });
+  await expect(detailsEffect.locator("dd")).toHaveText("");
+  await page.keyboard.press("Escape");
+
   await page.getByRole("button", { name: "Print table" }).click();
   const dialog = page.getByRole("dialog", { name: "Table print preview" });
   await expect(dialog.getByLabel("Orientation")).toHaveValue("landscape");
@@ -87,14 +96,19 @@ test("print continues long rows with repeated headers and fits all columns on ea
   await expect(sheets.first()).toBeVisible();
   const pageCount = await sheets.count();
   expect(pageCount).toBeGreaterThan(1);
-  expect(await sheets.first().getByRole("columnheader").count()).toBe(12);
+  await expect(sheets.first().getByRole("columnheader")).toHaveCount(15);
   const descriptionIndex = (
     await sheets.first().getByRole("columnheader").allTextContents()
   ).indexOf("Description");
+  const effectIndex = (await sheets.first().getByRole("columnheader").allTextContents()).indexOf(
+    "Effect",
+  );
   expect(descriptionIndex).toBeGreaterThan(-1);
+  expect(effectIndex).toBeGreaterThan(-1);
   let fragments = "";
   for (const sheet of await sheets.all()) {
     await expect(sheet.getByRole("columnheader", { name: "Description" })).toBeVisible();
+    await expect(sheet.locator("tbody tr > *").nth(effectIndex)).toHaveText("");
     fragments += await sheet.locator("tbody tr > *").nth(descriptionIndex).textContent();
     const metrics = await sheet.evaluate((element) => {
       const table = element.querySelector("table")!;

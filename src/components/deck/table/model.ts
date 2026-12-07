@@ -5,6 +5,7 @@ import { CORE_CLASSES, SPELL_COMPONENT_KEYS, SPELL_SCHOOLS, type Spell } from "@
 import { componentKey, schoolKey, sourceKey, sourceLabelText } from "@/locales/labels.ts";
 import { parseSpellBody, type BlockNode, type InlineNode } from "@/markdown/parse.ts";
 import type { ResolvedDeckEntry } from "@/state/AppProvider.tsx";
+import { isSummaryColumn, summaryText, tableCastingTime, type SummaryColumn } from "./mechanics.ts";
 
 export const DATA_COLUMNS = [
   "name",
@@ -14,6 +15,9 @@ export const DATA_COLUMNS = [
   "components",
   "castingTime",
   "range",
+  "attackSave",
+  "effect",
+  "notes",
   "duration",
   "concentration",
   "ritual",
@@ -21,7 +25,7 @@ export const DATA_COLUMNS = [
   "source",
 ] as const;
 export type DataColumn = (typeof DATA_COLUMNS)[number];
-export type SortColumn = Exclude<DataColumn, "description">;
+export type SortColumn = Exclude<DataColumn, "description" | SummaryColumn>;
 export const OPTIONAL_COLUMNS = DATA_COLUMNS.filter((column) => column !== "name");
 export const PAGE_SIZES = [10, 25, 50] as const;
 export const UNKNOWN = "\u0000unknown";
@@ -70,7 +74,12 @@ export const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
 const PREFERENCE_KEY = "spellCards.deckTable";
 
 export function canSort(value: unknown): value is SortColumn {
-  return value !== "description" && DATA_COLUMNS.some((column) => column === value);
+  return (
+    typeof value === "string" &&
+    value !== "description" &&
+    !isSummaryColumn(value) &&
+    DATA_COLUMNS.some((column) => column === value)
+  );
 }
 
 function object(value: unknown): Record<string, unknown> {
@@ -375,7 +384,13 @@ export function rowNote(row: TableRow, t: TFunction): string {
   return "";
 }
 
-export function cellText(row: TableRow, column: DataColumn, t: TFunction): string {
+export function cellText(
+  row: TableRow,
+  column: DataColumn,
+  t: TFunction,
+  detailed = false,
+): string {
+  if (isSummaryColumn(column)) return summaryText(row.spell, column, t, detailed);
   if (column === "description") {
     if (!row.spell) return "—";
     return (
@@ -390,6 +405,7 @@ export function cellText(row: TableRow, column: DataColumn, t: TFunction): strin
   }
   const value = row.values[column];
   if (value === null) return "—";
+  if (column === "castingTime" && typeof value === "string") return tableCastingTime(value);
   if (typeof value === "boolean") return t(value ? "common.yes" : "common.no");
   return value === "" ? t("deckTable.none") : String(value);
 }
@@ -397,7 +413,7 @@ export function cellText(row: TableRow, column: DataColumn, t: TFunction): strin
 export function printableCells(row: TableRow, columns: DataColumn[], t: TFunction) {
   return Object.fromEntries(
     columns.map((column) => {
-      const text = cellText(row, column, t);
+      const text = cellText(row, column, t, true);
       const detail =
         column === "name"
           ? rowNote(row, t)

@@ -5,6 +5,7 @@ import { levelLabelKey, schoolKey } from "@/locales/labels.ts";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
 import { SpellDetailsContent } from "./SpellDetailsContent.tsx";
 import { Button } from "@/ui/Button.tsx";
+import type { ReactNode } from "react";
 
 export interface SpellDetailsDialogProps {
   spell: Spell;
@@ -13,6 +14,7 @@ export interface SpellDetailsDialogProps {
   datasetLanguage?: string;
   onCloseAutoFocus?: (event: Event) => void;
   onOpenPreview?: () => void;
+  children?: ReactNode;
 }
 
 export function SpellDetailsDialog({
@@ -22,6 +24,7 @@ export function SpellDetailsDialog({
   datasetLanguage,
   onCloseAutoFocus,
   onOpenPreview,
+  children,
 }: SpellDetailsDialogProps) {
   const { t } = useTranslation();
   const levelLabel = t(levelLabelKey(spell.level), { level: spell.level });
@@ -45,6 +48,7 @@ export function SpellDetailsDialog({
           ) : undefined
         }
       >
+        {children}
         <SpellDetailsContent spell={spell} datasetLanguage={datasetLanguage} />
       </DialogContent>
     </Dialog>

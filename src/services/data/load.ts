@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { spellSchema, type Spell } from "@/domain/spells";
+import type { Spell } from "@/domain/spells";
+import { cachedBundledSrdSpellSchema } from "@/domain/srd-mechanics.ts";
 import {
   isCanonicalSrdSpellId,
   shortDescriptionSchema,
@@ -133,7 +134,7 @@ export async function loadLanguageDataset(code: string): Promise<Spell[]> {
     );
   }
   const raw: unknown = await response.json();
-  const result = z.array(spellSchema).safeParse(raw);
+  const result = z.array(cachedBundledSrdSpellSchema(code)).safeParse(raw);
   if (!result.success) {
     const issue = result.error.issues[0];
     throw new DataLoadError(

@@ -184,7 +184,9 @@ The term **canonical** operates across multiple layers as the bedrock for data i
 
 #### A. Drift Protection (Regression Test, No Snapshot File)
 - **Committed Golden Datasets:** The normalized English and German datasets in `src/data/` are committed and reviewed artifacts. The former `canonical-english.snapshot.json` was removed because it duplicated `src/data/spells.srd.json`.
-- **Automatic Drift Gate:** `src/test/srd-dataset.test.ts` normalizes the checked-in `data/srd/` sources and asserts they reproduce the committed datasets exactly, including the 339-spell count, unique IDs, the sorted ID set, the populated subclass counts, and that every subclass parent is a core class. It reads the baseline from the Git object store (`git show HEAD:src/data/...`) and fails loudly if that baseline is unavailable — there is deliberately no working-tree fallback, which could otherwise compare generated output against itself. It also asserts that stripping `subclasses` from both sides leaves every other field identical (mechanics unchanged) and that EN/DE assignments match.
+- **Automatic Drift Gate:** `src/test/srd-dataset.test.ts` compares the original fields of both datasets with the Git baseline.
+  The test reads the baseline through `git show HEAD:src/data/...` and fails if the baseline is unavailable.
+  It also checks the 339-spell count, unique IDs, and subclass counts and assignments.
 - **Intentional Updates:** Changing the SRD sources changes the raw file and the regenerated `src/data/spells.srd*.json` in the same review, and `git diff` plus the drift test keep the change explicit.
 
 #### B. Canonical Source of Truth for Mechanics
@@ -201,6 +203,33 @@ The term **canonical** operates across multiple layers as the bedrock for data i
 #### D. Canonical BCP 47 Locales
 - Discovered translation filenames are parsed and canonicalized using standard BCP 47 tags via `Intl.getCanonicalLocales` (e.g., `pt-BR`, `de`), rejecting case-insensitive duplicate tags or malformed locale identifiers.
 - There are no language-specific adapters: every source is normalized into the canonical English schema by the shared adapter, which restores canonical names/slugs while preserving localized free text.
+
+#### Spell mechanics review
+
+The [versioned review](../data/srd/enrichment/review.v1.json) owns the added mechanics and bilingual text. Each spell has an official heading and page. Corrections and additions have review reasons. The review counts rolls that the spell itself calls for. Ability checks, weapon attacks, and summoned creature rolls follow their own rules. [Official SRD 5.2.1 spell chapter](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107)
+
+The normalizer reads the existing English and German sources and validates the translated spells. It checks the review for exact membership by name, level, and school. It joins the review to both datasets by canonical spell ID. Keeping the review separate preserves the original sources and leaves the existing translation and subclass validation in place.
+
+The normalizer selects each dataset's text when it creates `mechanics`. German tags use German. English supplies the text for other tags until the review has their translations. Mechanical identifiers, formulas, and scaling stay the same across datasets. The loader accepts old cached spells without mechanics and converts old bilingual mechanics to the locale of the cached file.
+
+| File | Role |
+| --- | --- |
+| `data/srd/srd-spells-2024.json` | Authoritative English base input |
+| `data/srd/srd-spells-2024_de.json` | German base input, checked against English |
+| `data/srd/enrichment/review.v1.json` | Authoritative mechanics input, including English and German text |
+| `data/srd/enrichment/sources.json` | Source URLs, SHA-256 checksums, and attribution. Also holds the pinned Open5e commit and optional audit aliases. |
+| `data/srd/enrichment/report.json` | Generated review counts, membership, reasons, source page citations, and unknown fields. It is not a build input. |
+| `src/data/spells.srd.json`, `src/data/spells.srd.de.json`, `src/data/spell-languages.json` | Generated datasets and file index. The build publishes and precaches them. |
+
+Run `pnpm run normalize:srd` to regenerate the datasets and report offline.
+Run `pnpm run normalize:srd:check` to compare the expected files with those on disk.
+The build publishes the generated app data. Source files, the review, and its report stay outside the published assets.
+
+Open5e served as an auxiliary candidate source. The optional audit compares its attack, save, and material consumption fields with the official review. The previous extract held six fields per candidate and let that comparison run offline. The pinned original reproduces those rows, so standard normalization reads no Open5e candidate data. The source manifest preserves the original URL, checksum, attribution, and aliases.
+
+If you already have the original fixture, run `pnpm run normalize:srd:check -- --fixture=<path>`. The audit checks its checksum and matches records by ID, explicit alias, or unique normalized name. It prints matches and candidate conflicts separately from the generated review report. The pinned audit reproduces 339 matches and 53 conflicts.
+
+Open5e's modified MIT license covers its software and excludes third-party SRD content. The repository retains source references and credit for the candidate audit. The reviewed summaries derive from the official SRD, which uses CC BY 4.0. See the [README attribution](../README.md#attribution-and-licensing) and the [pinned Open5e license](https://github.com/open5e/open5e-api/blob/50dbe59810ddfeed79b74ee8b434f57202f09ef5/LICENSE.md).
 
 ---
 

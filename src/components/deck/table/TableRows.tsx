@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { componentLabelKey, levelLabelKey } from "@/locales/labels.ts";
 import { Button } from "@/ui/Button.tsx";
 import { Checkbox } from "@/ui/Checkbox.tsx";
+import { isSummaryColumn } from "./mechanics.ts";
 import {
   activeComponents,
   canSort,
@@ -49,6 +50,33 @@ function RowName({ row }: { row: TableRow }) {
 function RowCell({ row, column }: { row: TableRow; column: DataColumn }) {
   const { t } = useTranslation();
   const value = cellText(row, column, t);
+  if (isSummaryColumn(column)) {
+    if (column === "effect")
+      return value ? <span className="deck-table-clamp">{value}</span> : null;
+    const parts = value.split("?");
+    return value === "—" ? (
+      <>
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">
+          {t(column === "attackSave" ? "deckTable.summary.neither" : "deckTable.none")}
+        </span>
+      </>
+    ) : (
+      <span className={column === "attackSave" ? "deck-table-attack-save" : "deck-table-clamp"}>
+        {parts.map((part, index) => (
+          <span key={index}>
+            {index > 0 && (
+              <>
+                <span aria-hidden="true">?</span>
+                <span className="sr-only">{t("deckTable.unknown")}</span>
+              </>
+            )}
+            {part}
+          </span>
+        ))}
+      </span>
+    );
+  }
   if (column === "concentration" || column === "ritual") {
     const flag = row.values[column];
     if (flag !== null)
@@ -251,6 +279,21 @@ export function TableRows({
                     {row.values.concentration ? ` · ${t("deckTable.column.concentration")}` : ""}
                   </p>
                 ) : null}
+                <dl className="deck-table-compact-fields">
+                  {columns
+                    .filter(
+                      (column) =>
+                        column === "castingTime" || column === "range" || isSummaryColumn(column),
+                    )
+                    .map((column) => (
+                      <div key={column}>
+                        <dt>{t(`deckTable.column.${column}`)}</dt>
+                        <dd>
+                          <RowCell row={row} column={column} />
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
                 {actions(row, true)}
               </div>
             </li>

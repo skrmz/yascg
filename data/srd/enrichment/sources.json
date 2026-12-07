@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "official": {
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "sha256": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "count": 339
+  },
+  "open5e": {
+    "commit": "50dbe59810ddfeed79b74ee8b434f57202f09ef5",
+    "url": "https://raw.githubusercontent.com/open5e/open5e-api/50dbe59810ddfeed79b74ee8b434f57202f09ef5/data/v2/wizards-of-the-coast/srd-2024/Spell.json",
+    "sha256": "0a8e2eac1f0a3427b53a92973c8de04981b1208c0244a0e7ac011d0458d7d59a",
+    "license": "https://github.com/open5e/open5e-api/blob/50dbe59810ddfeed79b74ee8b434f57202f09ef5/LICENSE.md",
+    "attribution": "Open5e contributors, Open5e API SRD 2024 spell metadata. Official spell rules derived from Wizards of the Coast’s SRD 5.2.1 under CC BY 4.0.",
+    "count": 339
+  },
+  "aliases": {
+    "srd-antipathy-sympathy": "srd-2024_antipathysympathy",
+    "srd-blindness-deafness": "srd-2024_blindnessdeafness",
+    "srd-enlarge-reduce": "srd-2024_enlargereduce"
+  }
+}

@@ -264,15 +264,18 @@ describe("migration against the checked-in sources", () => {
 
     const englishMigrated = migrateSource(englishRaw, ENGLISH_BASENAME).content;
     const normalizedEnglish = normalizeEnglish(englishMigrated, ENGLISH_BASENAME);
-    expect(JSON.stringify(normalizedEnglish)).toBe(englishText);
+    const englishOriginal = (JSON.parse(englishText) as Spell[]).map(
+      ({ mechanics: _mechanics, ...spell }) => spell,
+    );
+    expect(normalizedEnglish).toEqual(englishOriginal);
 
     const germanMigrated = migrateSource(germanRaw, DEFAULT_FILES[1]).content;
     const normalizedGerman = normalizeSharedTranslation(germanMigrated, DEFAULT_FILES[1]);
-    const englishById = new Map(
-      (JSON.parse(englishText) as Spell[]).map((spell) => [spell.id, spell]),
-    );
+    const englishById = new Map(englishOriginal.map((spell) => [spell.id, spell]));
     validateTranslation(englishById, normalizedGerman, DEFAULT_FILES[1]);
-    expect(JSON.stringify(normalizedGerman)).toBe(germanText);
+    expect(normalizedGerman).toEqual(
+      (JSON.parse(germanText) as Spell[]).map(({ mechanics: _mechanics, ...spell }) => spell),
+    );
   });
 
   it("writes nothing during a dry run and never rewrites canonical sources on --apply", async () => {

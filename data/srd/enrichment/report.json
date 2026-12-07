@@ -1,0 +1,1714 @@
+{
+  "version": 2,
+  "sourceCounts": {
+    "canonical": 339,
+    "official": 339
+  },
+  "counts": {
+    "reviewedEntriesWithReasons": 339,
+    "reviewedEffects": 339,
+    "unknown": 0
+  },
+  "membership": {
+    "missingFromOfficial": [],
+    "missingFromCanonical": []
+  },
+  "overrides": [
+    {
+      "id": "srd-acid-arrow",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-acid-splash",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-aid",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-alarm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-alter-self",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "Natural Weapons replaces the damage of an unarmed strike and uses the caster’s spellcasting modifier. The strike is not a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-animal-friendship",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-animal-messenger",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=108",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-animal-shapes",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=108",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-animate-dead",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=108",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-animate-objects",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=108",
+      "reason": "Slam belongs to the animated object's stat block. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-antilife-shell",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109",
+      "reason": "The barrier spell has no save. The Wisdom save in the neighboring column is Antipathy/Sympathy. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-antimagic-field",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-antipathy-sympathy",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-arcane-eye",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-arcane-hand",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110",
+      "reason": "Clenched Fist is a melee spell attack. Forceful Hand uses Strength and Grasping Hand uses Dexterity. The official spell text specifies the listed save abilities and governs when they apply. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-arcane-lock",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-arcane-sword",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material."
+    },
+    {
+      "id": "srd-arcanists-magic-aura",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-astral-projection",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-augury",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-aura-of-life",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-awaken",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-bane",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-banishment",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-barkskin",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-beacon-of-hope",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-befuddlement",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-bestow-curse",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-black-tentacles",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "The initial Strength save is distinct from the subsequent Athletics check used to escape. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-blade-barrier",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-bless",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-blight",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-blindness-deafness",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-blink",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-blur",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-burning-hands",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-call-lightning",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-calm-emotions",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-chain-lightning",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-charm-monster",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-charm-person",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-chill-touch",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-chromatic-orb",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "Verified the ranged attack, six exclusive damage types, matching-dice leap, slot scaling, and the retained diamond in the spell text and component line. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-circle-of-death",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material."
+    },
+    {
+      "id": "srd-clairvoyance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-clone",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-cloudkill",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-color-spray",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-command",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116",
+      "reason": "Verified next-turn orders, Wisdom save, the Grovel-only Prone condition, and one additional creature per slot level. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-commune",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-commune-with-nature",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-comprehend-languages",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-compulsion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-cone-of-cold",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-confusion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-conjure-animals",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-conjure-celestial",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-conjure-elemental",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-conjure-fey",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118",
+      "reason": "The spell text explicitly calls for a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-conjure-minor-elementals",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-conjure-woodland-beings",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-contact-other-plane",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119",
+      "reason": "The official spell calls for a fixed DC 15 Intelligence save made by the caster. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-contagion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-contingency",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-continual-flame",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-control-water",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-control-weather",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-counterspell",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-create-food-and-water",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-create-or-destroy-water",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-create-undead",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-creation",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-cure-wounds",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-dancing-lights",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-darkness",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-darkvision",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-daylight",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-death-ward",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-delayed-blast-fireball",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-demiplane",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-detect-evil-and-good",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-detect-magic",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-detect-poison-and-disease",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-detect-thoughts",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dimension-door",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-disguise-self",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-disintegrate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-dispel-evil-and-good",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dispel-magic",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dissonant-whispers",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-divination",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-divine-favor",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-divine-smite",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-divine-word",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dominate-beast",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dominate-monster",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=125",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dominate-person",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-dragons-breath",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-dream",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-druidcraft",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-earthquake",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-eldritch-blast",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-elementalism",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-enhance-ability",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-enlarge-reduce",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-ensnaring-strike",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-entangle",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-enthrall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-etherealness",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-expeditious-retreat",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-eyebite",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-fabricate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-faerie-fire",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-faithful-hound",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-false-life",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-fear",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-feather-fall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-find-familiar",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-find-steed",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130",
+      "reason": "Otherworldly Slam and the Fey steed's Wisdom save are in the summoned steed's stat block. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-find-the-path",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=131",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-find-traps",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=131",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-finger-of-death",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=131",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-fireball",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=131",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-fire-bolt",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-fire-shield",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "The melee attack is made by the triggering attacker, not by the caster or spell. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-fire-storm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-flame-blade",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-flame-strike",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-flaming-sphere",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=132",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-flesh-to-stone",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-floating-disk",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-fly",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-fog-cloud",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-forbiddance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-forcecage",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=134",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-foresight",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=134",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-freedom-of-movement",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=134",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-freezing-sphere",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=134",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-gaseous-form",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=134",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-gate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=135",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-geas",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=135",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-gentle-repose",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=135",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-giant-insect",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=135",
+      "reason": "Poison Jab, Web Bolt, and the Centipede's Constitution save belong to the summoned insect's stat block. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-glibness",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=136",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-globe-of-invulnerability",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=136",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-glyph-of-warding",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=136",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material."
+    },
+    {
+      "id": "srd-goodberry",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-grease",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-greater-invisibility",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-greater-restoration",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-guardian-of-faith",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-guards-and-wards",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-guidance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=138",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-guiding-bolt",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=138",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-gust-of-wind",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=138",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hallow",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=138",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hallucinatory-terrain",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-harm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-haste",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-heal",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-healing-word",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-heat-metal",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=139",
+      "reason": "Damage is automatic while touching the object. The Constitution save governs dropping it. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-hellish-rebuke",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-heroes-feast",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material."
+    },
+    {
+      "id": "srd-heroism",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hex",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-hideous-laughter",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hold-monster",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=140",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hold-person",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-holy-aura",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-hunters-mark",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-hypnotic-pattern",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-ice-knife",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "Separate the ranged hit from the explosion, whose Dexterity save applies even on a miss. Only the cold event scales. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-ice-storm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=141",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-identify",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=142",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-illusory-script",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=142",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-imprisonment",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=142",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-incendiary-cloud",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=142",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-inflict-wounds",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-insect-plague",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-instant-summons",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-irresistible-dance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-invisibility",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-jump",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-knock",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=143",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-legend-lore",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-lesser-restoration",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-levitate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-light",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-lightning-bolt",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-locate-animals-or-plants",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=144",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-locate-creature",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-locate-object",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-longstrider",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mage-armor",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mage-hand",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-magic-circle",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=145",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-magic-jar",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=146",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-magic-missile",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=146",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-magic-mouth",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=146",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-magic-weapon",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=146",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-magnificent-mansion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=147",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-major-image",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=147",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mass-cure-wounds",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=147",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-mass-heal",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=147",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-mass-healing-word",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-mass-suggestion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-maze",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-meld-into-stone",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mending",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-message",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-meteor-swarm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-mind-blank",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mind-spike",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-minor-illusion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mirage-arcane",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mirror-image",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=150",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-mislead",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=150",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-misty-step",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=150",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-modify-memory",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=150",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-moonbeam",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=150",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-move-earth",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-nondetection",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-passwall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-pass-without-trace",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-phantasmal-force",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-phantasmal-killer",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=152",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-phantom-steed",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=152",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-planar-ally",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=152",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-planar-binding",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=152",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-plane-shift",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=153",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-plant-growth",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=153",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-poison-spray",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=153",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-polymorph",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=153",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-power-word-heal",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-power-word-kill",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-power-word-stun",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-prayer-of-healing",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The spell’s component line or rules text establishes the stated restriction or target scaling."
+    },
+    {
+      "id": "srd-prestidigitation",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-prismatic-spray",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=154",
+      "reason": "The official spell text specifies the listed save abilities and governs when they apply. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-prismatic-wall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=155",
+      "reason": "The official spell text specifies the listed save abilities and governs when they apply. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-private-sanctum",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=156",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-produce-flame",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=156",
+      "reason": "Creating the flame needs no roll. Hurling it uses a ranged spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-programmed-illusion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=156",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-project-image",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=156",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-protection-from-energy",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-protection-from-evil-and-good",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-protection-from-poison",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-purify-food-and-drink",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-raise-dead",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-ray-of-enfeeblement",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "The spell uses a Constitution save. The target's attack rolls are affected rather than caused by the spell. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-ray-of-frost",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=157",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-regenerate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-ray-of-sickness",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-reincarnate",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-remove-curse",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-resilient-sphere",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-resistance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-resurrection",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=158",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-reverse-gravity",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-revivify",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-rope-trick",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sacred-flame",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-sanctuary",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "A Wisdom save is triggered by someone attacking the warded creature. The ward grants no attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-scorching-ray",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=159",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-scrying",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=160",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-searing-smite",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=160",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-secret-chest",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=160",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-see-invisibility",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=160",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-seeming",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=160",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sending",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sequester",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-shapechange",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-shatter",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-shield",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-shield-of-faith",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-shillelagh",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-shining-smite",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-shocking-grasp",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-silence",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-silent-image",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-simulacrum",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sleep",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sleet-storm",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-slow",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163",
+      "reason": "The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sorcerous-burst",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-spare-the-dying",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-speak-with-animals",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-speak-with-dead",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-speak-with-plants",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-spider-climb",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-spike-growth",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-spirit-guardians",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=164",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-spiritual-weapon",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "The spell text explicitly calls for a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-starry-wisp",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-stinking-cloud",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-stone-shape",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-stoneskin",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-storm-of-vengeance",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=165",
+      "reason": "The official spell text specifies the listed save abilities and governs when they apply. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-suggestion",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=166",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-summon-dragon",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=166",
+      "reason": "Rend and Breath Weapon belong to the summoned spirit's stat block. The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-sunbeam",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=166",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-sunburst",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=167",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-symbol",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=167",
+      "reason": "Constitution and Wisdom saves depend on the glyph selected. The official spell text specifies the listed save abilities and governs when they apply. The official component line establishes the cost and whether the spell consumes the material. The official text establishes the conditions, repetition, or fixed DC of the roll. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-telekinesis",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=167",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-telepathic-bond",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=168",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-teleport",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=168",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-teleportation-circle",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=168",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-thaumaturgy",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=169",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-thunderwave",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=169",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-time-stop",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=169",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-tiny-hut",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=169",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-tongues",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=169",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-transport-via-plants",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=170",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-tree-stride",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=170",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-true-polymorph",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=170",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-true-resurrection",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=170",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-true-seeing",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "The official component line establishes the cost and whether the spell consumes the material. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-true-strike",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "Makes an attack with the weapon used to cast the spell. Substituting the spellcasting ability leaves it a weapon attack. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-tsunami",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-unseen-servant",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-vampiric-touch",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-vicious-mockery",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=171",
+      "reason": "The spell text modifies or reacts to an existing attack roll without making a spell attack. Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-vitriolic-sphere",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=172",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-wall-of-fire",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=172",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-wall-of-force",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=172",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-wall-of-ice",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=172",
+      "reason": "The official spell text specifies the listed save abilities and governs when they apply. Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-wall-of-stone",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=173",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-wall-of-thorns",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=173",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-warding-bond",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=173",
+      "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-water-breathing",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=173",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-water-walk",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=173",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-web",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=174",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-weird",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=174",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official text establishes the conditions, repetition, or fixed DC of the roll."
+    },
+    {
+      "id": "srd-wind-walk",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=174",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-wind-wall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=174",
+      "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description."
+    },
+    {
+      "id": "srd-wish",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=175",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-word-of-recall",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=175",
+      "reason": "Effect summary reviewed against the cited spell description."
+    },
+    {
+      "id": "srd-zone-of-truth",
+      "citation": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=175",
+      "reason": "Effect summary reviewed against the cited spell description."
+    }
+  ],
+  "unknown": []
+}

@@ -494,7 +494,7 @@ export const en = {
       customSpells:
         "Create custom spells or editable SRD copies, edit local component notes, and shorten text with Abbreviate or bundled short descriptions.",
       decks:
-        "Build one active deck, save named decks, reorder entries, and manage large decks in the table view with filters, sorting, and multi-page selection.",
+        "Build and save decks, then use the table to sort, filter, select across pages, and see spell attacks, saves, effects, and notes.",
       cardDesigns:
         "Choose Classic or Compact cards, set a bundled or personal background, and preview or scale cards at physical size.",
       printing:

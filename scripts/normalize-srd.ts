@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Spell } from "../src/domain/spells.ts";
+import { localizedSrdMechanicsSchema } from "../src/domain/srd-mechanics.ts";
 import { discoverSrdInputs, displayNameForTag } from "./srd/discovery.ts";
 import { SrdSourceError } from "./srd/common.ts";
 import {
@@ -12,6 +13,7 @@ import {
 } from "./srd/english.ts";
 import { normalizeSharedTranslation } from "./srd/shared-translation.ts";
 import { validateTranslation } from "./srd/validate.ts";
+import { loadEnrichment } from "./srd/enrichment.ts";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,6 +29,8 @@ export interface BuildOptions {
   /** Directory holding static assets copied next to the datasets (favicon etc.). */
   staticSourceDir?: string;
   staticAssets?: readonly string[];
+  enrichment?: { inputDir: string; reportFile: string; fixture?: string };
+  check?: boolean;
   log?: (message: string) => void;
 }
 
@@ -55,7 +59,6 @@ async function readJson(filePath: string, fileName: string): Promise<unknown> {
 export async function buildSrdArtifacts(options: BuildOptions): Promise<BuildResult> {
   const log = options.log ?? (() => undefined);
   const inputs = await discoverSrdInputs(options.inputDir);
-  await mkdir(options.outputDir, { recursive: true });
 
   const englishRaw = await readJson(inputs.english.filePath, inputs.english.fileName);
   const english = normalizeEnglish(englishRaw, inputs.english.fileName);
@@ -64,6 +67,7 @@ export async function buildSrdArtifacts(options: BuildOptions): Promise<BuildRes
   }
 
   const englishById = new Map(english.map((spell) => [spell.id, spell]));
+  const datasets = [{ code: "en", file: "spells.srd.json", spells: english }];
   const manifest: ManifestEntry[] = [
     { code: "en", displayName: displayNameForTag("en"), dataset: "/spells.srd.json" },
   ];
@@ -83,7 +87,7 @@ export async function buildSrdArtifacts(options: BuildOptions): Promise<BuildRes
     validateTranslation(englishById, translated, language.fileName);
 
     const datasetFile = `spells.srd.${language.tag}.json`;
-    await writeFile(path.join(options.outputDir, datasetFile), JSON.stringify(translated), "utf8");
+    datasets.push({ code: language.tag, file: datasetFile, spells: translated });
     manifest.push({
       code: language.tag,
       displayName: displayNameForTag(language.tag),
@@ -92,12 +96,38 @@ export async function buildSrdArtifacts(options: BuildOptions): Promise<BuildRes
     log(`normalized ${language.fileName} (shared adapter): ${translated.length} spell(s)`);
   }
 
-  await writeFile(path.join(options.outputDir, "spells.srd.json"), JSON.stringify(english), "utf8");
-  await writeFile(
+  const enrichment =
+    options.enrichment &&
+    (await loadEnrichment(options.enrichment.inputDir, english, options.enrichment.fixture));
+  const artifacts = new Map<string, string>();
+  for (const { code, file, spells } of datasets) {
+    if (enrichment) {
+      const schema = localizedSrdMechanicsSchema(code);
+      for (const spell of spells) {
+        spell.mechanics = schema.parse(enrichment.mechanicsById.get(spell.id));
+      }
+    }
+    artifacts.set(path.join(options.outputDir, file), JSON.stringify(spells));
+  }
+  artifacts.set(
     path.join(options.outputDir, "spell-languages.json"),
     JSON.stringify(manifest, null, 2),
-    "utf8",
   );
+  if (enrichment && options.enrichment) {
+    artifacts.set(options.enrichment.reportFile, JSON.stringify(enrichment.report, null, 2) + "\n");
+    if (enrichment.candidateAudit) log(JSON.stringify(enrichment.candidateAudit, null, 2));
+  }
+  if (options.check) {
+    for (const [file, expected] of artifacts) {
+      const actual = await readFile(file, "utf8");
+      if (actual.replaceAll("\r\n", "\n") !== expected) {
+        throw new Error(`Generated SRD artifact is stale: ${file}`);
+      }
+    }
+    return { english, manifest };
+  }
+  await mkdir(options.outputDir, { recursive: true });
+  for (const [file, content] of artifacts) await writeFile(file, content, "utf8");
 
   if (options.staticSourceDir) {
     for (const asset of options.staticAssets ?? []) {
@@ -116,11 +146,21 @@ export async function buildSrdArtifacts(options: BuildOptions): Promise<BuildRes
 }
 
 async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  const check = args.includes("--check");
+  const fixture = args.find((arg) => arg.startsWith("--fixture="))?.slice("--fixture=".length);
+  const enrichmentDir = path.join(rootDir, "data", "srd", "enrichment");
   const result = await buildSrdArtifacts({
     inputDir: path.join(rootDir, "data", "srd"),
     outputDir: path.join(rootDir, "src", "data"),
     staticSourceDir: path.join(rootDir, "public"),
     staticAssets: ["favicon.svg"],
+    enrichment: {
+      inputDir: enrichmentDir,
+      reportFile: path.join(enrichmentDir, "report.json"),
+      fixture,
+    },
+    check,
     log: (message) => console.log(message),
   });
   console.log(

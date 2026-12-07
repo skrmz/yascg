@@ -45,13 +45,8 @@ function readSource(basename: string): unknown {
   return JSON.parse(readFileSync(path.join(root, "data", "srd", basename), "utf8")) as unknown;
 }
 
-/** Removes `subclasses` to compare all other (mechanics) fields. */
-function stripSubclasses(spells: readonly Spell[]): unknown[] {
-  return spells.map((spell) => {
-    if (!Object.hasOwn(spell, "subclasses")) return spell;
-    const { subclasses: _omitted, ...rest } = spell;
-    return rest;
-  });
+function originalFields(spells: readonly Spell[]) {
+  return spells.map(({ mechanics: _mechanics, ...spell }) => spell);
 }
 
 function assignmentsOf(spells: readonly Spell[]): Map<string, string[]> {
@@ -67,11 +62,7 @@ describe("SRD dataset drift gate", () => {
     expect(spells).toHaveLength(EXPECTED_SPELL_COUNT);
     expect(golden).toHaveLength(EXPECTED_SPELL_COUNT);
     expect(new Set(spells.map((spell) => spell.id)).size).toBe(spells.length);
-    // Only `subclasses` differs from the pre-subclass baseline (mechanics unchanged).
-    expect(JSON.stringify(stripSubclasses(spells))).toBe(JSON.stringify(stripSubclasses(golden)));
-    expect(JSON.stringify(spells)).toBe(goldenText.trimEnd());
-    expect(spells).toEqual(golden);
-    expect(spells.map((spell) => spell.id).sort()).toEqual(golden.map((spell) => spell.id).sort());
+    expect(spells).toEqual(originalFields(golden));
   });
 
   it("populates canonical subclasses whose parent is a core class", () => {
@@ -101,11 +92,6 @@ describe("SRD dataset drift gate", () => {
     expect(german).toHaveLength(EXPECTED_SPELL_COUNT);
     // Identical canonical identifiers in English and German.
     expect(assignmentsOf(german)).toEqual(assignmentsOf(english));
-    // Only `subclasses` differs from the pre-subclass baseline (mechanics unchanged).
-    expect(JSON.stringify(stripSubclasses(german))).toBe(
-      JSON.stringify(stripSubclasses(goldenGerman)),
-    );
-    expect(JSON.stringify(german)).toBe(goldenText.trimEnd());
-    expect(german).toEqual(goldenGerman);
+    expect(german).toEqual(originalFields(goldenGerman));
   });
 });

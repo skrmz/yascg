@@ -58,6 +58,10 @@ Use **Edit component notes** for restricted SRD edits. Decks contain at most one
 **Append all** skips spells already in the deck and reports how many it added and skipped.
 **Replace deck** replaces the active entries after confirmation.
 
+Open **Table**, then choose **Columns** to show Attack / Save, Effect, and Notes.
+Use **Read full spell** to see secondary effects and conditions. Effect is blank when
+no reviewed summary is available. Table print uses the selected columns and includes the conditions.
+
 On narrow screens the library is list-first: search and **Filters** share one row, filters open
 in a bottom sheet with removable chips for active filters, and **Append all**, **Replace deck**,
 **Create custom spell**, and **Custom spell import/export** are grouped in the **Library actions**
@@ -251,6 +255,9 @@ This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1
 Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is
 licensed under the Creative Commons Attribution 4.0 International License, available at
 https://creativecommons.org/licenses/by/4.0/.
+
+The spell mechanics review uses the SRD 5.2.1 rules. Open5e contributors supplied
+candidate metadata for the optional audit. [SRD data pipeline](docs/srd-data-pipeline.md#spell-mechanics-review)
 
 Bundled spells are SRD 5.2.1 only and labeled `SRD 5.2.1`; user-authored spells are labeled
 `Custom`. No Wizards of the Coast logos or D&D trademarks are used.

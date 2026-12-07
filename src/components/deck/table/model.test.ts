@@ -46,6 +46,52 @@ const all = DEFAULT_TABLE_PREFERENCES.filters;
 afterEach(() => localStorage.clear());
 
 describe("active deck table data", () => {
+  it("shows unknown mechanics independently of reviewed negative flags", () => {
+    const [legacy, neither, partial, custom, unresolved] = makeTableRows(
+      [
+        resolved("legacy", makeSpell()),
+        resolved("neither", makeSpell({ mechanics: { attack: false, save: false } })),
+        resolved(
+          "partial",
+          makeSpell({ mechanics: { attack: true, attackTypes: ["ranged"], save: null } }),
+        ),
+        resolved("custom", makeSpell({ source: "Custom", savingThrow: "WIS" })),
+        missing,
+      ],
+      new Map(),
+      "en",
+      t,
+    );
+    expect(
+      [legacy, neither, partial, custom, unresolved].map((row) => cellText(row, "attackSave", t)),
+    ).toEqual(["?", "—", "Ranged spell attack / ?", "? / WIS save", "?"]);
+    expect(printableCells(unresolved, ["attackSave", "effect", "notes"], t)).toEqual({
+      attackSave: "?",
+      effect: "",
+      notes: "?",
+    });
+    for (const row of [legacy, neither, partial, custom, unresolved]) {
+      expect(cellText(row, "effect", t)).toBe("");
+      expect(cellText(row, "effect", t, true)).toBe("");
+      expect(printableCells(row, ["effect"], t)).toEqual({ effect: "" });
+    }
+  });
+
+  it("abbreviates simple casting times and preserves compound timings in print", () => {
+    const [action, compound] = makeTableRows(
+      [
+        resolved("action", makeSpell({ castingTime: "1 Bonus Action" })),
+        resolved("compound", makeSpell({ castingTime: "1 minute or Ritual" })),
+      ],
+      new Map(),
+      "en",
+      t,
+    );
+    expect(cellText(action, "castingTime", t)).toBe("Bonus act.");
+    expect(printableCells(compound, ["castingTime"], t)).toEqual({
+      castingTime: "1 minute or Ritual",
+    });
+  });
   it("resolves localized values and labels the English fallback and missing references", () => {
     const english = makeSpell({ id: "srd-level-zero", name: "Tracing Light", level: 0 });
     const german = makeSpell({ name: "Helles Licht", level: 2 });
