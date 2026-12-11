@@ -23,6 +23,7 @@ interface TableRowsProps {
   selection: ReadonlySet<string>;
   columns: DataColumn[];
   sort: TableSort | null;
+  stickyName: boolean;
   onSort: (column: SortColumn) => void;
   onToggleMatching: (checked: boolean) => void;
   onToggle: (id: string, checked: boolean) => void;
@@ -129,6 +130,7 @@ export function TableRows({
   selection,
   columns,
   sort,
+  stickyName,
   onSort,
   onToggleMatching,
   onToggle,
@@ -219,6 +221,7 @@ export function TableRows({
           tabIndex={0}
           aria-label={t("deckTable.title")}
           role="region"
+          data-sticky-name={stickyName || undefined}
         >
           <table>
             <caption className="sr-only">{t("deckTable.title")}</caption>

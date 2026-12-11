@@ -92,6 +92,29 @@ describe("active deck table data", () => {
       castingTime: "1 minute or Ritual",
     });
   });
+
+  it("uses English notes in a fallback row's spell body but keeps them out of printable cells", () => {
+    const english = makeSpell();
+    const item = resolved("fallback", english);
+    const [row] = makeTableRows(
+      [
+        {
+          entry: {
+            ...item.entry,
+            componentNotes: { en: { verbal: "English note" }, de: { verbal: "Deutsch" } },
+          },
+          resolution: { status: "translation-unavailable", referenceName: english.name },
+        },
+      ],
+      new Map([[english.id, english]]),
+      "de",
+      t,
+    );
+    expect(row.spell?.components.verbalDescription).toBe("English note");
+    expect(printableCells(row, ["components"], t).components).not.toContain("English note");
+    expect(printableCells(row, ["description"], t).description).toContain("English note");
+  });
+
   it("resolves localized values and labels the English fallback and missing references", () => {
     const english = makeSpell({ id: "srd-level-zero", name: "Tracing Light", level: 0 });
     const german = makeSpell({ name: "Helles Licht", level: 2 });
@@ -298,6 +321,7 @@ describe("active deck table UI state", () => {
         sort: { column: "obsolete", direction: "ascending" },
         pageSize: 25,
         fullTable: true,
+        stickyName: true,
         selection: ["ignored"],
       }),
     );
@@ -308,6 +332,7 @@ describe("active deck table UI state", () => {
       sort: null,
       pageSize: 25,
       fullTable: true,
+      stickyName: true,
     });
     writeTablePreferences(
       resetTableFilters({ ...preferences, sort: { column: "name", direction: "ascending" } }),

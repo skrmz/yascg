@@ -18,7 +18,7 @@ The in-app form does not expose `subclasses`, `savingThrow`, `damageTypes`, or `
 
 ### Abbreviate custom spell text
 
-The custom-spell editor offers **Abbreviate** and **Undo abbreviation** for new spells, ordinary custom spell edits, and editable copies. The action is not available when editing the verbal or somatic component descriptions of bundled SRD spells in the restricted override editor.
+The custom-spell editor offers **Abbreviate** and **Undo abbreviation** for new spells, ordinary custom spell edits, and editable copies. Deck component notes have their own editor.
 
 - It shortens only your spell-data text: description, higher levels, casting time, range, duration, and component descriptions/cost. UI labels such as **Casting Time**, **Range**, and **Duration** are never abbreviated.
 - Matching uses the language captured when the editor opened. Only English and German prose catalogs are available; other languages show an explanatory status instead of using English.
@@ -50,11 +50,11 @@ This action is available only during the initial editing session of an editable 
 
 Import is atomic: one invalid record rejects the whole file, so nothing is written. Import adds spells to the library and never changes the active deck.
 
-**Export:** open the **Library** pane and choose **Custom spell import/export**, then **Export custom spells**. The export contains custom spell definitions and any SRD component-text overrides. It is not a deck backup; deck export is a separate action with a different file.
+**Export:** open the **Library** pane and choose **Custom spell import/export**, then **Export custom spells**. The export contains custom spell definitions. It is not a deck backup; deck export is a separate action with a different file.
 
 ## JSON format
 
-The file is a JSON object with a required `type` of `"custom-spells"`, a required `spells` array, and an optional `srdSpellOverrides` array. Normal exports include `srdSpellOverrides`, possibly as `[]`. Every spell `id` must be unique within the file. The optional `srdSpellOverrides` field stores language-specific verbal and somatic component-text overrides for bundled SRD spells; omitting it leaves existing overrides unchanged.
+The file is a JSON object with a required `type` of `"custom-spells"` and a required `spells` array. Every spell `id` must be unique within the file.
 
 > **Caution:** Unknown top-level keys are rejected. Unknown keys inside a spell record are silently discarded, so a typo can disappear without an error. Custom spell records have no `locale` or `language` field; language variants need distinct IDs.
 
@@ -164,8 +164,7 @@ This example is an illustrative homebrew spell inspired by [The Funniest Joke in
       "sourceLabel": "Custom",
       "updatedAt": 1767225600000
     }
-  ],
-  "srdSpellOverrides": []
+  ]
 }
 ```
 
@@ -188,7 +187,7 @@ Download the [JSON Schema](/custom-spell-card-json-schema.json "download") and p
 ```text
 Create a custom spell for D&D 5.5e 2024 rules.
 
-Follow the provided JSON Schema and use the JSON example as a structural reference. Return a complete, directly importable custom-spells JSON file, not just a spell object, in the top-level format {"type":"custom-spells","spells":[...],"srdSpellOverrides":[]}.
+Follow the provided JSON Schema and use the JSON example as a structural reference. Return a complete, directly importable custom-spells JSON file, not just a spell object, in the top-level format {"type":"custom-spells","spells":[...]}.
 
 Requirements:
 - Follow the schema's structure, field types, and allowed values.

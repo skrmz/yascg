@@ -137,6 +137,19 @@ describe("DeckTable", () => {
     expect(removeEntries).not.toHaveBeenCalled();
   }, 10_000);
 
+  it("fixes the spell name column when requested and stores the preference", async () => {
+    const user = userEvent.setup();
+    render(<DeckTable active deckInstance="first" removeEntries={async () => "ok"} />);
+    const scroll = screen
+      .getByRole("table", { name: "Active deck table" })
+      .closest(".deck-table-scroll");
+    expect(scroll).not.toHaveAttribute("data-sticky-name");
+    await user.click(screen.getByText("Filters", { exact: true }));
+    await user.click(screen.getByRole("checkbox", { name: "Fix first column" }));
+    expect(scroll).toHaveAttribute("data-sticky-name");
+    expect(JSON.parse(localStorage.getItem("spellCards.deckTable") ?? "{}").stickyName).toBe(true);
+  });
+
   it("updates confirmation after concurrent removal and retains selection on a failed attempt", async () => {
     const user = userEvent.setup();
     const removeEntries = vi
@@ -201,6 +214,7 @@ describe("DeckTable", () => {
     );
     expect(showDetails).toHaveBeenCalledExactlyOnceWith({
       spellId: "srd-spell-2",
+      entryId: "entry-2",
       source: "table",
     });
     expect(screen.queryByRole("dialog")).toBeNull();

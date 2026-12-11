@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { componentNotesSchema, type ComponentNotes } from "./component-notes.ts";
 import {
   cardFitModeSchema,
   spellSourceSchema,
@@ -13,6 +14,7 @@ export interface DeckEntry {
   spellId: string;
   fitMode: CardFitMode;
   reference: { source: SpellSource; name: string };
+  componentNotes?: ComponentNotes;
 }
 
 export interface SavedDeck {
@@ -58,6 +60,7 @@ export const deckEntrySchema = z.object({
   spellId: z.string().trim().min(1),
   fitMode: cardFitModeSchema,
   reference: deckReferenceSchema,
+  componentNotes: componentNotesSchema,
 });
 
 /** At most one deck entry per spell, regardless of how the deck was assembled. */
@@ -133,12 +136,22 @@ export function deckEntriesEqual(a: readonly DeckEntry[], b: readonly DeckEntry[
       x.spellId !== y.spellId ||
       x.fitMode !== y.fitMode ||
       x.reference.source !== y.reference.source ||
-      x.reference.name !== y.reference.name
+      x.reference.name !== y.reference.name ||
+      !componentNotesEqual(x.componentNotes, y.componentNotes)
     ) {
       return false;
     }
   }
   return true;
+}
+
+function componentNotesEqual(a: ComponentNotes = {}, b: ComponentNotes = {}): boolean {
+  return (
+    Object.keys(a).length === Object.keys(b).length &&
+    Object.entries(a).every(
+      ([locale, note]) => note.verbal === b[locale]?.verbal && note.somatic === b[locale]?.somatic,
+    )
+  );
 }
 
 export function deckMatchesBaseline(

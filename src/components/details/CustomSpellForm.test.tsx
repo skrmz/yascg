@@ -10,8 +10,6 @@ import { CustomSpellForm } from "./CustomSpellForm.tsx";
 const mocks = vi.hoisted(() => ({
   saveCustomSpell: vi.fn(),
   selectSpell: vi.fn(),
-  saveSrdOverride: vi.fn(),
-  resetSrdOverride: vi.fn(),
   language: { value: "en" },
   shortDescriptions: { value: {} as Record<string, ShortDescriptionMap> },
 }));
@@ -20,8 +18,6 @@ vi.mock("@/state/AppProvider.tsx", () => ({
   useApp: () => ({
     saveCustomSpell: mocks.saveCustomSpell,
     selectSpell: mocks.selectSpell,
-    saveSrdOverride: mocks.saveSrdOverride,
-    resetSrdOverride: mocks.resetSrdOverride,
     get language() {
       return mocks.language.value;
     },
@@ -49,8 +45,6 @@ async function openClasses(user: ReturnType<typeof userEvent.setup>, name = "Cla
 beforeEach(async () => {
   mocks.saveCustomSpell.mockReset();
   mocks.selectSpell.mockReset();
-  mocks.saveSrdOverride.mockReset();
-  mocks.resetSrdOverride.mockReset();
   mocks.language.value = "en";
   mocks.shortDescriptions.value = {};
   await i18n.changeLanguage("en");
@@ -268,45 +262,6 @@ describe("CustomSpellForm editable copies", () => {
   });
 });
 
-describe("CustomSpellForm SRD override mode", () => {
-  it("renders standard fields read-only and classes as static text", () => {
-    renderForm(makeSpell({ classes: ["Wizard", "Bard"] }));
-    expect((screen.getByLabelText("Name") as HTMLInputElement).disabled).toBe(true);
-    expect((screen.getByLabelText("Casting Time") as HTMLInputElement).disabled).toBe(true);
-    expect(screen.getByText("Wizard, Bard")).not.toBeNull();
-    // No custom-spell class picker in SRD mode.
-    expect(screen.queryByRole("button", { name: /^Classes:/ })).toBeNull();
-  });
-
-  it("saves an override targeting the captured spell id and locale without touching custom spells", async () => {
-    const user = userEvent.setup();
-    mocks.language.value = "de";
-    mocks.saveSrdOverride.mockResolvedValue(null);
-    renderForm(makeSpell({ id: "srd-fireball" }));
-    await user.type(screen.getByLabelText("Somatic description"), "Trace a sigil");
-    await user.click(screen.getByRole("button", { name: "Save spell" }));
-    expect(mocks.saveCustomSpell).not.toHaveBeenCalled();
-    expect(mocks.saveSrdOverride).toHaveBeenCalledWith({
-      spellId: "srd-fireball",
-      locale: "de",
-      somaticDescription: "Trace a sigil",
-    });
-  });
-
-  it("offers reset only for overridden spells and targets the captured identity", async () => {
-    const user = userEvent.setup();
-    mocks.resetSrdOverride.mockResolvedValue(true);
-    renderForm(makeSpell({ id: "srd-fireball", overridden: true }));
-    await user.click(screen.getByRole("button", { name: "Reset to original" }));
-    expect(mocks.resetSrdOverride).toHaveBeenCalledWith("srd-fireball", "en");
-  });
-
-  it("hides reset for a vanilla SRD spell", () => {
-    renderForm(makeSpell({ id: "srd-fireball" }));
-    expect(screen.queryByRole("button", { name: "Reset to original" })).toBeNull();
-  });
-});
-
 describe("CustomSpellForm abbreviation", () => {
   const abbreviateButton = () => screen.getByRole("button", { name: "Abbreviate" });
   const undoButton = () => screen.getByRole("button", { name: "Undo abbreviation" });
@@ -315,7 +270,7 @@ describe("CustomSpellForm abbreviation", () => {
   const rangeInput = () => screen.getByLabelText("Range");
   const durationInput = () => screen.getByLabelText("Duration");
 
-  it("offers abbreviation for new, custom-edit, and editable-copy drafts but not SRD overrides", () => {
+  it("offers abbreviation for new, custom-edit, and editable-copy drafts ", () => {
     const fresh = renderForm();
     expect(abbreviateButton()).not.toBeNull();
     fresh.unmount();
@@ -329,9 +284,6 @@ describe("CustomSpellForm abbreviation", () => {
     );
     expect(abbreviateButton()).not.toBeNull();
     copy.unmount();
-
-    renderForm(makeSpell());
-    expect(screen.queryByRole("button", { name: "Abbreviate" })).toBeNull();
   });
 
   it("transforms only the scoped draft fields and preserves unexposed data", async () => {

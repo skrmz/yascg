@@ -1,12 +1,11 @@
 import type { ActiveDeck, DeckEntry, SavedDeck } from "@/domain/deck";
-import type { Spell, SrdSpellOverride } from "@/domain/spells";
+import type { Spell } from "@/domain/spells";
 import {
   DECK_TYPE,
   CUSTOM_SPELLS_TYPE,
   deckEntryToExport,
   type DeckExportPayload,
   type CustomSpellExportPayload,
-  type SrdSpellOverrideExport,
 } from "@/domain/payloads";
 
 export function exportDateStamp(date: Date = new Date()): string {
@@ -24,10 +23,7 @@ export function deckExportFilename(date: Date = new Date()): string {
   return `spell-deck-${exportDateStamp(date)}.json`;
 }
 
-export function buildCustomSpellsPayload(
-  spells: readonly Spell[],
-  overrides: readonly SrdSpellOverride[] = [],
-): CustomSpellExportPayload {
+export function buildCustomSpellsPayload(spells: readonly Spell[]): CustomSpellExportPayload {
   const custom = spells
     .filter((spell) => spell.source === "Custom")
     .slice()
@@ -35,22 +31,9 @@ export function buildCustomSpellsPayload(
       const byName = a.name.localeCompare(b.name);
       return byName !== 0 ? byName : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
-  const exportedOverrides: SrdSpellOverrideExport[] = overrides
-    .slice()
-    .sort((a, b) => {
-      if (a.spellId !== b.spellId) return a.spellId < b.spellId ? -1 : 1;
-      return a.locale < b.locale ? -1 : a.locale > b.locale ? 1 : 0;
-    })
-    .map((override) => ({
-      spellId: override.spellId,
-      locale: override.locale,
-      ...(override.verbalDescription ? { verbalDescription: override.verbalDescription } : {}),
-      ...(override.somaticDescription ? { somaticDescription: override.somaticDescription } : {}),
-    }));
   return {
     type: CUSTOM_SPELLS_TYPE,
     spells: custom,
-    srdSpellOverrides: exportedOverrides,
   };
 }
 

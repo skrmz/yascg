@@ -17,7 +17,7 @@ scripts, data-migration commands, or deployment procedures.
 | [DEVELOPMENT](../DEVELOPMENT.md)                                 | Contributor setup, module map, implementation details, debugging, tests                                                   |
 | [SRD data pipeline](../srd-data-pipeline.md)                     | Raw source shape, normalization, translations, generated artifacts, migrations, subclass reconciliation, drift protection |
 | [Cloudflare deployment guide](../cloudflare-deployment-guide.md) | Workers Static Assets configuration, Workers Builds, deployment operations, `compatibility_date` maintenance              |
-| [Custom spell import guide](../custom-spell-import-guide.md)     | Custom-spell JSON format, examples, collision handling, SRD override import/export                                        |
+| [Custom spell import guide](../custom-spell-import-guide.md)     | Custom-spell JSON format, examples, collision handling, and legacy import compatibility                                        |
 | [Official subclass catalog](../subclasses.md)                    | Canonical official 2024 subclass list                                                                                     |
 
 ---
@@ -92,8 +92,8 @@ spells `Custom` and bundled spells `SRD 5.2.1`.
 - **Offline:** `vite-plugin-pwa` / Workbox precaches the application shell, JS/CSS, local
   fonts, the language manifest, and every bundled language dataset as one versioned release.
   Behavioral guarantees are specified in §11.
-- **Persistence:** Dexie.js (IndexedDB) stores `customSpells`, `savedDecks`, the singleton
-  `activeDeck`, and `srdSpellOverrides`. The language preference is stored separately in
+- **Persistence:** Dexie.js (IndexedDB) stores custom spells, saved decks, and the active deck, including
+  notes on their entries and the active baseline. The language preference is stored separately in
   `localStorage` under `spellCards.language`, never in deck or spell records. Failed preference
   storage does not block an in-memory language selection.
 - **Validation:** Zod schemas are the runtime authority for stored records, imported JSON, and
@@ -190,18 +190,12 @@ export interface ActiveDeck {
 }
 ```
 
-`Spell.overridden` is a transient, non-persisted marker set by the SRD override merge; it is
-excluded from the runtime schema and from imports/exports.
-
 **Import/export wire shapes:** the authoritative definitions are
 `customSpellExportPayloadSchema` and `deckExportPayloadSchema` in `src/domain/payloads.ts`.
 
-- `CustomSpellExportPayload` is `{ type: "custom-spells", spells: Spell[], srdSpellOverrides?: SrdSpellOverrideExport[] }`.
-  Custom spell records include their optional `updatedAt`. Override export records are
-  `{ spellId, locale, verbalDescription?, somaticDescription? }` and deliberately omit the
-  storage-only `updatedAt`.
-- `DeckExportPayload` is `{ type: "deck", name, exportedAt, entries: [{ spellId, fitMode, reference: { source, name } }] }`.
-  It never includes `entryId`, `revision`, `baseline`, or spell bodies.
+- `CustomSpellExportPayload` exports `type` and `spells`.
+- `DeckExportPayload` exports the deck name, timestamp, and entries with spell references, fit
+  modes, and optional component notes. See §8 for import compatibility.
 
 **Spell-data language model (generated manifest; no deck schema changes):**
 
@@ -422,9 +416,21 @@ introduce a second vertical scroll container or page-level horizontal overflow.
   of active-deck contents, search/filter results, and the selected spell. Saving adds the spell
   to `db.customSpells` and refreshes the library/search index; it never adds the spell to the
   active deck, which changes only through an explicit add action.
-- **Restricted SRD editing:** Preview names the action and editor **Edit component notes**.
-  Custom spells retain their custom-edit label and editor title. This distinction does not
-  broaden SRD editing permissions or editable-copy eligibility.
+- **Per-entry component notes:** Select an SRD or custom spell from a deck card or table row
+  to open its deck preview. Eligible entries offer **Edit component notes** for enabled verbal
+  and somatic components. The editor captures the collection generation, active revision, entry
+  identity, and selected language. Save and clear check those tokens together. A failed write
+  keeps the draft open, and saving unchanged notes does not write.
+- Store optional `DeckEntry.componentNotes` as a map from language code to `{ verbal?, somatic? }`.
+  Trim text, enforce the metadata length limit, and drop empty notes and languages. A new entry
+  starts empty. A cleared field restores the original component description. Library previews
+  and **Edit custom spell** always use the source spell. Deck previews, details, and cards use
+  the selected entry's notes for the displayed spell language. Deck table cells and table
+  printing do not repeat the notes; the Description column and full spell text include them with
+  the spell body. An English fallback table row uses English notes.
+- Notes participate in dirty-state checks and are included in Save, Save As, and Open. An
+  editable SRD copy inherits the entry's notes without copying them into its library definition.
+  Repairing to a different spell clears the entry's notes.
 - New spells use `crypto.randomUUID()` and `updatedAt = Date.now()`; edits update the timestamp;
   duplication creates a new UUID.
 - Defaults: level 0, school Evocation, casting time `1 Action`, range `Self`, duration
@@ -436,7 +442,7 @@ introduce a second vertical scroll container or page-level horizontal overflow.
 - **Editable copies of SRD spells:** the Preview pane offers **Create editable copy** for an SRD
   spell present in the active deck. Clicking it creates an in-memory custom draft with a new
   UUID and opens the custom-spell editor; nothing is persisted until **Save spell** succeeds.
-  - The draft is a schema-aware deep copy of the resolved source spell. Identity fields
+  - The draft is a schema-aware deep copy of the source library spell. Identity fields
     (`id`, `source`, `updatedAt`) are replaced, SRD provenance (`sourceLabel`) and the transient
     `overridden` marker are dropped, and the result is validated through `spellSchema`. Every
     field recognized by the current `Spell` schema is preserved; unknown fields are stripped as
@@ -456,7 +462,7 @@ introduce a second vertical scroll container or page-level horizontal overflow.
     deletion. No new format or persistence model is required.
 - **Abbreviate custom prose:** every non-SRD draft (new custom spell, ordinary custom edit, and
   editable copy) offers **Abbreviate** and **Undo abbreviation** in the custom-spell editor. The
-  restricted SRD override editor does not offer them.
+  deck component notes editor does not offer them.
   - The action transforms only user-authored draft values: `description` and `higherLevels` as
     Markdown visible prose, and `castingTime`, `range`, `duration`, `verbalDescription`,
     `somaticDescription`, `materialDescription`, and `materialCost` as plain text. It never
@@ -489,7 +495,7 @@ introduce a second vertical scroll container or page-level horizontal overflow.
     **Range**, and **Duration** (and their German equivalents) are never abbreviated.
 - **Apply short description (editable copies only):** the editor offers **Apply short description**
   only for the editable-copy flow, which passes the bundled SRD id the copy was created from. New
-  spells, ordinary custom edits, and the restricted SRD override editor do not show it.
+  spells, ordinary custom edits, and the deck component notes editor do not show it.
   - The action is available only when the pre-generated sidecar for the language captured when
     the editor opened contains an entry for that ID. Otherwise the button is visible but
     disabled with one localized hint; it never uses another locale as a fallback and never shows
@@ -684,14 +690,15 @@ migration keep the token absent and block Save until the user uses Open or Save 
   An active List drag is cancelled before the List hides. Hidden bodies cannot receive focus.
   The existing presentation key reads legacy `cards` as List and preserves `table`.
   Small table containers use accessible compact rows by default and offer a **Full table** checkbox.
+  **Fix first column** keeps the spell name column in view while Full table scrolls horizontally.
   **Columns** and the icon-only **Print table** trigger are direct toolbar controls.
   Column settings apply to Full table and table printing. Compact rows also show the selected
   Casting time, Range, Attack / Save, Effect, and Notes columns alongside their fixed fields.
 - The default columns are Select, Spell name, Level, Components, Casting time, Range,
   Duration, Concentration, and Actions. Select, Spell name, and Actions remain visible. The
   table also supports School, Classes, Ritual, Description, Source, Attack / Save, Effect,
-  and Notes. Details expose full
-  values and descriptions. An unavailable translation shows the labeled English spell
+  and Notes. Details expose full values and descriptions. The Components column shows
+  abbreviations only. An unavailable translation shows the labeled English spell
   if available. Unresolved references retain their stored name and are removable. Unknown values
   stay distinct from valid negative values and sort last in both directions. Boolean columns
   show a checkmark for Yes and a blank cell for No, with localized text for assistive technology
@@ -742,14 +749,13 @@ migration keep the token absent and block Save until the user uses Open or Save 
   current filters or page. It validates the revision and identities against the live deck
   before committing a single active-only write. Changes affecting the confirmation require
   a new decision. Saved snapshots retain their content until the user saves.
-- Presentation, column, compact/full, page-size and filter/sort preferences live in browser
-  storage. Selection is transient. Deck snapshots, deck exports and complete backups exclude
-  the table's presentation, selection and ordering state.
+- Presentation, column, compact/full, fixed-column, page-size and filter/sort preferences live
+  in browser storage. Selection is transient. Deck snapshots, deck exports and complete backups
+  exclude the table's presentation, selection and ordering state.
 
 ## 8. JSON Import and Export
 
-Both formats are **unversioned** and strictly validated; there is no legacy, unknown-version,
-or fallback-parsing path. Import validation is atomic: no record is written unless the entire
+Both formats are **unversioned** and validated before import. Import validation is atomic: no record is written unless the entire
 payload is valid and the user confirms the operation. Runtime schemas live in
 `src/domain/payloads.ts`; the custom format is documented for users in the
 [Custom Spell JSON & Import Guide](../custom-spell-import-guide.md).
@@ -757,8 +763,7 @@ payload is valid and the user confirms the operation. Runtime schemas live in
 ### 8.1 Custom spells
 
 - Export `CustomSpellExportPayload` sorted by name then ID; include only `source: "Custom"`
-  spells plus all local SRD component-text overrides (verbal/somatic descriptions). Custom spell
-  records retain their `updatedAt`; override export records omit the storage-only `updatedAt`.
+  spells. Custom spell records retain their `updatedAt`.
   Filename `spell-card-generator-custom-spells-YYYY-MM-DD.json`.
 - Editable copies of SRD spells are ordinary custom spells and use the same payload unchanged.
   Export preserves their UUIDs and fields; importing into an empty store restores them with
@@ -776,11 +781,8 @@ payload is valid and the user confirms the operation. Runtime schemas live in
   custom ID beginning `srd-` to a new UUID, whether or not that exact SRD ID currently exists.
   Preserve other valid IDs so deck references remain stable. Report all remaps with old/new IDs.
   Reject blank IDs and duplicate original IDs; guarantee unique final IDs.
-- **SRD overrides:** `srdSpellOverrides` is optional and carries only `spellId`, `locale`,
-  `verbalDescription`, and `somaticDescription`. Each record is validated against the loaded
-  SRD data and language manifest (known `srd-` ID, supported locale, description only for an
-  enabled component, bounded length); empty records are no-ops, and any invalid record aborts
-  the whole import. Importing a payload without the field leaves local overrides unchanged.
+- **Legacy custom-spell imports:** Accept an optional `srdSpellOverrides` array and warn
+  before confirmation when records in it will be skipped. Valid custom spells remain importable.
 - **Existing custom ID collisions:** before commit, display count and names of all conflicting
   spells. Offer **Overwrite Existing**, **Keep Both** (new UUID for each incoming conflicting
   spell), or **Skip** as a single batch-wide choice. Overwrite retains the ID, updates
@@ -794,21 +796,20 @@ payload is valid and the user confirms the operation. Runtime schemas live in
 
 ### 8.2 Decks
 
-- Export `DeckExportPayload` with references only (not full spell bodies). Filename
+- Export `DeckExportPayload` with spell references, fit modes, and optional per-entry component notes. Filename
   `spell-deck-YYYY-MM-DD.json`. Export the current active deck, not the saved-deck collection.
   Do not export `entryId`, `revision`, or `baseline`. The format is unversioned. Exported
   `fitMode` values are `auto` and `auto-shrink`.
 - Import maximum: 5 MiB JSON and 2,000 entries. The supported payload is
-  `{type:"deck",name,exportedAt,entries:[{spellId,fitMode,reference:{source,name}}]}`. Validate
+  `{type:"deck",name,exportedAt,entries:[{spellId,fitMode,reference:{source,name},componentNotes?}]}`. Validate
   the entire payload and all entries before any write. Accept `auto` and `auto-shrink` as
   `fitMode` values and normalize the retired `multi-card` alias to `auto`. Unknown fit modes,
   unknown top-level fields, wrong `type`, missing or invalid `spellId`, invalid reference
   source or name, and excess limits cause atomic rejection. Resolve references by ID and
-  source. The retired fit-mode alias is the only historical deck-format exception.
+  source. Deck files without notes remain valid. Older clients omit the optional notes on import.
 - Deck import/export and custom-spell import/export are separate workflows: deck JSON tools live
   in the deck actions menu, while custom-spell import/export lives in the Library pane next to
-  **Create custom spell**. A deck export is not a backup of custom spell definitions or SRD
-  overrides; the dialog must say so.
+  **Create custom spell**. The deck dialog directs users to export custom spell definitions separately.
 - Import replaces the active deck only after review and one explicit confirmation; a dirty
   active deck shows a discard warning. Cancel, validation failure, stale-revision conflict, or
   storage failure must leave persisted state unchanged. Generate unique UUID `entryId` values on
@@ -837,15 +838,17 @@ contents and behavior regardless of the selected SRD language.
 ### Complete backup and restore
 
 The header menu offers collection-level backup export and restore. Export captures one consistent
-snapshot of the committed working deck, saved decks, custom spells, SRD overrides, personal
-background library, and saved personal selection. Version 2 JSON embeds each normalized JPEG once
-as Base64 with its stable ID and name, and records the selection by ID. Restore validates the
-entire file, including JPEG bytes and the selection reference, before offering confirmation. It
-replaces all collection records and the saved selection atomically. Version 1 contains an empty
-personal library and selection, and review warns when restoring it will remove personal images.
-Record identities, order, baselines, historical revisions, and unresolved references survive.
-Restore applies the fit-mode validation and normalization in §8.2 to all deck entries. The
-receiving browser keeps its language preference.
+snapshot of the committed working deck, saved decks, custom spells, personal backgrounds, and
+saved personal selection. Version 3 embeds component notes in each deck entry and stores each
+normalized JPEG once as Base64 with its stable ID and name. Restore validates the file before
+confirmation and replaces all records and the saved selection atomically. Legacy versions 1 and
+2 validate their SRD override records, then copy them by language to matching SRD entries in the
+active deck, baseline, and saved decks. Unmatched records have no destination. The same migration
+runs during the database upgrade and guards the old metadata key path against stale writes.
+Saved revision tokens, saved associations, and clean or dirty state are preserved. The active
+revision advances when its entries or baseline change. Version 1 has an empty personal library
+and selection, and review warns when restoring it removes personal images. Restore normalizes
+fit modes as specified in §8.2 and retains the receiving browser's language preference.
 
 Every committed collection change invalidates an earlier restore review. Every successful restore
 invalidates stale collection mutations across open tabs. See the
@@ -1176,7 +1179,7 @@ duplicate these outcomes as a second invariants list.
 | C2a | Custom spells   | Cancel custom deletion                                                                              | Spell and active deck unchanged                                                                                                                                                                                | §6          |
 | C3  | Custom spells   | Undo immediately after deletion                                                                     | Original spell and entry ID/position restored; dirty state recalculated                                                                                                                                        | §6          |
 | C4  | Custom spells   | Undo after intervening edit or cross-tab write                                                      | Undo refused with explanation; newer work preserved                                                                                                                                                            | §6          |
-| C5  | Custom spells   | Abbreviate and Undo abbreviation in non-SRD drafts                                                  | Action absent from the SRD override editor; only scoped draft fields change; Markdown code/links/URLs/IDs and UI labels unchanged; captured-language matching with explicitly configured inflected forms and no inferred variants; unsupported language is a no-op; session LIFO undo restores only changed fields; save persists normally and cancel writes nothing | §6, §9      |
+| C5  | Custom spells   | Abbreviate and Undo abbreviation in non-SRD drafts                                                  | Action absent from the deck component notes editor; only scoped draft fields change; Markdown code/links/URLs/IDs and UI labels unchanged; captured-language matching with explicitly configured inflected forms and no inferred variants; unsupported language is a no-op; session LIFO undo restores only changed fields; save persists normally and cancel writes nothing | §6, §9      |
 | C6  | Custom spells   | Apply short description to an editable copy                                                         | Action visible only in the copy flow; replaces the description and, when supplied, higher levels; localized status; one shared LIFO undo snapshot restores exactly the replaced fields; saving persists the applied text and the preview and print use it; the bundled SRD spell is unchanged | §6, §9      |
 | C7  | Custom spells   | Short description unavailable, failing sidecar, other locale, or saved copy                         | Disabled with one localized hint and no English fallback when the captured locale has no entry; a 404 or malformed sidecar leaves editing, saving, and language switching working; the captured language's candidate is used; a saved copy reopened through the ordinary edit path has no action | §6, §11     |
 | D1  | Decks           | Reload / ordinary edits                                                                             | Active deck survives reload; every successful mutation is persisted                                                                                                                                            | §7          |
@@ -1202,16 +1205,16 @@ duplicate these outcomes as a second invariants list.
 | T2 | Deck table | Filter, sort, page and select across live edits, language changes and incidental inspection | Compact sorting and full-table header sorting share one preference. Results, columns, sort metadata and counts update together. Stable selection excludes removed entries and clears on replacement. Table-row and Library readers preserve global selection and Table state. Explicit Open Preview selects the candidate, chooses List and focuses Preview. | §5, §7 |
 | T3 | Deck table | Remove a selection spanning pages and filters during concurrent edits | Confirmation describes exact scope and refreshes if stale. One write removes the confirmed IDs and preserves remaining order and saved snapshots. | §7 |
 | T4 | Table print | Preview Letter and A4 in both orientations, with long values, infeasible layouts and both legend placements | Output includes all matching rows and enabled data columns, repeats headings, wraps full values and prevents output that would clip or fall below 6 pt. Preview and PDF agree on page count and legend placement. Card printing stays in deck order. | §10 |
-| I1  | Import/export   | Valid custom-spell payload                                                                          | Strict validation; collision/remap/override review applied; atomic commit                                                                                                                                      | §8.1        |
+| I1  | Import/export   | Valid custom-spell payload                                                                          | Strict validation; collision/remap review applied; atomic commit                                                                                                                                      | §8.1        |
 | I2  | Import/export   | Custom import duplicate IDs, unknown top-level field, missing required field, or SRD-sourced record | Whole batch rejected with a readable error; no fallback parsing; SRD records never relabeled Custom                                                                                                            | §8.1        |
 | I3  | Import/export   | Custom import reserved `srd-` ID                                                                    | Unique UUID remap with old/new mapping; bundled SRD unchanged                                                                                                                                                  | §8.1        |
 | I4  | Import/export   | Custom import collisions                                                                            | Batch-wide Skip/Keep Both/Overwrite Existing; counts and names shown; commit rechecks collisions                                                                                                               | §8.1        |
-| I5  | Import/export   | SRD override import                                                                                 | Known ID/locale/enabled component/length enforced; invalid record aborts atomically; omitted field leaves overrides unchanged                                                                                  | §8.1        |
+| I5  | Import/export   | Legacy custom-spell import                                                                         | Legacy override arrays warn before confirmation; valid custom spells are imported                                                                                  | §8.1        |
 | I6  | Import/export   | Valid deck payload                                                                                  | Strict validation; export contains references without spell bodies; active deck replaced only after confirmation; order retained; duplicates removed with reported count                                       | §8.2        |
 | I7  | Import/export   | Deck import while dirty                                                                             | One explicit replacement confirmation; cancel/invalid/stale commit leaves active data intact                                                                                                                   | §7, §8.2    |
 | I8  | Import/export   | Deck limits and unknown/version-like fields                                                         | 5 MiB/2,000-entry rejection; unknown top-level fields and legacy/version shapes rejected atomically                                                                                                            | §8.2        |
 | I9  | Import/export   | Deck import same name as saved deck                                                                 | Active deck replaced; no saved snapshot modified; imported deck is **Not saved as a deck**                                                                                                                     | §7, §8.2    |
-| I10 | Import/export   | Custom vs deck formats                                                                              | Separate dialogs and files; deck export states it does not back up custom spells or SRD overrides; no combined package required                                                                                | §8          |
+| I10 | Import/export   | Custom vs deck formats                                                                              | Separate dialogs and files; deck export embeds notes and directs users to export custom spell definitions separately; no combined package required                                                                                | §8          |
 | I11 | Import/export   | Export and reimport a partially translated deck                                                     | Canonical IDs and all entries preserved; no language-specific payload rewriting                                                                                                                                | §8.2        |
 | P1  | Cards/print     | Automatic fitting and Single card only on long Markdown | Automatic uses one card at 8.5–8 pt when the full body fits and continuation cards at 8 pt for longer text. Single card only shrinks down to 6 pt and uses a safe measured ellipsis and preview-only warning if the description still overflows. Print matches preview. | §9 |
 | P2  | Cards/print     | Continuation pagination on long Unicode/Markdown content | Preserve all text, valid markup, grapheme boundaries, and continuation order. | §9 |

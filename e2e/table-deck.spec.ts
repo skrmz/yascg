@@ -609,6 +609,35 @@ test("applies a filtered table sort to the deck and restores deck order without 
   await expect(deckRows.nth(4)).toContainText("Alarm");
 });
 
+test("keeps the spell name column in view while the full table scrolls sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await addFireball(page);
+  await page.getByRole("tab", { name: "Deck", exact: true }).click();
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Full table", exact: true }).check();
+  const table = page.getByRole("table", { name: "Active deck table" });
+  const scroll = table.locator("xpath=..");
+  const nameCell = table.getByRole("rowheader").first();
+  await openTableFilters(page);
+  await page.getByRole("checkbox", { name: "Fix first column" }).check();
+  await expect(scroll).toHaveAttribute("data-sticky-name", "true");
+  const offsets = await scroll.evaluate((node) => {
+    node.scrollLeft = node.scrollWidth - node.clientWidth;
+    const cell = node.querySelector("tbody th[data-column='name']")!;
+    return {
+      scrolled: node.scrollLeft,
+      cell: cell.getBoundingClientRect().left,
+      container: node.getBoundingClientRect().left,
+    };
+  });
+  expect(offsets.scrolled).toBeGreaterThan(0);
+  expect(Math.abs(offsets.cell - offsets.container)).toBeLessThanOrEqual(2);
+  await expect(nameCell).toContainText("Fireball");
+});
+
 test("mobile keeps one Deck tab with accessible compact rows and a scrollable full table", async ({
   page,
 }) => {

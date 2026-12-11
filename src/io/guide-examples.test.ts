@@ -72,7 +72,7 @@ describe("custom-spells guide examples", () => {
       expect(envelopes).toHaveLength(1);
       const json = envelopes[0] ?? "";
       const payload = JSON.parse(json) as { srdSpellOverrides?: unknown };
-      expect(payload.srdSpellOverrides).toEqual([]);
+      expect(payload).not.toHaveProperty("srdSpellOverrides");
 
       const analysis = analyzeCustomImport(json, []);
       if (!analysis.ok)
@@ -81,7 +81,7 @@ describe("custom-spells guide examples", () => {
       if (!entry) throw new Error("Guide example did not produce an import entry");
       expect(analysis.plan.collisions).toEqual([]);
       expect(analysis.plan.remaps).toEqual([]);
-      expect(analysis.plan.overrides).toEqual([]);
+      expect(analysis.plan.skippedLegacyOverrides).toBe(0);
 
       const record = entry.record;
       expect(record).toMatchObject({

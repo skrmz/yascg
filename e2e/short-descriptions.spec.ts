@@ -164,7 +164,11 @@ test("does not offer the action when a saved copy is reopened through the edit p
   await expect(page.getByText("The active deck entry now uses your custom copy.")).toBeVisible();
   await page.keyboard.press("Escape");
 
-  await openSpellAction(page, "Edit");
+  await page
+    .getByRole("list", { name: "Spell results" })
+    .getByRole("button", { name: /^Fireball.*Custom$/ })
+    .click();
+  await openSpellAction(page, "Edit custom spell");
   const edit = page.getByRole("dialog", { name: "Edit custom spell" });
   await expect(edit).toBeVisible();
   await expect(edit.getByRole("button", { name: "Apply short description" })).toHaveCount(0);

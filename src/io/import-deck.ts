@@ -75,9 +75,7 @@ export function planToEntries(plan: DeckImportPlan): DeckEntry[] {
   return dedupeDeckEntries(
     plan.entries.map((entry) => ({
       entryId: newEntryId(),
-      spellId: entry.spellId,
-      fitMode: entry.fitMode,
-      reference: { source: entry.reference.source, name: entry.reference.name },
+      ...entry,
     })),
   );
 }

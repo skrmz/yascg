@@ -22,7 +22,6 @@ import {
   type SkippedAbbreviation,
 } from "@/locales/abbreviation-transform.ts";
 import { message, translateMessage, type MessageDescriptor } from "@/locales/messages.ts";
-import { classSummary } from "@/cards/Card.tsx";
 import { Button } from "@/ui/Button.tsx";
 import { Checkbox } from "@/ui/Checkbox.tsx";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/Collapsible.tsx";
@@ -37,7 +36,7 @@ export interface CustomSpellFormProps {
   editableCopy?: boolean;
   /**
    * Canonical SRD id of the spell this editable copy was created from. Only the
-   * copy flow supplies it; ordinary edits and SRD overrides never do.
+   * copy flow supplies it.
    */
   sourceSpellId?: string;
   onSaved?: (spell: Spell) => void;
@@ -201,26 +200,15 @@ export function CustomSpellForm({
   onSaved,
   selectOnSave = true,
 }: CustomSpellFormProps) {
-  const {
-    saveCustomSpell,
-    selectSpell,
-    saveSrdOverride,
-    resetSrdOverride,
-    language,
-    shortDescriptionsByLocale,
-  } = useApp();
+  const { saveCustomSpell, selectSpell, language, shortDescriptionsByLocale } = useApp();
   const { t } = useTranslation();
-  const isSrd = spell?.source === "SRD-5.2.1";
 
   // The live `language` must never reset an open draft: read it through a ref
   // and capture it into session state only when the dialog opens.
   const languageRef = useRef(language);
   languageRef.current = language;
 
-  const [session, setSession] = useState<{ language: string; spellId?: string }>(() => ({
-    language,
-    spellId: spell?.id,
-  }));
+  const [session, setSession] = useState({ language });
   const base = useMemo(
     () => spell ?? createCustomSpellDraft(session.language),
     [spell, session.language],
@@ -239,14 +227,14 @@ export function CustomSpellForm({
     if (!editableCopy || !sourceSpellId) return undefined;
     return shortDescriptionsByLocale?.[session.language]?.get(sourceSpellId);
   }, [editableCopy, sourceSpellId, shortDescriptionsByLocale, session.language]);
-  const showShortDescriptionAction = !isSrd && editableCopy && sourceSpellId !== undefined;
+  const showShortDescriptionAction = editableCopy && sourceSpellId !== undefined;
 
   useEffect(() => {
     setUndoStack([]);
     setActionStatus(null);
     if (!open) return;
     const nextLanguage = languageRef.current;
-    setSession({ language: nextLanguage, spellId: spell?.id });
+    setSession({ language: nextLanguage });
     setDraft(toDraft(spell ?? createCustomSpellDraft(nextLanguage)));
     setErrors({});
   }, [open, spell]);
@@ -348,32 +336,7 @@ export function CustomSpellForm({
         ? t(STATUS_KEYS.abbreviationSuccess, { count: actionStatus.count })
         : t(STATUS_KEYS[actionStatus.kind]);
 
-  const onSubmitSrd = async () => {
-    if (!spell) return;
-    const spellId = session.spellId ?? spell.id;
-    const locale = session.language;
-    const verbal = draft.verbal ? draft.verbalDescription.trim() : "";
-    const somatic = draft.somatic ? draft.somaticDescription.trim() : "";
-    await saveSrdOverride({
-      spellId,
-      locale,
-      ...(verbal !== "" ? { verbalDescription: verbal } : {}),
-      ...(somatic !== "" ? { somaticDescription: somatic } : {}),
-    });
-    onOpenChange(false);
-  };
-
-  const onReset = async () => {
-    if (!spell) return;
-    await resetSrdOverride(session.spellId ?? spell.id, session.language);
-    onOpenChange(false);
-  };
-
   const onSubmit = async () => {
-    if (isSrd) {
-      await onSubmitSrd();
-      return;
-    }
     const candidate: Spell = {
       ...base,
       name: draft.name.trim(),
@@ -443,79 +406,58 @@ export function CustomSpellForm({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title={t(
-          isSrd
-            ? "form.title.notes"
-            : editableCopy
-              ? "form.title.copy"
-              : spell
-                ? "form.title.edit"
-                : "form.title.new",
-        )}
-        description={t(
-          editableCopy
-            ? "form.descriptionCopy"
-            : isSrd
-              ? "form.descriptionSrd"
-              : "form.description",
-        )}
+        title={t(editableCopy ? "form.title.copy" : spell ? "form.title.edit" : "form.title.new")}
+        description={t(editableCopy ? "form.descriptionCopy" : "form.description")}
         className="w-[min(92vw,42rem)]"
         footer={
           <>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t("common.cancel")}
             </Button>
-            {isSrd && spell?.overridden ? (
-              <Button variant="outline" onClick={() => void onReset()}>
-                {t("form.resetToOriginal")}
-              </Button>
-            ) : null}
             <Button onClick={() => void onSubmit()}>{t("form.save")}</Button>
           </>
         }
       >
-        {!isSrd ? (
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <Button type="button" variant="outline" onClick={onAbbreviate}>
-              {t("form.abbreviate.action")}
-            </Button>
-            {showShortDescriptionAction ? (
-              <Button
-                type="button"
-                variant="outline"
-                disabled={shortDescriptionCandidate === undefined}
-                {...(shortDescriptionCandidate === undefined
-                  ? { "aria-describedby": "cs-short-description-hint" }
-                  : {})}
-                onClick={onApplyShortDescription}
-              >
-                {t("form.shortDescription.action")}
-              </Button>
-            ) : null}
-            {showShortDescriptionAction && shortDescriptionCandidate === undefined ? (
-              <span id="cs-short-description-hint" className="text-xs text-muted-foreground">
-                {t("form.shortDescription.hint")}
-              </span>
-            ) : null}
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" onClick={onAbbreviate}>
+            {t("form.abbreviate.action")}
+          </Button>
+          {showShortDescriptionAction ? (
             <Button
               type="button"
               variant="outline"
-              disabled={undoStack.length === 0}
-              aria-describedby="cs-abbreviation-undo-hint"
-              onClick={onUndo}
+              disabled={shortDescriptionCandidate === undefined}
+              {...(shortDescriptionCandidate === undefined
+                ? { "aria-describedby": "cs-short-description-hint" }
+                : {})}
+              onClick={onApplyShortDescription}
             >
-              {undoLabel}
+              {t("form.shortDescription.action")}
             </Button>
-            <span id="cs-abbreviation-undo-hint" className="text-xs text-muted-foreground">
-              {t("form.abbreviate.undoHint")}
+          ) : null}
+          {showShortDescriptionAction && shortDescriptionCandidate === undefined ? (
+            <span id="cs-short-description-hint" className="text-xs text-muted-foreground">
+              {t("form.shortDescription.hint")}
             </span>
-            {actionStatusText ? (
-              <p role="status" aria-live="polite" className="basis-full text-sm">
-                {actionStatusText}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+          ) : null}
+          <Button
+            type="button"
+            variant="outline"
+            disabled={undoStack.length === 0}
+            aria-describedby="cs-abbreviation-undo-hint"
+            onClick={onUndo}
+          >
+            {undoLabel}
+          </Button>
+          <span id="cs-abbreviation-undo-hint" className="text-xs text-muted-foreground">
+            {t("form.abbreviate.undoHint")}
+          </span>
+          {actionStatusText ? (
+            <p role="status" aria-live="polite" className="basis-full text-sm">
+              {actionStatusText}
+            </p>
+          ) : null}
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2">
             <Label htmlFor="cs-name">{t("form.name")}</Label>
@@ -524,7 +466,6 @@ export function CustomSpellForm({
               value={draft.name}
               onChange={(event) => update("name", event.target.value)}
               aria-invalid={Boolean(errors.name)}
-              disabled={isSrd}
             />
             <FieldError>{errorText("name")}</FieldError>
           </div>
@@ -538,7 +479,6 @@ export function CustomSpellForm({
               value={draft.level}
               onChange={(event) => update("level", Number(event.target.value))}
               aria-invalid={Boolean(errors.level)}
-              disabled={isSrd}
             />
             <FieldError>{errorText("level")}</FieldError>
           </div>
@@ -548,7 +488,6 @@ export function CustomSpellForm({
               id="cs-school"
               value={draft.school}
               onChange={(event) => update("school", event.target.value as SpellSchool)}
-              disabled={isSrd}
             >
               {SPELL_SCHOOLS.map((school) => (
                 <option key={school} value={school}>
@@ -565,7 +504,6 @@ export function CustomSpellForm({
               placeholder={t("form.placeholder.castingTime")}
               onChange={(event) => update("castingTime", event.target.value)}
               aria-invalid={Boolean(errors.castingTime)}
-              disabled={isSrd}
             />
             <FieldError>{errorText("castingTime")}</FieldError>
           </div>
@@ -577,7 +515,6 @@ export function CustomSpellForm({
               placeholder={t("form.placeholder.range")}
               onChange={(event) => update("range", event.target.value)}
               aria-invalid={Boolean(errors.range)}
-              disabled={isSrd}
             />
             <FieldError>{errorText("range")}</FieldError>
           </div>
@@ -589,7 +526,6 @@ export function CustomSpellForm({
               placeholder={t("form.placeholder.duration")}
               onChange={(event) => update("duration", event.target.value)}
               aria-invalid={Boolean(errors.duration)}
-              disabled={isSrd}
             />
             <FieldError>{errorText("duration")}</FieldError>
           </div>
@@ -597,13 +533,13 @@ export function CustomSpellForm({
             <Checkbox
               label={t("spell.flag.concentration")}
               checked={draft.concentration}
-              disabled={isSrd}
+
               onChange={(event) => update("concentration", event.target.checked)}
             />
             <Checkbox
               label={t("spell.flag.ritual")}
               checked={draft.ritual}
-              disabled={isSrd}
+
               onChange={(event) => update("ritual", event.target.checked)}
             />
           </div>
@@ -611,19 +547,19 @@ export function CustomSpellForm({
             <Checkbox
               label={t("form.verbal")}
               checked={draft.verbal}
-              disabled={isSrd}
+
               onChange={(event) => update("verbal", event.target.checked)}
             />
             <Checkbox
               label={t("form.somatic")}
               checked={draft.somatic}
-              disabled={isSrd}
+
               onChange={(event) => update("somatic", event.target.checked)}
             />
             <Checkbox
               label={t("form.material")}
               checked={draft.material}
-              disabled={isSrd}
+
               onChange={(event) => update("material", event.target.checked)}
             />
           </div>
@@ -657,7 +593,7 @@ export function CustomSpellForm({
                   id="cs-material"
                   value={draft.materialDescription}
                   maxLength={LIMITS.META_MAX}
-                  disabled={isSrd}
+
                   onChange={(event) => update("materialDescription", event.target.value)}
                 />
               </div>
@@ -675,14 +611,14 @@ export function CustomSpellForm({
                         id="cs-material-cost"
                         value={draft.materialCost}
                         maxLength={LIMITS.META_MAX}
-                        disabled={isSrd}
+
                         onChange={(event) => update("materialCost", event.target.value)}
                       />
                     </div>
                     <Checkbox
                       label={t("form.materialConsumed")}
                       checked={draft.materialConsumed}
-                      disabled={isSrd}
+
                       onChange={(event) => update("materialConsumed", event.target.checked)}
                     />
                   </div>
@@ -692,26 +628,18 @@ export function CustomSpellForm({
           ) : null}
           <div className="col-span-2">
             <Label>{t("form.classes")}</Label>
-            {isSrd && spell ? (
-              <p className="text-sm text-foreground">
-                {spell.classes.length > 0 ? classSummary(spell.classes, t) : t("form.classesNone")}
-              </p>
-            ) : (
-              <>
-                <MultiSelect<CoreClass>
-                  aria-label={t("form.classes")}
-                  allLabel={t("form.classesNone")}
-                  options={CORE_CLASSES}
-                  selected={draft.classes}
-                  onChange={(classes) => update("classes", classes)}
-                  getLabel={(cls) => {
-                    const key = classKey(cls);
-                    return key ? t(key) : cls;
-                  }}
-                />
-                <FieldError>{errorText("classes")}</FieldError>
-              </>
-            )}
+            <MultiSelect<CoreClass>
+              aria-label={t("form.classes")}
+              allLabel={t("form.classesNone")}
+              options={CORE_CLASSES}
+              selected={draft.classes}
+              onChange={(classes) => update("classes", classes)}
+              getLabel={(cls) => {
+                const key = classKey(cls);
+                return key ? t(key) : cls;
+              }}
+            />
+            <FieldError>{errorText("classes")}</FieldError>
           </div>
           <div className="col-span-2">
             <Label htmlFor="cs-description">{t("form.descriptionField")}</Label>
@@ -719,7 +647,7 @@ export function CustomSpellForm({
               id="cs-description"
               rows={6}
               value={draft.description}
-              disabled={isSrd}
+
               onChange={(event) => update("description", event.target.value)}
             />
             <FieldError>{errorText("description")}</FieldError>
@@ -730,7 +658,7 @@ export function CustomSpellForm({
               id="cs-higher"
               rows={3}
               value={draft.higherLevels}
-              disabled={isSrd}
+
               onChange={(event) => update("higherLevels", event.target.value)}
             />
             <FieldError>{errorText("higherLevels")}</FieldError>

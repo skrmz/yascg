@@ -27,6 +27,8 @@ import {
   repairEntry,
   replaceEntryWithSpell,
   setEntryFitMode,
+  saveEntryComponentNotes,
+  type ComponentNotesTarget,
   type DeckIdentity,
   type ReplaceEntryWithSpellResult,
 } from "@/db/active-deck.ts";
@@ -48,13 +50,7 @@ import {
   type CustomSpellDeletion,
 } from "@/db/custom-spells.ts";
 import { publishChange, subscribeToChanges } from "@/db/notifications.ts";
-import {
-  applySrdOverrides,
-  deleteSrdOverride,
-  indexOverridesByLocale,
-  putSrdOverride,
-  type SrdOverrideInput,
-} from "@/db/srd-overrides.ts";
+import type { ComponentNote } from "@/domain/component-notes.ts";
 import {
   clearDataCache,
   loadLanguageDataset,
@@ -78,7 +74,7 @@ import {
 import type { ActiveDeckRecord, DeckEntry, DeckStatus, SavedDeck } from "@/domain/deck";
 import { newUuid } from "@/domain/ids";
 import { dedupeDeckEntries, getDeckStatus, hasSpellEntry, isDeckDirty } from "@/domain/deck";
-import type { CardFitMode, Spell, SpellSource, SrdSpellOverride } from "@/domain/spells";
+import type { CardFitMode, Spell, SpellSource } from "@/domain/spells";
 import type { ShortDescriptionMap } from "@/domain/short-descriptions";
 import { DEFAULT_CARD_DESIGN, normalizeCardDesign, type CardDesign } from "@/cards/design.ts";
 import {
@@ -184,7 +180,9 @@ export interface AppContextValue {
   dismissDataError: () => void;
 
   selectedSpellId: string | null;
-  selectSpell: (id: string | null) => void;
+  selectSpell: (id: string | null, entryId?: string) => void;
+  selectedDeckEntry: DeckEntry | undefined;
+  selectedLibrarySpell: Spell | null;
   selectedSpell: Spell | null;
 
   cardDesign: CardDesign;
@@ -253,9 +251,10 @@ export interface AppContextValue {
   undoDelete: () => Promise<boolean>;
   lastDeletion: CustomSpellDeletion | null;
 
-  srdSpellOverrides: SrdSpellOverride[];
-  saveSrdOverride: (input: SrdOverrideInput) => Promise<SrdSpellOverride | null>;
-  resetSrdOverride: (spellId: string, locale: string) => Promise<boolean>;
+  saveComponentNotes: (
+    target: ComponentNotesTarget,
+    note: ComponentNote,
+  ) => Promise<MessageDescriptor | null>;
 
   pendingLanguageSwitch: PendingLanguageSwitch | null;
   requestLanguageSwitch: (code: string) => Promise<boolean>;
@@ -269,7 +268,7 @@ export interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const EMPTY_OVERRIDES: SrdSpellOverride[] = [];
+const EMPTY_SPELLS: Spell[] = [];
 
 export function useApp(): AppContextValue {
   const context = useContext(AppContext);
@@ -297,10 +296,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [retryToken, setRetryToken] = useState(0);
 
   const [selectedSpellId, setSelectedSpellId] = useState<string | null>(null);
+  const [selectedEntryId, setSelectedEntryId] = useState<string>();
   const selectionRevision = useRef(0);
-  const selectSpell = useCallback((id: string | null) => {
+  const selectSpell = useCallback((id: string | null, entryId?: string) => {
     selectionRevision.current += 1;
     setSelectedSpellId(id);
+    setSelectedEntryId(entryId);
   }, []);
   const [cardDesign, setCardDesignState] = useState<CardDesign>(DEFAULT_CARD_DESIGN);
 
@@ -373,7 +374,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (savedBackground) setSessionBackground(null);
   }, [savedBackground]);
   const activeDeck = collection?.activeDeck;
-  const srdOverrides = collection?.srdSpellOverrides;
   const customSpells = useMemo(
     () => collection?.customSpells.slice().sort((a, b) => a.name.localeCompare(b.name)),
     [collection?.customSpells],
@@ -493,18 +493,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [retryToken, ensureShortDescriptions]);
 
-  const overridesList = srdOverrides ?? EMPTY_OVERRIDES;
-  const overridesByLocale = useMemo(() => indexOverridesByLocale(overridesList), [overridesList]);
-  // Merges are derived and re-derivable; `datasets` stays override-free.
-  const englishSpells = useMemo(
-    () => applySrdOverrides(datasets.en ?? [], overridesByLocale.get("en")),
-    [datasets, overridesByLocale],
-  );
-  const languageSpells = useMemo(
-    () => applySrdOverrides(datasets[language] ?? [], overridesByLocale.get(language)),
-    [datasets, language, overridesByLocale],
-  );
-  const customList = customSpells ?? [];
+  const englishSpells = datasets.en ?? EMPTY_SPELLS;
+  const languageSpells = datasets[language] ?? EMPTY_SPELLS;
+  const customList = customSpells ?? EMPTY_SPELLS;
   const savedList = savedDecks ?? [];
 
   const englishById = useMemo(() => toMap(englishSpells), [englishSpells]);
@@ -516,7 +507,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [languageSpells, customList],
   );
 
-  const selectedSpell = useMemo(() => {
+  const selectedLibrarySpell = useMemo(() => {
     if (!selectedSpellId) return null;
     return languageById.get(selectedSpellId) ?? customById.get(selectedSpellId) ?? null;
   }, [selectedSpellId, languageById, customById]);
@@ -524,6 +515,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const resolvedEntries = useMemo<ResolvedDeckEntry[]>(() => {
     if (!activeDeck) return [];
     const context = {
+      language,
       languageSpellsById: languageById,
       englishSpellsById: englishById,
       customSpellsById: customById,
@@ -532,7 +524,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
       entry,
       resolution: resolveEntry(entry, context),
     }));
-  }, [activeDeck, languageById, englishById, customById]);
+  }, [activeDeck, language, languageById, englishById, customById]);
+
+  const selectedDeckItem =
+    selectedEntryId === undefined
+      ? undefined
+      : resolvedEntries.find(
+          ({ entry }) => entry.entryId === selectedEntryId && entry.spellId === selectedSpellId,
+        );
+  const selectedDeckEntry = selectedDeckItem?.entry;
+  const selectedSpell =
+    selectedDeckItem?.resolution.status === "resolved"
+      ? selectedDeckItem.resolution.spell
+      : selectedLibrarySpell;
 
   const dirty = useMemo(() => (activeDeck ? isDeckDirty(activeDeck) : false), [activeDeck]);
   const deckStatus = useMemo<DeckStatus>(
@@ -603,11 +607,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (outcome.status !== "ok") return "error";
       // An explicit selection made while the write was pending takes precedence.
       if (added && options?.selectOnSuccess && selectionRevision.current === startedAtSelection) {
-        setSelectedSpellId(spell.id);
+        selectSpell(spell.id);
       }
       return added ? "added" : "duplicate";
     },
-    [runDeckMutation],
+    [runDeckMutation, selectSpell],
   );
 
   const addSpellsToDeck = useCallback(
@@ -1033,43 +1037,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [refreshAll, collectionGeneration, reportCollectionConflict],
   );
 
-  const saveSrdOverride = useCallback(
-    async (input: SrdOverrideInput): Promise<SrdSpellOverride | null> => {
+  const saveComponentNotes = useCallback(
+    async (
+      target: ComponentNotesTarget,
+      note: ComponentNote,
+    ): Promise<MessageDescriptor | null> => {
       try {
-        const saved = await putSrdOverride(
-          input,
-          {
-            srdSpellsById: englishById,
-            supportedLocales: manifest.map((entry) => entry.code),
-          },
-          collectionGeneration,
-        );
-        publishChange("srd-overrides");
-        refreshAll();
-        return saved;
-      } catch (error) {
-        reportCollectionConflict(error);
-        setDeckError(toMessageDescriptor(error));
+        const saved = await saveEntryComponentNotes(target, note);
+        if (saved.revision !== target.revision) {
+          publishChange("active-deck");
+          refreshAll();
+        }
         return null;
-      }
-    },
-    [englishById, manifest, refreshAll, collectionGeneration, reportCollectionConflict],
-  );
-
-  const resetSrdOverride = useCallback(
-    async (spellId: string, locale: string): Promise<boolean> => {
-      try {
-        await deleteSrdOverride(spellId, locale, collectionGeneration);
-        publishChange("srd-overrides");
-        refreshAll();
-        return true;
       } catch (error) {
         reportCollectionConflict(error);
-        setDeckError(toMessageDescriptor(error));
-        return false;
+        if (error instanceof DeckConflictError) refreshAll();
+        return toMessageDescriptor(error);
       }
     },
-    [refreshAll, collectionGeneration, reportCollectionConflict],
+    [refreshAll, reportCollectionConflict],
   );
 
   const duplicateSpell = useCallback(
@@ -1263,6 +1249,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       selectedSpellId,
       selectSpell,
       selectedSpell,
+      selectedDeckEntry,
+      selectedLibrarySpell,
       cardDesign,
       setCardDesign,
       cardBackground,
@@ -1304,9 +1292,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       canUndo,
       undoDelete,
       lastDeletion,
-      srdSpellOverrides: overridesList,
-      saveSrdOverride,
-      resetSrdOverride,
+      saveComponentNotes,
       pendingLanguageSwitch,
       requestLanguageSwitch,
       confirmLanguageSwitch,
@@ -1333,6 +1319,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       selectedSpellId,
       selectSpell,
       selectedSpell,
+      selectedDeckEntry,
+      selectedLibrarySpell,
       cardDesign,
       setCardDesign,
       cardBackground,
@@ -1372,9 +1360,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       canUndo,
       undoDelete,
       lastDeletion,
-      overridesList,
-      saveSrdOverride,
-      resetSrdOverride,
+      saveComponentNotes,
       pendingLanguageSwitch,
       requestLanguageSwitch,
       confirmLanguageSwitch,

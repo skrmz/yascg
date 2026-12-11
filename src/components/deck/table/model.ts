@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { withComponentNotes } from "@/domain/component-notes.ts";
 import { classSummary, materialDetailText } from "@/cards/format.ts";
 import { resolveContentLanguage } from "@/content-language.ts";
 import { CORE_CLASSES, SPELL_COMPONENT_KEYS, SPELL_SCHOOLS, type Spell } from "@/domain/spells.ts";
@@ -51,6 +52,7 @@ export interface TablePreferences {
   sort: TableSort | null;
   columns: DataColumn[];
   fullTable: boolean;
+  stickyName: boolean;
   pageSize: (typeof PAGE_SIZES)[number];
 }
 
@@ -68,6 +70,7 @@ export const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
   sort: null,
   columns: ["name", "level", "components", "castingTime", "range", "duration", "concentration"],
   fullTable: false,
+  stickyName: false,
   pageSize: 10,
 };
 
@@ -127,6 +130,7 @@ export function readTablePreferences(): TablePreferences {
           : null,
       columns,
       fullTable: raw.fullTable === true,
+      stickyName: raw.stickyName === true,
       pageSize: PAGE_SIZES.find((size) => size === raw.pageSize) ?? 10,
     };
   } catch {
@@ -171,7 +175,12 @@ export function makeTableRows(
   return entries.map(({ entry, resolution }) => {
     const canonical =
       entry.reference.source === "SRD-5.2.1" ? englishById.get(entry.spellId) : undefined;
-    const spell = resolution.status === "resolved" ? resolution.spell : (canonical ?? null);
+    const spell =
+      resolution.status === "resolved"
+        ? resolution.spell
+        : canonical
+          ? withComponentNotes(canonical, entry.componentNotes?.en)
+          : null;
     const status = resolution.status === "resolved" ? "resolved" : spell ? "fallback" : "missing";
     const datasetLanguage = status === "fallback" ? "en" : language;
     const name = spell?.name ?? entry.reference.name;

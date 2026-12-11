@@ -84,13 +84,13 @@ export const en = {
     activeDeck_other: "Working deck: {{name}} ({{count}} entries)",
     savedDecks: "Saved decks: {{count}}",
     customSpells: "Custom spells: {{count}}",
-    overrides: "SRD overrides: {{count}}",
+    componentNotes: "Deck component note sets: {{count}}",
     personalBackgrounds: "Personal backgrounds: {{count}}",
     legacyBackgroundWarning:
       "This version 1 backup contains no personal backgrounds. Restoring it will remove all your current personal backgrounds and clear the saved selection.",
     invalidBackground: "The backup contains invalid JPEG data for “{{name}}”.",
     replacementWarning:
-      "Restoring replaces this entire collection, including the current working deck. Any local decks, custom spells, or SRD overrides absent from the backup will be removed.",
+      "Restoring replaces this entire collection, including the current working deck. Any local decks or custom spells absent from the backup will be removed.",
     confirmRestore: "Replace entire collection",
     restored: "Complete backup restored.",
     reloadAfterCommit:
@@ -372,13 +372,12 @@ export const en = {
   importExport: {
     deckTitle: "Import / export deck",
     deckDescription:
-      "Exports the active deck's spell references, name, and display settings. Spell definitions and SRD edits are not included. Import replaces the active deck but preserves saved decks and existing spell definitions.",
+      "Exports the active deck’s name, spell references, fit modes, and component notes. Import replaces the active deck. Saved decks and spell definitions are managed separately.",
     customTitle: "Import / export custom spells",
     customDescription:
-      "Exports custom spell definitions and edits to SRD spells, including component descriptions. To back up the whole collection, use Export complete backup in the header menu.",
-    deckBackupNotice: "Deck JSON is not a backup of custom spells or SRD overrides.",
-    customBackupNotice:
-      "This export backs up custom spell definitions and edits to SRD spells, including component descriptions.",
+      "Exports custom spell definitions. To back up the whole collection, use Export complete backup in the header menu.",
+    deckBackupNotice: "Deck JSON includes component notes. Export custom spells separately.",
+    customBackupNotice: "Export deck JSON to transfer deck component notes.",
     dirtyReplaceWarning:
       "The active deck has unsaved changes. Importing replaces them; saved decks are not changed.",
     discardNotice:
@@ -398,12 +397,13 @@ export const en = {
     skip: "Skip",
     keepBoth: "Keep both",
     overwriteExisting: "Overwrite existing",
+    skippedLegacyOverrides_one:
+      "{{count}} legacy SRD override will be skipped. Component notes now belong to deck entries.",
+    skippedLegacyOverrides_other:
+      "{{count}} legacy SRD overrides will be skipped. Component notes now belong to deck entries.",
     appliedSpells: "{{count}} spell record will be applied.",
     appliedSpells_one: "{{count}} spell record will be applied.",
     appliedSpells_other: "{{count}} spell records will be applied.",
-    appliedOverrides: "{{count}} override record will be applied.",
-    appliedOverrides_one: "{{count}} override record will be applied.",
-    appliedOverrides_other: "{{count}} override records will be applied.",
     commitCustom: "Commit import",
     resetCustom: "Reset import",
     deckPlan:
@@ -425,21 +425,15 @@ export const en = {
     exportedSpells: "Exported {{count}} custom spell.",
     exportedSpells_one: "Exported {{count}} custom spell.",
     exportedSpells_other: "Exported {{count}} custom spells.",
-    exportedOverrides: "Exported {{count}} SRD override.",
-    exportedOverrides_one: "Exported {{count}} SRD override.",
-    exportedOverrides_other: "Exported {{count}} SRD overrides.",
     exportedDeck: "Exported the active deck.",
     validatedSpells: "{{count}} spell record validated.",
     validatedSpells_one: "{{count}} spell record validated.",
     validatedSpells_other: "{{count}} spell records validated.",
-    validatedOverrides: "{{count}} override record validated.",
-    validatedOverrides_one: "{{count}} override record validated.",
-    validatedOverrides_other: "{{count}} override records validated.",
     validatedDeck: "{{count}} deck entry validated. Confirm to replace the active deck.",
     validatedDeck_one: "{{count}} deck entry validated. Confirm to replace the active deck.",
     validatedDeck_other: "{{count}} deck entries validated. Confirm to replace the active deck.",
     importedCounts:
-      "Imported {{imported}}, overwritten {{overwritten}}, copied {{copied}}, skipped {{skipped}}, remapped {{remapped}}, overrides {{overrides}}.",
+      "Imported {{imported}}, overwritten {{overwritten}}, copied {{copied}}, skipped {{skipped}}, remapped {{remapped}}.",
     remapped: "Remapped: {{items}}",
     activeDeckReplaced: "Active deck replaced.",
     deckImportedTitle: "Deck imported",
@@ -453,9 +447,6 @@ export const en = {
     customImportPartialTitle: "{{applied}} of {{count}} spells imported.",
     customImportPartialTitle_one: "{{applied}} of {{count}} spell imported.",
     customImportPartialTitle_other: "{{applied}} of {{count}} spells imported.",
-    customOverrideSuccessTitle: "{{count}} SRD override imported.",
-    customOverrideSuccessTitle_one: "{{count}} SRD override imported.",
-    customOverrideSuccessTitle_other: "{{count}} SRD overrides imported.",
     customImportNothingTitle: "No spells imported.",
     customImportSkippedDescription: "{{count}} existing spell skipped.",
     customImportSkippedDescription_one: "{{count}} existing spell skipped.",
@@ -469,12 +460,6 @@ export const en = {
       expectedType: 'Expected a "{{expected}}" payload but found "{{actual}}".',
       expectedTypeMissing: 'Expected a "{{expected}}" payload but found none.',
       invalidPayload: 'Invalid payload on "{{path}}".',
-      validationUnavailable:
-        "SRD validation data is not loaded yet. Wait for the spell library to finish loading, then try again.",
-      overridesValidationUnavailable:
-        "SRD validation data is not loaded yet; reload the spell data before importing overrides.",
-      overrideAt: "SRD override record #{{index}} ({{spellId}}/{{locale}}).",
-      overrideInvalidSummary: "Invalid SRD override records.",
       sourceNotCustom:
         'Record "{{name}}" has source "{{source}}"; SRD-sourced records cannot be imported as custom spells.',
       duplicateId: 'Duplicate spell ID "{{id}}" inside the import file.',
@@ -492,7 +477,7 @@ export const en = {
       library:
         "Search and filter the bundled SRD 5.2.1 library in English or German, then read full spell rules on demand.",
       customSpells:
-        "Create custom spells or editable SRD copies, edit local component notes, and shorten text with Abbreviate or bundled short descriptions.",
+        "Create custom spells or editable SRD copies, add language-specific component notes to individual deck entries, and shorten text with Abbreviate or bundled short descriptions.",
       decks:
         "Build and save decks, then use the table to sort, filter, select across pages, and see spell attacks, saves, effects, and notes.",
       cardDesigns:
@@ -522,7 +507,11 @@ export const en = {
     unavailable:
       "This spell is unavailable in the current language. Select another spell to preview its card.",
     show: "Show details",
-    edit: "Edit",
+    edit: "Edit custom spell",
+    notesDescription:
+      "Notes for {{name}} in this deck ({{language}}). Leave a field blank to use the spell’s original text.",
+    clearNotes: "Clear notes",
+    notesChanged: "This deck entry has changed. Reopen the editor to update its notes.",
     editNotes: "Edit component notes",
     openPreview: "Open Preview",
     close: "Close",
@@ -602,15 +591,8 @@ export const en = {
     customSpellNotFound: 'Custom spell "{{id}}" was not found.',
     customSpellInvalid: "The custom spell is invalid and could not be saved.",
     undoIdInUse: 'Cannot undo: the spell ID "{{id}}" is already in use.',
-    srdOverrideInvalid: "The SRD override is invalid and could not be saved.",
-    srdOverrideUnsupportedField: 'Unsupported override field "{{field}}".',
-    srdOverrideSpellIdEmpty: "A spell ID is required.",
-    srdOverrideNotSrdId: '"{{spellId}}" is not a canonical SRD spell ID.',
     srdOverrideUnknownSpell: 'Unknown SRD spell "{{spellId}}".',
-    srdOverrideLocaleEmpty: "A locale is required.",
     srdOverrideUnsupportedLocale: 'Unsupported locale "{{locale}}".',
-    srdOverrideVerbalTooLong: "The verbal description must be at most {{max}} characters.",
-    srdOverrideSomaticTooLong: "The somatic description must be at most {{max}} characters.",
     srdOverrideNoVerbal: 'Spell "{{spellId}}" has no verbal component.',
     srdOverrideNoSomatic: 'Spell "{{spellId}}" has no somatic component.',
   },
@@ -815,14 +797,11 @@ export const en = {
     title: {
       new: "New custom spell",
       edit: "Edit custom spell",
-      notes: "Edit component notes",
       copy: "Create editable copy",
     },
     description: "Custom spells are stored locally and never modify bundled SRD data.",
     descriptionCopy:
       "The copy keeps the text and language captured when it was created, so changing the app language does not translate it. Saving the copy asks for confirmation before the active deck entry is replaced.",
-    descriptionSrd:
-      "Bundled SRD data is never modified. Only your local verbal and somatic notes are stored, for this language.",
     name: "Name",
     level: "Level (0-9)",
     school: "School",
@@ -835,7 +814,6 @@ export const en = {
     materialDescription: "Material description",
     materialCost: "Material cost",
     materialConsumed: "Consumed on casting",
-    resetToOriginal: "Reset to original",
     classes: "Classes",
     classesNone: "None",
     descriptionField: "Description (Markdown)",

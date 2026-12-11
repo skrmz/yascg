@@ -72,35 +72,28 @@ export async function writeCollection<T>(
 }
 
 export function collectionTables() {
-  return [
-    db.activeDeck,
-    db.savedDecks,
-    db.customSpells,
-    db.srdSpellOverrides,
-    db.personalBackgrounds,
-  ];
+  return [db.activeDeck, db.savedDecks, db.customSpells, db.personalBackgrounds];
 }
 
 /** Read data and its generation together, for both the workspace and export. */
 export async function readCollectionSnapshot() {
   await openCollectionStorage();
   return db.transaction("r", [db.collectionMetadata, ...collectionTables()], async () => {
-    const [metadata, activeDeck, savedDecks, customSpells, srdSpellOverrides, personalBackgrounds] =
-      await Promise.all([
+    const [metadata, activeDeck, savedDecks, customSpells, personalBackgrounds] = await Promise.all(
+      [
         readCollectionMetadata(),
         db.activeDeck.get(ACTIVE_DECK_ID),
         db.savedDecks.toArray(),
         db.customSpells.toArray(),
-        db.srdSpellOverrides.toArray(),
         db.personalBackgrounds.toArray(),
-      ]);
+      ],
+    );
     return {
       metadata,
       collection: {
         activeDeck: activeDeck ?? createEmptyActiveDeck(),
         savedDecks,
         customSpells,
-        srdSpellOverrides,
         personalBackgrounds,
         personalBackgroundId: metadata.personalBackgroundId ?? null,
       },

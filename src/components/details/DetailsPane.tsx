@@ -15,6 +15,7 @@ import { Tooltip, TooltipProvider } from "@/ui/Tooltip.tsx";
 import { useWorkspaceMode } from "@/components/workspace-layout.ts";
 import { SourceBadge } from "@/ui/Badge.tsx";
 import { Dialog, DialogContent } from "@/ui/Dialog.tsx";
+import type { ComponentNotesSession } from "./ComponentNotesDialog.tsx";
 import { CustomSpellForm } from "./CustomSpellForm.tsx";
 import { SpellDetailsDialog } from "./SpellDetailsDialog.tsx";
 import { PreviewFrame, PreviewScale, type PreviewScaleMode } from "./PreviewFrame.tsx";
@@ -47,14 +48,16 @@ interface CopyConfirmationFlow {
 export function DetailsPane({
   previewActive = true,
   appearanceRequest,
+  onEditComponentNotes,
 }: {
   previewActive?: boolean;
   appearanceRequest?: number;
+  onEditComponentNotes: (session: ComponentNotesSession) => void;
 }) {
   const { t } = useTranslation();
   return (
     <section className="flex h-full min-h-0 flex-col overflow-auto" aria-label={t("details.title")}>
-      <SpellPreview previewActive={previewActive} />
+      <SpellPreview previewActive={previewActive} onEditComponentNotes={onEditComponentNotes} />
       <div className="shrink-0">
         <CardAppearance openRequest={appearanceRequest} />
       </div>
@@ -62,11 +65,20 @@ export function DetailsPane({
   );
 }
 
-function SpellPreview({ previewActive }: { previewActive: boolean }) {
+function SpellPreview({
+  previewActive,
+  onEditComponentNotes,
+}: {
+  previewActive: boolean;
+  onEditComponentNotes: (session: ComponentNotesSession) => void;
+}) {
   const isWide = useWorkspaceMode() === "wide";
   const {
     selectedSpell,
     selectedSpellId,
+    selectedDeckEntry: deckEntry,
+    selectedLibrarySpell,
+    collectionGeneration,
     activeDeck,
     language,
     cardDesign,
@@ -91,9 +103,12 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
   const [previewMode, setPreviewMode] = useState<PreviewScaleMode>("physical");
   const copyDraftRef = useRef<CopyDraftFlow | null>(null);
   const replacingRef = useRef(false);
+  const notesButton = useRef<HTMLButtonElement>(null);
+  const actionsButton = useRef<HTMLButtonElement>(null);
 
-  const deckEntry = activeDeck?.entries.find((entry) => entry.spellId === selectedSpell?.id);
-  const fitMode = deckEntry?.fitMode ?? "auto";
+  const matchingEntry =
+    deckEntry ?? activeDeck?.entries.find((entry) => entry.spellId === selectedSpell?.id);
+  const fitMode = matchingEntry?.fitMode ?? "auto";
 
   const fit = useCardFit({
     spell: selectedSpell,
@@ -107,7 +122,7 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
 
   useEffect(() => {
     setDetailsSpellId(null);
-  }, [selectedSpell?.id]);
+  }, [selectedSpell?.id, deckEntry?.entryId]);
 
   // Keep the captured flow available to `onSaved`, which runs after the form
   // closes, but discard it once neither the editor nor the confirmation is open.
@@ -142,7 +157,7 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
       );
       switch (result.status) {
         case "replaced":
-          selectSpell(confirmation.copy.id);
+          selectSpell(confirmation.copy.id, confirmation.entryId);
           toast.success(t("details.copyReplaceSuccess"));
           setCopyConfirmation(null);
           break;
@@ -242,8 +257,29 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
 
   const spell = selectedSpell;
   const isCustom = spell.source === "Custom";
-  const canCreateEditableCopy = spell.source === "SRD-5.2.1" && deckEntry !== undefined;
-  const editLabel = t(isCustom ? "details.edit" : "details.editNotes");
+  const canCreateEditableCopy = spell.source === "SRD-5.2.1" && matchingEntry !== undefined;
+  const noteFields = (["verbal", "somatic"] as const).filter((field) => spell.components[field]);
+  const canEditNotes = deckEntry !== undefined && noteFields.length > 0;
+  const editLabel = t(canEditNotes ? "details.editNotes" : "details.edit");
+  const editSpell = () => {
+    if (!activeDeck || !deckEntry || !canEditNotes) {
+      setEditing(true);
+      return;
+    }
+    onEditComponentNotes({
+      name: spell.name,
+      initial: deckEntry.componentNotes?.[language] ?? {},
+      fields: noteFields,
+      trigger: isWide ? notesButton.current : actionsButton.current,
+      target: {
+        generation: collectionGeneration,
+        revision: activeDeck.revision,
+        entryId: deckEntry.entryId,
+        spellId: spell.id,
+        language,
+      },
+    });
+  };
   const copyLabel = t(isCustom ? "details.duplicate" : "details.createEditableCopy");
   const copySpell = () => {
     if (isCustom) void duplicateSpell(spell.id);
@@ -262,11 +298,12 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
   };
 
   const startCopy = () => {
-    if (!activeDeck || !deckEntry || spell.source !== "SRD-5.2.1") return;
+    if (!activeDeck || !matchingEntry || !selectedLibrarySpell || spell.source !== "SRD-5.2.1")
+      return;
     const flow: CopyDraftFlow = {
-      draft: createCustomSpellCopy(spell),
+      draft: createCustomSpellCopy(selectedLibrarySpell),
       sourceSpellId: spell.id,
-      entryId: deckEntry.entryId,
+      entryId: matchingEntry.entryId,
       expectedRevision: activeDeck.revision,
       deckIdentity: {
         name: activeDeck.name,
@@ -318,16 +355,19 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
           </Button>
           {isWide && (
             <TooltipProvider delayDuration={200}>
-              <Tooltip label={editLabel} contentClassName="[@media(hover:none)]:hidden">
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label={editLabel}
-                  onClick={() => setEditing(true)}
-                >
-                  <PenLine size={16} aria-hidden="true" />
-                </Button>
-              </Tooltip>
+              {(canEditNotes || isCustom) && (
+                <Tooltip label={editLabel} contentClassName="[@media(hover:none)]:hidden">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    ref={notesButton}
+                    aria-label={editLabel}
+                    onClick={editSpell}
+                  >
+                    <PenLine size={16} aria-hidden="true" />
+                  </Button>
+                </Tooltip>
+              )}
               {(canCreateEditableCopy || isCustom) && (
                 <Tooltip label={copyLabel} contentClassName="[@media(hover:none)]:hidden">
                   <Button size="icon" variant="ghost" aria-label={copyLabel} onClick={copySpell}>
@@ -337,23 +377,33 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
               )}
             </TooltipProvider>
           )}
-          {(!isWide || isCustom) && (
+          {(isCustom || (!isWide && (canEditNotes || canCreateEditableCopy))) && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon" variant="ghost" aria-label={t("details.actions")}>
+                <Button
+                  ref={actionsButton}
+                  size="icon"
+                  variant="ghost"
+                  aria-label={t("details.actions")}
+                >
                   <MoreHorizontal size={16} aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {!isWide && (
                   <>
-                    <DropdownMenuItem onSelect={() => setEditing(true)}>
-                      {editLabel}
-                    </DropdownMenuItem>
+                    {(canEditNotes || isCustom) && (
+                      <DropdownMenuItem onSelect={editSpell}>{editLabel}</DropdownMenuItem>
+                    )}
                     {(canCreateEditableCopy || isCustom) && (
                       <DropdownMenuItem onSelect={copySpell}>{copyLabel}</DropdownMenuItem>
                     )}
                   </>
+                )}
+                {isCustom && canEditNotes && (
+                  <DropdownMenuItem onSelect={() => setEditing(true)}>
+                    {t("details.edit")}
+                  </DropdownMenuItem>
                 )}
                 {isCustom && (
                   <DropdownMenuItem
@@ -436,7 +486,9 @@ function SpellPreview({ previewActive }: { previewActive: boolean }) {
         datasetLanguage={language}
       />
 
-      <CustomSpellForm open={editing} onOpenChange={setEditing} spell={spell} />
+      {selectedLibrarySpell?.source === "Custom" && (
+        <CustomSpellForm open={editing} onOpenChange={setEditing} spell={selectedLibrarySpell} />
+      )}
 
       <CustomSpellForm
         open={copyDraft !== null}

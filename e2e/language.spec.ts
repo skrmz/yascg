@@ -171,14 +171,14 @@ test("German localizes about, import/export and print dialogs", async ({ page })
   const deckImportDialog = page.getByRole("dialog", {
     name: "Deck importieren/exportieren",
   });
-  await expect(deckImportDialog.getByText(/Deck-JSON ist keine Sicherung/)).toBeVisible();
+  await expect(deckImportDialog.getByText(/Deck-JSON enthält Komponentennotizen/)).toBeVisible();
   await deckImportDialog.getByRole("button", { name: "Schließen" }).first().click();
 
   await page.getByRole("button", { name: "Eigene Zauber importieren/exportieren" }).click();
   const customImportDialog = page.getByRole("dialog", {
     name: "Eigene Zauber importieren/exportieren",
   });
-  await expect(customImportDialog.getByText(/Dieser Export sichert/)).toBeVisible();
+  await expect(customImportDialog.getByText(/Exportiere das Deck als JSON/)).toBeVisible();
   await customImportDialog.getByRole("button", { name: "Schließen" }).first().click();
 
   await page.getByRole("button", { name: "Karten drucken" }).first().click();
