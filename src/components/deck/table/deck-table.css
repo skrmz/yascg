@@ -32,6 +32,7 @@
 
 .deck-table-search {
   position: relative;
+  align-self: center;
   flex: 1 1 12rem;
   min-inline-size: 0;
 }
@@ -177,6 +178,26 @@
 .deck-table-scroll tbody th {
   min-inline-size: 10rem;
   font-weight: 600;
+}
+
+.deck-table-scroll[data-sticky-name] thead th[data-column="name"],
+.deck-table-scroll[data-sticky-name] tbody th[data-column="name"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  box-shadow: inset -1px 0 0 var(--border);
+}
+
+.deck-table-scroll[data-sticky-name] thead th[data-column="name"] {
+  background: var(--muted);
+}
+
+.deck-table-scroll[data-sticky-name] tbody th[data-column="name"] {
+  background: var(--card);
+}
+
+.deck-table-scroll[data-sticky-name] tbody tr[data-selected] th[data-column="name"] {
+  background: var(--accent);
 }
 
 .deck-table-scroll [data-column="description"] {

@@ -48,6 +48,7 @@ export interface TablePreferences {
   sort: TableSort | null;
   columns: DataColumn[];
   fullTable: boolean;
+  stickyName: boolean;
   pageSize: (typeof PAGE_SIZES)[number];
 }
 
@@ -65,6 +66,7 @@ export const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
   sort: null,
   columns: ["name", "level", "components", "castingTime", "range", "duration", "concentration"],
   fullTable: false,
+  stickyName: false,
   pageSize: 10,
 };
 
@@ -119,6 +121,7 @@ export function readTablePreferences(): TablePreferences {
           : null,
       columns,
       fullTable: raw.fullTable === true,
+      stickyName: raw.stickyName === true,
       pageSize: PAGE_SIZES.find((size) => size === raw.pageSize) ?? 10,
     };
   } catch {
@@ -400,14 +403,6 @@ export function cellText(row: TableRow, column: DataColumn, t: TFunction): strin
   return value === "" ? t("deckTable.none") : String(value);
 }
 
-export function componentDetailLines(spell: Spell, t: TFunction): string[] {
-  const { components } = spell;
-  return (["verbal", "somatic"] as const).flatMap((key) => {
-    const description = components[key] && components[`${key}Description`];
-    return description ? [`${t(componentKey(key))} ${description}`] : [];
-  });
-}
-
 export function printableCells(row: TableRow, columns: DataColumn[], t: TFunction) {
   return Object.fromEntries(
     columns.map((column) => {
@@ -416,9 +411,7 @@ export function printableCells(row: TableRow, columns: DataColumn[], t: TFunctio
         column === "name"
           ? rowNote(row, t)
           : column === "components" && row.spell
-            ? [...componentDetailLines(row.spell, t), materialDetailText(row.spell, t)]
-                .filter(Boolean)
-                .join("\n")
+            ? materialDetailText(row.spell, t)
             : null;
       return [column, detail ? `${text}\n${detail}` : text];
     }),

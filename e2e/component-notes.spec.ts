@@ -122,7 +122,9 @@ test("keeps Fireball notes scoped to the saved deck and selected language", asyn
   await expect(page.getByRole("button", { name: "Edit component notes" })).toHaveCount(0);
 });
 
-test("shows deck notes in card print, table rows, and table print", async ({ page }) => {
+test("shows deck notes in card print but keeps table cells to component values", async ({
+  page,
+}) => {
   await addFireball(page);
   await selectDeckSpell(page);
   await writeNote(page, "Words for every view");
@@ -137,12 +139,12 @@ test("shows deck notes in card print, table rows, and table print", async ({ pag
 
   await page.getByRole("button", { name: "Table", exact: true }).click();
   const table = page.getByRole("table");
-  await expect(table.getByRole("cell", { name: /Words for every view/ })).toBeVisible();
+  await expect(table).not.toContainText("Words for every view");
   await page.getByRole("button", { name: "Print table", exact: true }).click();
   const print = page.getByRole("dialog", { name: "Table print preview" });
-  await expect(print.locator(".table-print-preview")).toContainText("Words for every view");
+  await expect(print.locator(".table-print-preview")).not.toContainText("Words for every view");
   await print.getByRole("button", { name: "Print table", exact: true }).click();
-  await expect(page.locator(".table-print-output")).toContainText("Words for every view");
+  await expect(page.locator(".table-print-output")).not.toContainText("Words for every view");
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
 
   await page.keyboard.press("Escape");

@@ -46,7 +46,7 @@ const all = DEFAULT_TABLE_PREFERENCES.filters;
 afterEach(() => localStorage.clear());
 
 describe("active deck table data", () => {
-  it("uses English notes in the components of a fallback row and its print cells", () => {
+  it("uses English notes in a fallback row's spell body but keeps them out of printable cells", () => {
     const english = makeSpell();
     const item = resolved("fallback", english);
     const [row] = makeTableRows(
@@ -64,7 +64,8 @@ describe("active deck table data", () => {
       t,
     );
     expect(row.spell?.components.verbalDescription).toBe("English note");
-    expect(printableCells(row, ["components"], t).components).toContain("English note");
+    expect(printableCells(row, ["components"], t).components).not.toContain("English note");
+    expect(printableCells(row, ["description"], t).description).toContain("English note");
   });
 
   it("resolves localized values and labels the English fallback and missing references", () => {
@@ -273,6 +274,7 @@ describe("active deck table UI state", () => {
         sort: { column: "obsolete", direction: "ascending" },
         pageSize: 25,
         fullTable: true,
+        stickyName: true,
         selection: ["ignored"],
       }),
     );
@@ -283,6 +285,7 @@ describe("active deck table UI state", () => {
       sort: null,
       pageSize: 25,
       fullTable: true,
+      stickyName: true,
     });
     writeTablePreferences(
       resetTableFilters({ ...preferences, sort: { column: "name", direction: "ascending" } }),

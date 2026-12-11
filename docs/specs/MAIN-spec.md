@@ -424,9 +424,10 @@ introduce a second vertical scroll container or page-level horizontal overflow.
 - Store optional `DeckEntry.componentNotes` as a map from language code to `{ verbal?, somatic? }`.
   Trim text, enforce the metadata length limit, and drop empty notes and languages. A new entry
   starts empty. A cleared field restores the original component description. Library previews
-  and **Edit custom spell** always use the source spell. Deck previews, details, cards, tables,
-  and their print output use the selected entry's notes for the displayed spell language. An
-  English fallback table row uses English notes.
+  and **Edit custom spell** always use the source spell. Deck previews, details, and cards use
+  the selected entry's notes for the displayed spell language. Deck table cells and table
+  printing do not repeat the notes; the Description column and full spell text include them with
+  the spell body. An English fallback table row uses English notes.
 - Notes participate in dirty-state checks and are included in Save, Save As, and Open. An
   editable SRD copy inherits the entry's notes without copying them into its library definition.
   Repairing to a different spell clears the entry's notes.
@@ -689,12 +690,14 @@ migration keep the token absent and block Save until the user uses Open or Save 
   An active List drag is cancelled before the List hides. Hidden bodies cannot receive focus.
   The existing presentation key reads legacy `cards` as List and preserves `table`.
   Small table containers use accessible compact rows by default and offer a **Full table** checkbox.
+  **Fix first column** keeps the spell name column in view while Full table scrolls horizontally.
   **Columns** and the icon-only **Print table** trigger are direct toolbar controls.
   Column settings apply to Full table and table printing. Compact rows keep their fields.
 - The default columns are Select, Spell name, Level, Components, Casting time, Range,
   Duration, Concentration, and Actions. Select, Spell name, and Actions remain visible. The
   table also supports School, Classes, Ritual, Description, and Source. Details expose full
-  values and descriptions. An unavailable translation shows the labeled English spell
+  values and descriptions. The Components column shows abbreviations only.
+  An unavailable translation shows the labeled English spell
   if available. Unresolved references retain their stored name and are removable. Unknown values
   stay distinct from valid negative values and sort last in both directions. Boolean columns
   show a checkmark for Yes and a blank cell for No, with localized text for assistive technology
@@ -731,9 +734,9 @@ migration keep the token absent and block Save until the user uses Open or Save 
   current filters or page. It validates the revision and identities against the live deck
   before committing a single active-only write. Changes affecting the confirmation require
   a new decision. Saved snapshots retain their content until the user saves.
-- Presentation, column, compact/full, page-size and filter/sort preferences live in browser
-  storage. Selection is transient. Deck snapshots, deck exports and complete backups exclude
-  the table's presentation, selection and ordering state.
+- Presentation, column, compact/full, fixed-column, page-size and filter/sort preferences live
+  in browser storage. Selection is transient. Deck snapshots, deck exports and complete backups
+  exclude the table's presentation, selection and ordering state.
 
 ## 8. JSON Import and Export
 

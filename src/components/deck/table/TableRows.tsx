@@ -8,7 +8,6 @@ import {
   activeComponents,
   canSort,
   cellText,
-  componentDetailLines,
   rowNote,
   type DataColumn,
   type SortColumn,
@@ -23,6 +22,7 @@ interface TableRowsProps {
   selection: ReadonlySet<string>;
   columns: DataColumn[];
   sort: TableSort | null;
+  stickyName: boolean;
   onSort: (column: SortColumn) => void;
   onToggleMatching: (checked: boolean) => void;
   onToggle: (id: string, checked: boolean) => void;
@@ -74,11 +74,6 @@ function RowCell({ row, column }: { row: TableRow; column: DataColumn }) {
       <>
         <span aria-hidden="true">{value}</span>
         <span className="sr-only">{labels.join(", ")}</span>
-        {componentDetailLines(row.spell, t).map((line) => (
-          <span key={line} className="block [overflow-wrap:anywhere]" lang={row.contentLanguage}>
-            {line}
-          </span>
-        ))}
       </>
     ) : (
       value
@@ -107,6 +102,7 @@ export function TableRows({
   selection,
   columns,
   sort,
+  stickyName,
   onSort,
   onToggleMatching,
   onToggle,
@@ -197,6 +193,7 @@ export function TableRows({
           tabIndex={0}
           aria-label={t("deckTable.title")}
           role="region"
+          data-sticky-name={stickyName || undefined}
         >
           <table>
             <caption className="sr-only">{t("deckTable.title")}</caption>

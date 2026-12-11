@@ -127,6 +127,8 @@ Choose **Use deck order** to reset display sorting and keep the filters.
 Under **Filters**, **Apply table sort to deck** reorders matching spells across every page.
 Other spells keep their positions. Use **Full table** in the compact layout, **Columns** to choose
 fields, or **Print table** to print matching rows. Column choices apply to Full table and Print table.
+Enable **Fix first column** under **Filters** to keep the spell name visible while the table scrolls
+sideways.
 Select all covers every matching page. **Remove selected** includes entries outside the
 current filters. The confirmation gives the removal count and scope.
 

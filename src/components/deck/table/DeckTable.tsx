@@ -340,6 +340,18 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
               classes={classes}
               onPatch={patchFilters}
             >
+              <div className="deck-table-tool-row px-3 pb-1">
+                <Checkbox
+                  label={t("deckTable.stickyName")}
+                  checked={preferences.stickyName}
+                  onChange={(event) =>
+                    setPreferences((previous) => ({
+                      ...previous,
+                      stickyName: event.target.checked,
+                    }))
+                  }
+                />
+              </div>
               <div className="deck-table-tool-row px-3 pb-3">
                 <Button
                   type="button"
@@ -481,6 +493,7 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
               rows={pageRows}
               columns={preferences.columns}
               sort={preferences.sort}
+              stickyName={preferences.stickyName}
               selection={selection}
               matchingCount={matching.length}
               matchingSelected={matchingSelected}
