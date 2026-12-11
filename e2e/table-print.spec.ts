@@ -1,3 +1,4 @@
+import { openTableFilters } from "./workspace-controls";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const a4 = [210, 297].map((mm) => (mm * 72) / 25.4);
@@ -147,11 +148,20 @@ test("short headings free width and the legend fits under the table across paper
   await expect(concentration).toBeVisible();
   const fullConcentration = (await concentration.boundingBox())!.width;
   const fullSpellName = (await spellName.boundingBox())!.width;
-  await dialog.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
+  await expect(sheets.locator(".table-print-legend")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await openTableFilters(page);
+  await page.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
+  await expect(page.getByRole("checkbox", { name: "Use abbreviations" })).not.toBeChecked();
+  const table = page.getByRole("table", { name: "Active deck table" });
+  await expect(table.getByRole("columnheader", { name: "Spell name" })).toHaveText("Spell");
+  await expect(table.getByRole("columnheader", { name: "Components" })).toHaveText("Comp.");
+  await page.getByRole("button", { name: "Print table" }).click();
   await expect(concentration).toHaveText("Conc.");
+  await expect(spellName).toHaveText("Spell");
+  await expect(sheets.getByRole("columnheader", { name: "Components" })).toHaveText("Comp.");
   expect((await concentration.boundingBox())!.width).toBeLessThan(fullConcentration);
   expect((await spellName.boundingBox())!.width).toBeGreaterThan(fullSpellName);
-  await dialog.getByRole("checkbox", { name: "Include abbreviation legend" }).check();
   const legend = sheets.locator("table + .table-print-legend");
   for (const [paper, size] of [
     ["letter", letter],
@@ -161,8 +171,17 @@ test("short headings free width and the legend fits under the table across paper
       await dialog.getByLabel("Paper size").selectOption(paper);
       await dialog.getByLabel("Orientation").selectOption(orientation);
       await expect(sheets).toHaveCount(1);
-      await expect(legend.getByRole("term")).toHaveText(["CT", "rng.", "dur.", "Conc."]);
+      await expect(legend.getByRole("term")).toHaveText([
+        "Spell",
+        "Comp.",
+        "CT",
+        "rng.",
+        "dur.",
+        "Conc.",
+      ]);
       await expect(legend.getByRole("definition")).toHaveText([
+        "Spell name",
+        "Components",
         "Casting time",
         "Range",
         "Duration",
@@ -189,21 +208,25 @@ test("prints one legend-only sheet when an intact final row fills the table page
   await columns.getByRole("checkbox", { name: "Components" }).uncheck();
   await columns.getByRole("checkbox", { name: "Description" }).check();
   await page.keyboard.press("Escape");
+  await openTableFilters(page);
+  await page.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
 
   await page.getByRole("button", { name: "Print table" }).click();
   const dialog = page.getByRole("dialog", { name: "Table print preview" });
   await dialog.getByLabel("Paper size").selectOption("A4");
   await dialog.getByLabel("Orientation").selectOption("portrait");
-  await dialog.getByRole("checkbox", { name: "Abbreviate column headers" }).check();
   const sheets = dialog.locator(".table-print-sheet");
-  await expect(sheets).toHaveCount(1);
-  const description = sheets.first().locator('tbody [data-column="description"]');
-  expect(await description.textContent()).toBe(paragraphs.join("\n\n"));
-  await dialog.getByRole("checkbox", { name: "Include abbreviation legend" }).check();
   await expect(sheets).toHaveCount(2);
+  const description = sheets.first().locator('tbody [data-column="description"]');
   expect(await description.textContent()).toBe(paragraphs.join("\n\n"));
   await expect(sheets.first().getByRole("rowheader")).toHaveText("Long table test spell");
   await expect(sheets.last().getByRole("table")).toHaveCount(0);
-  await expect(sheets.last().getByRole("term")).toHaveText(["CT", "rng.", "dur.", "Conc."]);
+  await expect(sheets.last().getByRole("term")).toHaveText([
+    "Spell",
+    "CT",
+    "rng.",
+    "dur.",
+    "Conc.",
+  ]);
   await expectPrintedPages(page, dialog, a4);
 });

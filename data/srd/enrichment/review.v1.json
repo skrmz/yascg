@@ -467,10 +467,6 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "Per target: 1,000+ GP jacinth and 100+ GP silver bar, both consumed.",
-          "de": "Je Ziel: Hyazinth für 1.000+ GM und Silberbarren für 100+ GM. Beides wird verbraucht."
-        },
         "effect": {
           "en": "Projects you and up to eight willing creatures into the Astral Plane while your bodies remain behind.",
           "de": "Projiziert dich und bis zu acht willige Kreaturen auf die Astralebene. Eure Körper bleiben zurück."
@@ -1092,10 +1088,6 @@
             }
           }
         ],
-        "restriction": {
-          "en": "Diamond is retained.",
-          "de": "Der Diamant wird nicht verbraucht."
-        },
         "material": {
           "cost": 50,
           "minimum": true,
@@ -1103,6 +1095,10 @@
           "item": {
             "en": "Diamond",
             "de": "Diamant"
+          },
+          "detail": {
+            "en": "The diamond is not consumed.",
+            "de": "Der Diamant wird nicht verbraucht."
           }
         }
       },
@@ -1175,13 +1171,15 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "1,000+ GP diamond consumed. Requires a reusable vessel worth 2,000+ GP.",
-          "de": "Diamant für 1.000+ GM wird verbraucht. Benötigt ein wiederverwendbares Gefäß für 2.000+ GM."
-        },
         "effect": {
           "en": "Grows a duplicate that can receive the original's soul when the original dies, once mature.",
           "de": "Züchtet einen Doppelgänger, der nach dem Heranreifen beim Tod des Originals dessen Seele aufnehmen kann."
+        },
+        "material": {
+          "detail": {
+            "en": "The vessel is reusable.",
+            "de": "Das Gefäß ist wiederverwendbar."
+          }
         }
       },
       "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
@@ -1854,8 +1852,8 @@
         "attack": false,
         "save": false,
         "restriction": {
-          "en": "One onyx per corpse. Cast only at night.",
-          "de": "Ein Onyx pro Leiche. Nur nachts wirkbar."
+          "en": "Cast only at night.",
+          "de": "Nur nachts wirkbar."
         },
         "material": {
           "cost": 150,
@@ -3300,14 +3298,14 @@
             }
           }
         ],
-        "restriction": {
-          "en": "The ruby dust is consumed only on the last casting when making the ward permanent.",
-          "de": "Der Rubinstaub wird nur beim letzten Wirken verbraucht, wenn der Schutz dauerhaft wird."
-        },
         "material": {
           "cost": 1000,
           "minimum": true,
-          "consumed": false
+          "consumed": false,
+          "detail": {
+            "en": "The ruby dust is consumed only on the last casting when making the ward permanent.",
+            "de": "Der Rubinstaub wird nur beim letzten Wirken verbraucht, wenn der Schutz dauerhaft wird."
+          }
         }
       },
       "reason": "Effect, damage or healing amounts, and any scaling were checked against this spell’s description. The official component line establishes the cost and whether the spell consumes the material. The spell’s component line or rules text establishes the stated restriction or target scaling."
@@ -3880,8 +3878,8 @@
         "attack": false,
         "save": false,
         "effect": {
-          "en": "Restore 70 HP and end Blindness, Deafness, and Poisoning.",
-          "de": "Heile 70 TP und beende Blindheit, Taubheit und Vergiftung."
+          "en": "Ends Blindness, Deafness, and Poisoning.",
+          "de": "Beendet Blindheit, Taubheit und Vergiftung."
         },
         "events": [
           {
@@ -4473,14 +4471,14 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "Crush the sapphire to try to retrieve the object.",
-          "de": "Zerdrücke den Saphir, um zu versuchen, den Gegenstand herbeizurufen."
-        },
         "material": {
           "cost": 1000,
           "minimum": true,
-          "consumed": false
+          "consumed": false,
+          "detail": {
+            "en": "Casting does not consume the sapphire.",
+            "de": "Beim Wirken wird der Saphir nicht verbraucht."
+          }
         },
         "effect": {
           "en": "Marks an object and links it to a sapphire you can crush to recall it, unless another creature holds or carries it.",
@@ -4576,10 +4574,6 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "250+ GP incense consumed. Requires four ivory strips worth 50+ GP each.",
-          "de": "Weihrauch für 250+ GM wird verbraucht. Benötigt vier Elfenbeinstreifen zu je 50+ GM."
-        },
         "effect": {
           "en": "Reveals significant lore about a famous person, place, or object.",
           "de": "Enthüllt bedeutende Überlieferungen über eine berühmte Person, einen Ort oder einen Gegenstand."
@@ -6433,13 +6427,15 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "5,000+ GP chest and 50+ GP replica, both retained.",
-          "de": "Truhe für 5.000+ GM und Modell für 50+ GM. Beides bleibt erhalten."
-        },
         "effect": {
           "en": "Hides a chest on the Ethereal Plane. The miniature replica lets you retrieve it.",
           "de": "Verbirgt eine Truhe auf der Ätherebene. Mit dem Miniaturnachbau kannst du sie zurückholen."
+        },
+        "material": {
+          "detail": {
+            "en": "The chest and replica are not consumed.",
+            "de": "Truhe und Modell werden nicht verbraucht."
+          }
         }
       },
       "reason": "The spell’s component line or rules text establishes the stated restriction or target scaling. Effect summary reviewed against the cited spell description."
@@ -7537,7 +7533,11 @@
         "material": {
           "cost": 25000,
           "minimum": true,
-          "consumed": true
+          "consumed": true,
+          "detail": {
+            "en": "The listed cost is a minimum.",
+            "de": "Der angegebene Wert ist ein Mindestwert."
+          }
         },
         "effect": {
           "en": "Revives an eligible creature dead for up to 200 years at full HP, creating a body if needed.",
@@ -7952,10 +7952,6 @@
       "mechanics": {
         "attack": false,
         "save": false,
-        "restriction": {
-          "en": "Two 50+ GP platinum rings, worn by caster and target.",
-          "de": "Zwei Platinringe zu je 50+ GM, getragen von Zauberndem und Ziel."
-        },
         "effect": {
           "en": "Grants +1 AC and saves and resistance to all damage while near you. You take the same damage as the target.",
           "de": "Gewährt in deiner Nähe +1 auf RK und Rettungswürfe sowie Resistenz gegen jeden Schaden. Du erleidest denselben Schaden wie das Ziel."

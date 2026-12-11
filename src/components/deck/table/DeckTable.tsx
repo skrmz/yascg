@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogTrigger } from "@/ui/Dialog.tsx";
 import { Input, NativeSelect } from "@/ui/Field.tsx";
 import { TableFilters, summarizeFilters } from "./TableFilters.tsx";
 import { TableRows } from "./TableRows.tsx";
+import { resolveTableHeadings } from "./headings.ts";
 import {
   DATA_COLUMNS,
   OPTIONAL_COLUMNS,
@@ -53,7 +54,8 @@ interface DeckTableProps {
 
 export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProps) {
   const showDetails = useContext(ShowDetailsContext);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage;
   const {
     activeDeck,
     deckBusy,
@@ -259,10 +261,11 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
   const sortLabel = ({ column, direction }: TableSort) =>
     t(`deckTable.${direction}`, { column: t(`deckTable.column.${column}`) });
   const currentSort = preferences.sort ? sortLabel(preferences.sort) : t("deckTable.deckOrder");
-  const printColumns = useMemo(
-    () => preferences.columns.map((id) => ({ id, label: t(`deckTable.column.${id}`) })),
-    [preferences.columns, t],
-  );
+  const { columns, abbreviateHeaders } = preferences;
+  const headings = useMemo(() => {
+    const labels = columns.map((id) => ({ id, label: t(`deckTable.column.${id}`) }));
+    return abbreviateHeaders ? resolveTableHeadings(labels, locale) : labels;
+  }, [columns, abbreviateHeaders, locale, t]);
   const printRows = useCallback(
     () =>
       matching.map((row) => ({
@@ -364,6 +367,16 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
                     }))
                   }
                 />
+                <Checkbox
+                  label={t("deckTable.abbreviateHeaders")}
+                  checked={abbreviateHeaders}
+                  onChange={(event) =>
+                    setPreferences((previous) => ({
+                      ...previous,
+                      abbreviateHeaders: event.target.checked,
+                    }))
+                  }
+                />
               </div>
               <div className="deck-table-tool-row px-3 pb-3">
                 <Button
@@ -433,7 +446,7 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
               </Dialog>
               {active ? (
                 <TablePrintDialog
-                  columns={printColumns}
+                  columns={headings}
                   rows={printRows}
                   rowCount={matching.length}
                   filters={filterSummary}
@@ -504,7 +517,7 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
           <>
             <TableRows
               rows={pageRows}
-              columns={preferences.columns}
+              headings={headings}
               sort={preferences.sort}
               stickyName={preferences.stickyName}
               abbreviateValues={preferences.abbreviateValues}

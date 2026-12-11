@@ -1,11 +1,8 @@
 import type { PaperSize } from "@/print/PrintSheet.tsx";
+import type { TableHeading } from "@/components/deck/table/headings.ts";
 import "@/print/table-print.css";
 
-export interface TablePrintColumn {
-  id: string;
-  label: string;
-  short?: string;
-}
+export type TablePrintColumn = TableHeading;
 
 export interface TablePrintAbbreviation {
   label: string;

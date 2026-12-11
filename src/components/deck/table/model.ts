@@ -63,6 +63,7 @@ export interface TablePreferences {
   columns: DataColumn[];
   fullTable: boolean;
   stickyName: boolean;
+  abbreviateHeaders: boolean;
   abbreviateValues: boolean;
   pageSize: (typeof PAGE_SIZES)[number];
 }
@@ -82,6 +83,7 @@ export const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
   columns: ["name", "level", "components", "castingTime", "range", "duration", "concentration"],
   fullTable: false,
   stickyName: false,
+  abbreviateHeaders: false,
   abbreviateValues: false,
   pageSize: 10,
 };
@@ -143,6 +145,7 @@ export function readTablePreferences(): TablePreferences {
       columns,
       fullTable: raw.fullTable === true,
       stickyName: raw.stickyName === true,
+      abbreviateHeaders: raw.abbreviateHeaders === true,
       abbreviateValues: raw.abbreviateValues === true,
       pageSize: PAGE_SIZES.find((size) => size === raw.pageSize) ?? 10,
     };

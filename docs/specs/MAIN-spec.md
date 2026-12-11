@@ -728,6 +728,12 @@ migration keep the token absent and block Save until the user uses Open or Save 
   known saving throw abilities use full labels. Existing rules notation and stored
   custom text keep their meaning. Filters, sorts, card output, and details use
   their own existing formatting. The browser remembers the setting with table preferences.
+- **Abbreviate column headers** in the same **Filters** disclosure is off by default and
+  persists independently of **Use abbreviations**. It applies to full table headings,
+  compact field labels, and table print. Full labels remain available to assistive technology.
+  Headings use shorter forms from the current language catalog when the full label matches
+  a single entry after case folding and Unicode normalization. Attack / Save combines
+  the catalog abbreviations for Attack and Saving throw.
 - Search matches the displayed spell name after case and whitespace normalization. School
   and Classes allow multiple choices, Concentration and Ritual offer Any/Yes/No, and Casting
   time uses normalized values from the active deck. Filter groups combine with AND and
@@ -1082,8 +1088,8 @@ must print.
   the filters, sort, row count, columns, paper, orientation and page boundaries. It uses
   all matching rows across screen pages in table order and all enabled data columns in
   display order. Selection and interactive columns are excluded. Preview and print follow
-  **Use abbreviations** for table values and preserve detailed effects, descriptions,
-  localized labels, and fallback status.
+  the deck table's **Use abbreviations** and **Abbreviate column headers** settings and
+  preserve detailed effects, descriptions, localized labels, and fallback status.
 - Table pages use the chosen Letter or A4 paper and portrait or landscape orientation.
   Displayed headings and values size compact columns, leaving more width for spell names
   and descriptions. Spell names are bold, with a strong header rule and fine rules between
@@ -1095,15 +1101,10 @@ must print.
   those constraints, preview blocks printing and offers adjustments to paper, orientation
   or columns. An info button reveals browser printing instructions. Browser and printer
   settings can still override the application's geometry.
-- **Abbreviate column headers** and **Include abbreviation legend** start unchecked.
-  The dialog keeps both settings when it closes or opens the column settings.
-  A heading uses a shorter form only when its full label matches a single entry in the
-  catalog for the current language. Matching ignores letter case and normalizes Unicode.
-  Preview headers remain accessible by their full labels. The dialog summary lists
-  both forms.
-- The legend is available when at least one selected heading is shortened.
-  Turning off heading abbreviations clears the legend setting.
-  The legend lists only the printed abbreviations in column order. The measured layout
+- Preview headers remain accessible by their full labels. The dialog summary lists both forms
+  for shortened headings.
+- The legend appears automatically when at least one printed heading is shortened.
+  It lists the printed abbreviations in column order. The measured layout
   places it below the final table when it fits or on one additional sheet. Preview and
   print use the same pagination and legend placement.
 - Table output is read-only. **Print cards** continues to use the deck's entry order and

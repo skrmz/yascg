@@ -468,8 +468,9 @@ settings are in the [README](../README.md#printing). Implementation details:
   and `window.print()`; `src/fonts.css` self-hosts all UI and card families as WOFF2 assets.
 - `src/print/PrintSheet.tsx` builds the 3x3 sheets and `src/print/print.css` owns the physical
   `@page`, grid, Classic, and Compact card CSS. Tooltip and dialog portals are excluded in print.
-- The independent table print preview lays out all matching rows at the chosen paper size.
-  Its paper geometry and page boundaries also drive print output. See the
+- `DeckTable` resolves localized headings once for the on-screen table and `TablePrintDialog`.
+  The dialog derives the legend from those headings and measures all matching rows at the
+  chosen paper size. Its paper geometry and page boundaries also drive print output. See the
   [table printing requirements](specs/MAIN-spec.md#table-printing).
   `src/print/document-title.ts` derives the print-to-PDF document title from the active deck name
   with a dated fallback, and `PrintDialog` restores the application title after `afterprint`.

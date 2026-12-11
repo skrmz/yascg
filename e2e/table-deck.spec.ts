@@ -169,7 +169,9 @@ test("reviewed spell columns and keyboard details work in German offline", async
   await page.setViewportSize({ width: 1440, height: 900 });
   await openTableFilters(page);
   const abbreviations = page.getByRole("checkbox", { name: "Abkürzungen verwenden" });
+  const headings = page.getByRole("checkbox", { name: "Spaltenüberschriften abkürzen" });
   await expect(abbreviations).not.toBeChecked();
+  await expect(headings).not.toBeChecked();
   await abbreviations.check();
   await expect(orb.locator('td[data-column="castingTime"] [aria-hidden="true"]')).toHaveText("A");
   await expect(orb.locator('td[data-column="effect"] [aria-hidden="true"]')).toContainText(
@@ -183,6 +185,47 @@ test("reviewed spell columns and keyboard details work in German offline", async
       .first(),
   ).toBeVisible();
   await expect(germanPreview).toContainText("3d8 SCH");
+  await expect(germanPrint.getByRole("columnheader", { name: "Zaubername" })).toHaveText(
+    "Zaubername",
+  );
+  await expect(germanPreview.locator(".table-print-legend")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await headings.check();
+  await expect(abbreviations).toBeChecked();
+  await abbreviations.uncheck();
+  await expect(orb).toContainText("Fernkampf-Zauberangriff");
+  const shortened = [
+    ["Zaubername", "Zauber"],
+    ["Komponenten", "Komp."],
+    ["Angriff / Rettungswurf", "Ang. / RW"],
+  ] as const;
+  for (const [label, short] of shortened) {
+    await expect(table.getByRole("columnheader", { name: label, exact: true })).toHaveText(short);
+  }
+  await page.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
+  for (const [label, short] of shortened) {
+    await expect(germanPrint.getByRole("columnheader", { name: label, exact: true })).toHaveText(
+      short,
+    );
+  }
+  await expect(germanPreview).toContainText("Fernkampf-Zauberangriff");
+  await expect(germanPreview.getByRole("term")).toHaveText([
+    "Zauber",
+    "Komp.",
+    "ZA",
+    "RWt",
+    "Ang. / RW",
+  ]);
+  await germanPrint.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
+  await expect(germanOutput.locator(".table-print-sheet")).toHaveText(
+    (await germanPreview.locator(".table-print-sheet").textContent()) ?? "",
+  );
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await openTableFilters(page);
+  await expect(headings).toBeChecked();
+  await expect(abbreviations).not.toBeChecked();
   expect(upstreamRequests).toEqual([]);
 });
 

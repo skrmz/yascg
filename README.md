@@ -64,7 +64,8 @@ the original spell. Decks contain at most one entry per spell.
 Open **Table**, then choose **Columns** to show Attack / Save and Effect.
 Use **Read full spell** to see secondary effects and conditions. Effect is blank when
 no reviewed summary is available. Table print uses the selected columns and includes the conditions.
-In **Filters**, **Use abbreviations** shortens supported table values on screen and in print.
+In **Filters**, **Use abbreviations** shortens supported table values, and **Abbreviate column
+headers** shortens supported headings. Both settings apply on screen and in print.
 
 On narrow screens the library is list-first: search and **Filters** share one row, filters open
 in a bottom sheet with removable chips for active filters, and **Append all**, **Replace deck**,
@@ -207,10 +208,9 @@ should be investigated rather than "fixed" with CSS scaling.
 
 From **Table**, use **Print table** to preview a table of every matching entry in the
 current sort order. The output uses your enabled data columns and prints their full
-contents. Choose Letter or A4 in the preview. Choose portrait or landscape. Select
-**Abbreviate column headers** to give the table more space. If the preview shows shortened
-headings, select **Include abbreviation legend** to print their full names. The legend
-appears below the final table or on its own sheet.
+contents. Choose Letter or A4 and portrait or landscape in the preview. When you enable
+**Abbreviate column headers** in the deck table, preview and print include a legend for
+the shortened headings below the final table or on its own sheet.
 If the selected columns cannot fit, change the paper, orientation, or columns. Use the
 info button for printing instructions. In the browser print dialog, match the paper
 and orientation in the preview. Use 100% scale. Turn off browser headers and footers.

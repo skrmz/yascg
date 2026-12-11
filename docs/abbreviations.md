@@ -42,6 +42,9 @@ The following exclusions are policy, not algorithm. Removing an entry from this 
 - English exclusions: `turn`, `speed`, `presumably`, `possibly`, `in part`.
 - German exclusions: `Zug`, `vermutlich`, `oder`, `Durchmesser`, `Würfel`.
 
+The deck table uses the catalog entries for Attack, Spell name, and Components as headings.
+These entries are excluded from manual prose replacement in both languages.
+
 English and German still differ deliberately: `Bewegungsrate` remains eligible in German, while the English `speed` is excluded; German `eventuell` and `zum Teil` are eligible while the English `possibly` and `in part` are excluded. `action`, `reaction`, `round`, `damage`, `advantage`, `disadvantage`, `target`, `object`/`objects`, `minimum`, `maximum`, `example`, `compare`, `between`, `including`, `condition`, `against`, `obviously`/`obvious`, `point`, `physical`, `following`, `option`, `illusory`, `at least`, `strength check`, the ability saving throws, and the written numbers (and their German equivalents) are eligible as approved standalone terms; longer phrases such as `bonus action`, `for example`, `damage resistance`, and `Schadensresistenz` still win.
 
 Manual matching transforms only visible prose. Fenced and inline code, HTML comments/tags and attributes, autolinks, bare URLs and email addresses, reference definitions, images, link destinations/titles/reference identifiers, backslash escapes, and structural Markdown delimiters are protected and copied byte-for-byte. Bold and italic text, headings, blockquotes, list items, table cells, and inline/full-reference link labels remain transformable. Source formatting is never serialized or regenerated.
@@ -74,17 +77,20 @@ Manual matching transforms only visible prose. Fenced and inline code, HTML comm
 - advantage = adv. (Vorteil = VT)
 - disadvantage = disadv. (Nachteil = NT)
 - attack roll = ATK (Angriffswurf = AW)
+- attack = Atk. (Angriff = Ang.)
 - damage = dmg (Schaden = SCH)
 - damage resistance = RES (Schadensresistenz = RES)
 - damage immunity = IMM (Schadensimmunität = IMM)
 - vulnerability = VUL (Schadensanfälligkeit = ANF)
 - — (Zauber = Z.)
+- Spell name = Spell (Zaubername = Zauber)
 - spell attack = SATK (Zauberangriff = ZAng.)
 - spell save DC = SSDC (SG für Zauberrettungswürfe = Z-SG)
 - spell slot = slot (Zauberplatz = ZP)
 - cantrip = CTP (Zaubertrick = ZT)
 - ritual = RIT (Ritual = RIT)
 - concentration = Conc. (Konzentration = Konz.)
+- Components = Comp. (Komponenten = Komp.)
 - verbal component = V (Verbalkomponente = V)
 - somatic component = S (Gestenkomponente = G)
 - material component = M (Materialkomponente = M)

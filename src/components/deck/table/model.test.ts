@@ -384,11 +384,13 @@ describe("active deck table UI state", () => {
       pageSize: 25,
       fullTable: true,
       stickyName: true,
+      abbreviateHeaders: false,
       abbreviateValues: false,
     });
     writeTablePreferences(
       resetTableFilters({
         ...preferences,
+        abbreviateHeaders: true,
         abbreviateValues: true,
         sort: { column: "name", direction: "ascending" },
       }),
@@ -396,6 +398,7 @@ describe("active deck table UI state", () => {
     expect(readTablePreferences()).toEqual({
       ...preferences,
       filters: all,
+      abbreviateHeaders: true,
       abbreviateValues: true,
     });
   });

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { componentLabelKey, levelLabelKey } from "@/locales/labels.ts";
 import { Button } from "@/ui/Button.tsx";
 import { Checkbox } from "@/ui/Checkbox.tsx";
+import type { TableHeading } from "./headings.ts";
 import { isSummaryColumn } from "./mechanics.ts";
 import {
   activeComponents,
@@ -21,7 +22,7 @@ interface TableRowsProps {
   matchingCount: number;
   matchingSelected: number;
   selection: ReadonlySet<string>;
-  columns: DataColumn[];
+  headings: readonly TableHeading<DataColumn>[];
   sort: TableSort | null;
   stickyName: boolean;
   abbreviateValues: boolean;
@@ -173,7 +174,7 @@ export function TableRows({
   matchingCount,
   matchingSelected,
   selection,
-  columns,
+  headings,
   sort,
   stickyName,
   abbreviateValues,
@@ -239,9 +240,8 @@ export function TableRows({
       </Button>
     </div>
   );
-  const header = (column: DataColumn): ReactNode => {
-    const label = t(`deckTable.column.${column}`);
-    if (!canSort(column)) return label;
+  const header = ({ id: column, label, short }: TableHeading<DataColumn>): ReactNode => {
+    if (!canSort(column)) return short ?? label;
     const direction = sort?.column === column ? sort.direction : undefined;
     const Icon =
       direction === "ascending" ? ArrowUp : direction === "descending" ? ArrowDown : ArrowUpDown;
@@ -251,9 +251,10 @@ export function TableRows({
         variant="ghost"
         size="sm"
         className="deck-table-sort-heading"
+        aria-label={short ? label : undefined}
         onClick={() => onSort(column)}
       >
-        {label}
+        {short ?? label}
         <Icon size={13} aria-hidden="true" />
       </Button>
     );
@@ -276,14 +277,16 @@ export function TableRows({
                 <th scope="col" className="deck-table-check">
                   {selectMatching(false)}
                 </th>
-                {columns.map((column) => (
+                {headings.map((heading) => (
                   <th
                     scope="col"
-                    key={column}
-                    data-column={column}
-                    aria-sort={sort?.column === column ? sort.direction : undefined}
+                    key={heading.id}
+                    data-column={heading.id}
+                    aria-label={heading.short ? heading.label : undefined}
+                    title={heading.short ? heading.label : undefined}
+                    aria-sort={sort?.column === heading.id ? sort.direction : undefined}
                   >
-                    {header(column)}
+                    {header(heading)}
                   </th>
                 ))}
                 <th scope="col">{t("deckTable.column.actions")}</th>
@@ -296,9 +299,9 @@ export function TableRows({
                   <th scope="row" data-column="name">
                     <RowName row={row} />
                   </th>
-                  {columns
-                    .filter((column) => column !== "name")
-                    .map((column) => (
+                  {headings
+                    .filter(({ id }) => id !== "name")
+                    .map(({ id: column }) => (
                       <td key={column} data-column={column}>
                         <RowCell row={row} column={column} abbreviated={abbreviateValues} />
                       </td>
@@ -332,14 +335,19 @@ export function TableRows({
                   </p>
                 ) : null}
                 <dl className="deck-table-compact-fields">
-                  {columns
+                  {headings
                     .filter(
-                      (column) =>
+                      ({ id: column }) =>
                         column === "castingTime" || column === "range" || isSummaryColumn(column),
                     )
-                    .map((column) => (
+                    .map(({ id: column, label, short }) => (
                       <div key={column}>
-                        <dt>{t(`deckTable.column.${column}`)}</dt>
+                        <dt
+                          aria-label={short ? label : undefined}
+                          title={short ? label : undefined}
+                        >
+                          {short ?? label}
+                        </dt>
                         <dd>
                           <RowCell row={row} column={column} abbreviated={abbreviateValues} />
                         </dd>

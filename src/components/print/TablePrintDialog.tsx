@@ -5,7 +5,6 @@ import { Info, Printer } from "lucide-react";
 import type { PaperSize } from "@/print/PrintSheet.tsx";
 import { TablePrintPages } from "@/print/TablePrintPages.tsx";
 import { printDocumentTitle } from "@/print/document-title.ts";
-import { resolveTablePrintHeadings } from "@/print/table-print-headings.ts";
 import {
   measureTablePrint,
   type TablePrintAbbreviation,
@@ -15,7 +14,6 @@ import {
   type TablePrintRow,
 } from "@/print/table-print-layout.ts";
 import { Button } from "@/ui/Button.tsx";
-import { Checkbox } from "@/ui/Checkbox.tsx";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/Collapsible.tsx";
 import { Dialog, DialogContent, DialogTrigger } from "@/ui/Dialog.tsx";
 import { NativeSelect } from "@/ui/Field.tsx";
@@ -62,8 +60,6 @@ export function TablePrintDialog({
   const locale = i18n.resolvedLanguage;
   const [paperOverride, setPaper] = useState<PaperSize>();
   const [orientationOverride, setOrientation] = useState<TablePrintOrientation>();
-  const [abbreviateHeaders, setAbbreviateHeaders] = useState(false);
-  const [includeLegend, setIncludeLegend] = useState(false);
   const [measured, setMeasured] = useState<{
     input: TablePrintInput;
     layout: TablePrintLayout | null;
@@ -74,23 +70,14 @@ export function TablePrintDialog({
   const paper = paperOverride ?? (locale === "de" ? "A4" : "letter");
   const orientation = orientationOverride ?? (columns.length > 6 ? "landscape" : "portrait");
   const continued = t("tablePrint.continued");
-  const printColumns = useMemo(
-    () => (abbreviateHeaders ? resolveTablePrintHeadings(columns, locale) : columns),
-    [abbreviateHeaders, columns, locale],
-  );
-  const abbreviations = useMemo(
-    () => printColumns.flatMap(({ label, short }) => (short ? [{ label, short }] : [])),
-    [printColumns],
-  );
-  const legendAvailable = abbreviateHeaders && abbreviations.length > 0;
   const legend = useMemo(
-    () => (includeLegend && legendAvailable ? abbreviations : []),
-    [includeLegend, legendAvailable, abbreviations],
+    () => columns.flatMap(({ label, short }) => (short ? [{ label, short }] : [])),
+    [columns],
   );
   const legendLabel = t("tablePrint.legend");
   const input = measured?.input;
   const measuredCurrent =
-    input?.columns === printColumns &&
+    input?.columns === columns &&
     input.rows === rows &&
     input.paper === paper &&
     input.orientation === orientation &&
@@ -103,12 +90,12 @@ export function TablePrintDialog({
     if (!open || !rowCount) return;
     const frame = window.requestAnimationFrame(() => {
       setMeasured({
-        input: { columns: printColumns, rows, paper, orientation, continued, legend },
-        layout: measureTablePrint(printColumns, rows(), paper, orientation, continued, legend),
+        input: { columns, rows, paper, orientation, continued, legend },
+        layout: measureTablePrint(columns, rows(), paper, orientation, continued, legend),
       });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [open, printColumns, rows, rowCount, paper, orientation, continued, legend]);
+  }, [open, columns, rows, rowCount, paper, orientation, continued, legend]);
 
   useEffect(() => {
     if (!job) return;
@@ -168,7 +155,7 @@ export function TablePrintDialog({
                   if (!layout) return;
                   setJob({
                     layout,
-                    columns: printColumns,
+                    columns,
                     paper,
                     orientation,
                     title: printDocumentTitle(deckName),
@@ -234,24 +221,6 @@ export function TablePrintDialog({
               </CollapsibleContent>
             </Collapsible>
 
-            <div className="flex flex-wrap gap-x-4 gap-y-2">
-              <Checkbox
-                label={t("tablePrint.abbreviateHeaders")}
-                checked={abbreviateHeaders}
-                onChange={(event) => {
-                  const checked = event.target.checked;
-                  setAbbreviateHeaders(checked);
-                  if (!checked) setIncludeLegend(false);
-                }}
-              />
-              <Checkbox
-                label={t("tablePrint.includeLegend")}
-                disabled={!legendAvailable}
-                checked={legendAvailable && includeLegend}
-                onChange={(event) => setIncludeLegend(event.target.checked)}
-              />
-            </div>
-
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 break-words text-sm">
               <dt className="font-semibold">{t("tablePrint.filters")}</dt>
               <dd className="min-w-0">
@@ -263,7 +232,7 @@ export function TablePrintDialog({
               <dd>{rowCount.toLocaleString(locale)}</dd>
               <dt className="font-semibold">{t("tablePrint.columns")}</dt>
               <dd className="min-w-0">
-                {printColumns
+                {columns
                   .map(({ label, short }) => (short ? `${label} (${short})` : label))
                   .join(", ")}
               </dd>
@@ -286,7 +255,7 @@ export function TablePrintDialog({
               >
                 <TablePrintPages
                   {...{ layout, paper, orientation, pageLabel, legendLabel }}
-                  columns={printColumns}
+                  columns={columns}
                 />
               </div>
             )}

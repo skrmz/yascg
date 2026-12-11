@@ -110,7 +110,7 @@ it("disables printing for empty results and shows a localized warning when the l
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
-it("keeps heading and legend settings across closing, column changes and language changes", async () => {
+it("remeasures the preview and legend when the deck table supplies different headings", async () => {
   const user = userEvent.setup();
   vi.mocked(measureTablePrint).mockImplementation(
     (columns, _rows, _paper, _orientation, _continued, entries) => ({
@@ -121,9 +121,9 @@ it("keeps heading and legend settings across closing, column changes and languag
     }),
   );
   const enColumns = [
-    { id: "ritual", label: "Ritual" },
+    { id: "ritual", label: "Ritual", short: "RIT" },
     { id: "level", label: "Level" },
-    { id: "concentration", label: "Concentration" },
+    { id: "concentration", label: "Concentration", short: "Conc." },
   ];
   const props = {
     rows: () => testRows,
@@ -139,19 +139,12 @@ it("keeps heading and legend settings across closing, column changes and languag
   const dialog = () => within(screen.getByRole("dialog"));
   const previewName = /^(Print pages|Druckseiten)$/;
   const preview = () => within(dialog().getByRole("region", { name: previewName }));
-  const abbreviate = () => dialog().getByRole("checkbox", { name: "Abbreviate column headers" });
-  const include = () => dialog().getByRole("checkbox", { name: "Include abbreviation legend" });
   await open();
-  expect(abbreviate()).not.toBeChecked();
-  expect(include()).toBeDisabled();
-  expect(include()).not.toBeChecked();
-  await user.click(abbreviate());
-  expect(include()).toBeEnabled();
+  expect(dialog().queryByRole("checkbox")).not.toBeInTheDocument();
   expect(await dialog().findByRole("columnheader", { name: "Concentration" })).toHaveTextContent(
     "Conc.",
   );
   expect(dialog().getByText("Ritual (RIT), Level, Concentration (Conc.)")).toBeVisible();
-  await user.click(include());
   await waitFor(() => {
     expect(
       preview()
@@ -166,40 +159,31 @@ it("keeps heading and legend settings across closing, column changes and languag
   });
   await user.keyboard("{Escape}");
   await open();
-  expect(abbreviate()).toBeChecked();
-  expect(include()).toBeChecked();
+  expect(await dialog().findByText("Conc.", { selector: "dt" })).toBeVisible();
 
   await user.click(dialog().getByRole("button", { name: "Change visible columns" }));
   await waitFor(() => expect(props.onColumns).toHaveBeenCalledOnce());
   rerender(<TablePrintDialog {...props} columns={[enColumns[1]]} />);
   await open();
-  expect(abbreviate()).toBeChecked();
-  expect(include()).toBeDisabled();
-  expect(include()).not.toBeChecked();
   expect(
     within(await dialog().findByRole("region", { name: previewName })).queryByRole("term"),
   ).toBeNull();
 
   await act(async () => i18n.changeLanguage("de"));
-  rerender(
-    <TablePrintDialog
-      {...props}
-      columns={[
-        { id: "level", label: "Grad" },
-        { id: "concentration", label: "Konzentration" },
-      ]}
-    />,
-  );
-  const abbreviateDe = dialog().getByRole("checkbox", { name: "Spaltenüberschriften abkürzen" });
-  const includeDe = dialog().getByRole("checkbox", { name: "Abkürzungslegende drucken" });
-  expect(includeDe).toBeChecked();
+  const germanColumns = [
+    { id: "level", label: "Grad" },
+    { id: "concentration", label: "Konzentration", short: "Konz." },
+  ];
+  rerender(<TablePrintDialog {...props} columns={germanColumns} />);
   expect(await dialog().findByRole("columnheader", { name: "Konzentration" })).toHaveTextContent(
     "Konz.",
   );
   expect(preview().getByRole("definition")).toHaveTextContent("Konzentration");
-  await user.click(abbreviateDe);
-  expect(includeDe).toBeDisabled();
-  await user.click(abbreviateDe);
-  expect(includeDe).toBeEnabled();
-  expect(includeDe).not.toBeChecked();
+  rerender(
+    <TablePrintDialog {...props} columns={germanColumns.map(({ id, label }) => ({ id, label }))} />,
+  );
+  expect(await dialog().findByRole("columnheader", { name: "Konzentration" })).toHaveTextContent(
+    "Konzentration",
+  );
+  expect(preview().queryByRole("term")).not.toBeInTheDocument();
 });

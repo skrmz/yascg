@@ -85,7 +85,10 @@ export function componentAbbreviation(component: SpellComponentKey): SharedAbbre
   return COMPONENT_ABBREVIATION_IDS[component];
 }
 
+const TABLE_HEADER_ABBREVIATION_IDS = ["attack", "spellName", "components"] as const;
+
 const EXCLUDED_EN: ReadonlySet<AbbreviationId> = new Set([
+  ...TABLE_HEADER_ABBREVIATION_IDS,
   "turn",
   "speed",
   "presumably",
@@ -94,6 +97,7 @@ const EXCLUDED_EN: ReadonlySet<AbbreviationId> = new Set([
 ]);
 
 const EXCLUDED_DE: ReadonlySet<AbbreviationId> = new Set([
+  ...TABLE_HEADER_ABBREVIATION_IDS,
   "turn",
   "presumably",
   "or",
