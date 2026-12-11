@@ -90,9 +90,19 @@ export async function listCustomSpells(): Promise<Spell[]> {
 export async function putCustomSpell(
   spell: Spell,
   generation = INITIAL_COLLECTION_GENERATION,
+  expected?: Spell,
 ): Promise<Spell> {
   const validated = validateCustomSpell(spell);
   return writeCollection(generation, [db.customSpells], async (markChanged) => {
+    if (
+      expected &&
+      JSON.stringify(await db.customSpells.get(validated.id)) !== JSON.stringify(expected)
+    ) {
+      throw new AppError(
+        message("error.customSpellChanged"),
+        "The custom spell changed while it was being edited.",
+      );
+    }
     await db.customSpells.put(validated);
     markChanged();
     return validated;

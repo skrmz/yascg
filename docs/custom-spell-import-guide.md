@@ -63,6 +63,11 @@ The format is unversioned: there is no `version` field and no legacy or unknown-
 | `sourceLabel`  | string, max 500 chars                                | Replaces the default `Custom` badge text.                                                                                                                         |
 | `updatedAt`    | non-negative integer                                 | Optional timestamp in milliseconds; omitting it is fine.                                                                                                          |
 
+An optional `mechanics` object carries the localized snapshot saved by a spell copy. Use the
+[JSON Schema](../src/data/custom-spell-card-json-schema.json) for its structure. Import validates
+the snapshot's shape. If you edit rules in an external JSON editor, omit the snapshot when it
+no longer describes the spell. Older versions of the app may discard this field on import.
+
 ### Allowed values
 
 **Schools**

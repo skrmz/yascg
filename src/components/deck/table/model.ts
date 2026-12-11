@@ -1,12 +1,23 @@
 import type { TFunction } from "i18next";
 import { withComponentNotes } from "@/domain/component-notes.ts";
-import { classSummary, materialDetailText } from "@/cards/format.ts";
+import { classSummary } from "@/cards/format.ts";
 import { resolveContentLanguage } from "@/content-language.ts";
 import { CORE_CLASSES, SPELL_COMPONENT_KEYS, SPELL_SCHOOLS, type Spell } from "@/domain/spells.ts";
-import { componentKey, schoolKey, sourceKey, sourceLabelText } from "@/locales/labels.ts";
+import { classKey, componentKey, schoolKey, sourceKey, sourceLabelText } from "@/locales/labels.ts";
+import {
+  abbreviationShort,
+  classAbbreviation,
+  schoolAbbreviation,
+} from "@/locales/abbreviations.ts";
 import { parseSpellBody, type BlockNode, type InlineNode } from "@/markdown/parse.ts";
 import type { ResolvedDeckEntry } from "@/state/AppProvider.tsx";
-import { isSummaryColumn, summaryText, tableCastingTime, type SummaryColumn } from "./mechanics.ts";
+import {
+  isSummaryColumn,
+  reviewedMaterialText,
+  summaryText,
+  type SummaryColumn,
+} from "./mechanics.ts";
+import { abbreviateTableText } from "./abbreviations.ts";
 
 export const DATA_COLUMNS = [
   "name",
@@ -18,7 +29,6 @@ export const DATA_COLUMNS = [
   "range",
   "attackSave",
   "effect",
-  "notes",
   "duration",
   "concentration",
   "ritual",
@@ -53,6 +63,7 @@ export interface TablePreferences {
   columns: DataColumn[];
   fullTable: boolean;
   stickyName: boolean;
+  abbreviateValues: boolean;
   pageSize: (typeof PAGE_SIZES)[number];
 }
 
@@ -71,6 +82,7 @@ export const DEFAULT_TABLE_PREFERENCES: TablePreferences = {
   columns: ["name", "level", "components", "castingTime", "range", "duration", "concentration"],
   fullTable: false,
   stickyName: false,
+  abbreviateValues: false,
   pageSize: 10,
 };
 
@@ -131,6 +143,7 @@ export function readTablePreferences(): TablePreferences {
       columns,
       fullTable: raw.fullTable === true,
       stickyName: raw.stickyName === true,
+      abbreviateValues: raw.abbreviateValues === true,
       pageSize: PAGE_SIZES.find((size) => size === raw.pageSize) ?? 10,
     };
   } catch {
@@ -398,8 +411,14 @@ export function cellText(
   column: DataColumn,
   t: TFunction,
   detailed = false,
+  abbreviated = false,
 ): string {
-  if (isSummaryColumn(column)) return summaryText(row.spell, column, t, detailed);
+  if (isSummaryColumn(column)) {
+    const proseLanguage =
+      row.contentLanguage &&
+      (row.contentLanguage.toLowerCase().split("-")[0] === "de" ? "de" : "en");
+    return summaryText(row.spell, column, t, detailed, { abbreviated, proseLanguage });
+  }
   if (column === "description") {
     if (!row.spell) return "—";
     return (
@@ -414,20 +433,39 @@ export function cellText(
   }
   const value = row.values[column];
   if (value === null) return "—";
-  if (column === "castingTime" && typeof value === "string") return tableCastingTime(value);
+  if (abbreviated && row.spell && value !== "") {
+    if (column === "school") return abbreviationShort(schoolAbbreviation(row.spell.school), t);
+    if (column === "classes") {
+      return row.spell.classes
+        .map((name) => {
+          const id = classAbbreviation(name);
+          const key = classKey(name);
+          return id ? abbreviationShort(id, t) : key ? t(key) : name;
+        })
+        .join(", ");
+    }
+    if (typeof value === "string" && (column === "castingTime" || column === "range")) {
+      return abbreviateTableText(column, value, row.contentLanguage);
+    }
+  }
   if (typeof value === "boolean") return t(value ? "common.yes" : "common.no");
   return value === "" ? t("deckTable.none") : String(value);
 }
 
-export function printableCells(row: TableRow, columns: DataColumn[], t: TFunction) {
+export function printableCells(
+  row: TableRow,
+  columns: DataColumn[],
+  t: TFunction,
+  abbreviated = false,
+) {
   return Object.fromEntries(
     columns.map((column) => {
-      const text = cellText(row, column, t, true);
+      const text = cellText(row, column, t, true, abbreviated);
       const detail =
         column === "name"
           ? rowNote(row, t)
           : column === "components" && row.spell
-            ? materialDetailText(row.spell, t)
+            ? reviewedMaterialText(row.spell, t)
             : null;
       return [column, detail ? `${text}\n${detail}` : text];
     }),

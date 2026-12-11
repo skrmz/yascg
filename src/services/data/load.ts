@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Spell } from "@/domain/spells";
-import { cachedBundledSrdSpellSchema } from "@/domain/srd-mechanics.ts";
+import { cachedBundledSrdSpellSchema } from "@/domain/spells.ts";
 import {
   isCanonicalSrdSpellId,
   shortDescriptionSchema,

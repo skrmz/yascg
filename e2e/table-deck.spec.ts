@@ -69,10 +69,11 @@ test("reviewed spell columns and keyboard details work in German offline", async
   await page.getByRole("button", { name: "Table", exact: true }).click();
   await page.getByRole("button", { name: "Columns", exact: true }).click();
   const columns = page.getByRole("dialog", { name: "Columns", exact: true });
-  for (const label of ["Level", "Components", "Duration", "Concentration"]) {
+  for (const label of ["Level", "Duration", "Concentration"]) {
     await columns.getByRole("checkbox", { name: label, exact: true }).uncheck();
   }
-  for (const label of ["Attack / Save", "Effect", "Notes"]) {
+  await expect(columns.getByRole("checkbox", { name: "Notes", exact: true })).toHaveCount(0);
+  for (const label of ["Attack / Save", "Effect"]) {
     const checkbox = columns.getByRole("checkbox", { name: label, exact: true });
     await expect(checkbox).not.toBeChecked();
     await checkbox.check();
@@ -110,11 +111,10 @@ test("reviewed spell columns and keyboard details work in German offline", async
     "Reichweite",
     "Angriff / Rettungswurf",
     "Effekt",
-    "Hinweise",
   ]) {
     await expect(table.getByRole("columnheader", { name: label, exact: true })).toBeVisible();
   }
-  const orb = table.getByRole("row").filter({ hasText: /50\+ GM/ });
+  const orb = table.getByRole("row").filter({ hasText: "Chromatische Kugel" });
   await expect(orb).toContainText("Fernkampf-Zauberangriff");
   const details = orb.getByRole("button", { name: /Vollständigen Zauber .* lesen/ });
   await details.focus();
@@ -122,6 +122,9 @@ test("reviewed spell columns and keyboard details work in German offline", async
   const reader = page.getByRole("dialog");
   await expect(reader.locator(".spell-details-content")).toContainText(
     "Bei einem Treffer erleidet das Ziel 3W8 Schaden",
+  );
+  await expect(reader.locator(".spell-details-content")).toContainText(
+    "Der Diamant wird nicht verbraucht",
   );
   const disclosure = reader.getByRole("button", { name: "Spielmechanik" });
   const summary = reader.locator(".spell-details-content + div .deck-table-summary-details");
@@ -140,30 +143,46 @@ test("reviewed spell columns and keyboard details work in German offline", async
   const germanPrint = page.getByRole("dialog", { name: "Tabellen-Druckvorschau" });
   const germanPreview = germanPrint.locator(".table-print-preview");
   await expect(germanPreview).toContainText("bei einem Fehlschlag");
-  await expect(germanPreview).toContainText("50+ GM");
+  await expect(germanPreview).toContainText("mindestens 50 GM");
   await expect(germanPreview).toContainText("3 m Bewegung");
   await germanPrint.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
   const germanOutput = page.locator(".table-print-output");
   await expect(germanOutput).toContainText("3 m Bewegung");
-  await expect(germanOutput).toContainText("50+ GM");
+  await expect(germanOutput).toContainText("mindestens 50 GM");
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("tab", { name: "Deck", exact: true }).click();
   const compact = page.getByRole("list", { name: "Deck-Einträge", exact: true });
-  const compactOrb = compact.getByRole("listitem").filter({ hasText: /50\+ GM/ });
+  const compactOrb = compact.getByRole("listitem").filter({ hasText: "Chromatische Kugel" });
   await expect(compactOrb.getByText("Fernkampf-Zauberangriff")).toBeVisible();
   await expect(compactOrb.locator("dt")).toHaveText([
     "Zeitaufwand",
     "Reichweite",
     "Angriff / Rettungswurf",
     "Effekt",
-    "Hinweise",
   ]);
   const missingCompactRow = compact.getByRole("listitem").filter({ hasText: "Missing Test Spell" });
   const compactEffect = missingCompactRow
     .locator("dl > div")
     .filter({ has: page.getByText("Effekt", { exact: true }) });
   await expect(compactEffect.locator("dd")).toHaveText("");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openTableFilters(page);
+  const abbreviations = page.getByRole("checkbox", { name: "Abkürzungen verwenden" });
+  await expect(abbreviations).not.toBeChecked();
+  await abbreviations.check();
+  await expect(orb.locator('td[data-column="castingTime"] [aria-hidden="true"]')).toHaveText("A");
+  await expect(orb.locator('td[data-column="effect"] [aria-hidden="true"]')).toContainText(
+    "3d8 SCH",
+  );
+  await page.getByRole("button", { name: "Tabelle drucken", exact: true }).click();
+  await expect(
+    germanPreview
+      .locator('td[data-column="attackSave"]')
+      .filter({ hasText: "Fernkampf-ZAng." })
+      .first(),
+  ).toBeVisible();
+  await expect(germanPreview).toContainText("3d8 SCH");
   expect(upstreamRequests).toEqual([]);
 });
 

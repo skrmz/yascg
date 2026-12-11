@@ -604,6 +604,8 @@ export const de = {
       'Eigene Zauber-IDs dürfen nicht das reservierte Präfix "srd-" verwenden.',
     customSpellNotFound: 'Der eigene Zauber "{{id}}" wurde nicht gefunden.',
     customSpellInvalid: "Der eigene Zauber ist ungültig und konnte nicht gespeichert werden.",
+    customSpellChanged:
+      "Dieser Zauber wurde während der Bearbeitung geändert. Öffne ihn erneut, bevor du speicherst.",
     undoIdInUse: 'Rückgängig machen nicht möglich: Die Zauber-ID "{{id}}" wird bereits verwendet.',
     srdOverrideUnknownSpell: 'Unbekannter SRD-Zauber "{{spellId}}".',
     srdOverrideUnsupportedLocale: 'Nicht unterstützter Sprachcode "{{locale}}".',
@@ -836,6 +838,12 @@ export const de = {
     descriptionField: "Beschreibung (Markdown)",
     higherLevels: "Höhere Grade (Markdown, optional)",
     save: "Zauber speichern",
+    removeMechanics: {
+      title: "Übernommene Spielmechanik entfernen?",
+      description:
+        "Wenn du deine manuellen Änderungen speicherst, wird die vom ursprünglichen Zauber übernommene Spielmechanik entfernt.",
+      confirm: "Ohne übernommene Spielmechanik speichern",
+    },
     abbreviate: {
       action: "Abkürzen",
       undo: "Abkürzung rückgängig machen",

@@ -1,0 +1,44 @@
+# Abbreviate spell table values on screen and in print
+
+## Current behavior
+
+`DeckTable.tsx` owns the table controls and preferences inside `DeckPane.tsx`. Its Filters panel contains **Fix first column**. `model.ts` owns `TablePreferences` and stores them under `spellCards.deckTable`. Screen rows use `cellText`, and `printableCells` calls the same formatter with detailed summaries. Print measurement and final output share the rows prepared by `DeckTable`. The current print heading abbreviation and legend have their own settings.
+
+The only affected column with a dedicated unconditional shortening pass is Casting time. In addition, the Attack / Save summary uses compact ability labels such as `KON-Rettungswurf` and `CON save`. Those labels are generated from the abilities and do not reliably match catalog prose. School, Classes, and Range otherwise render their labels or authored values directly. Effect uses existing rules notation, including HP/TP and spell formulas, plus reviewed prose or a structured event.
+
+## Requirements
+
+- Add **Use abbreviations** / **Abkürzungen verwenden** next to **Fix first column** / **Erste Spalte fixieren** in the existing Table Filters controls. It must support keyboard interaction and wrap with the existing controls on narrow layouts. Store one boolean using the existing table preference read/write paths. Default to unchecked for new installs, missing values, and invalid values. Keep it through reload, presentation changes, and filter resets. It belongs to the browser's table preferences and is excluded from deck and backup data.
+- Apply the setting to the following display values wherever they already appear in the table. Preserve existing column visibility and compact row density.
+
+  | ID | English label | German label |
+  | --- | --- | --- |
+  | `school` | School | Schule |
+  | `classes` | Classes | Klassen |
+  | `castingTime` | Casting time | Zeitaufwand |
+  | `range` | Range | Reichweite |
+  | `attackSave` | Attack / Save | Angriff / Rettungswurf |
+  | `effect` | Effect | Effekt |
+
+- With the toggle unchecked, use full casting time values in screen and print, including `Action` and `Aktion` for the bundled spells. Remove `tableCastingTime`'s legacy abbreviations if no caller remains. The unchecked setting uses stored/translated text, so a custom spell already authored as `A` keeps that value. In the table and table print, use the full catalog label for a known saving throw ability when unchecked. Keep established rules symbols and units such as HP/TP, DC/SG, dice notation, and any already authored short forms.
+- Keep filters, sorts, order, pagination, and selection independent of the display option. Keep spell data, the editable-spell **Abbreviate** operation, List, details dialogs, cards and card print outside the toggle's scope. Keep screen-reader access to full labels for newly shortened values and preserve the existing treatment of unknown and inapplicable values.
+- Print and preview use the current screen setting across all matching rows and enabled output columns. Keep print's existing detailed events and conditions, even when the screen shows a shorter summary. Provide no additional value option in the print dialog. **Abbreviate column headers** and its legend still concern headings only, with their existing behavior.
+
+## Formatting approach
+
+- Route the preference from `DeckTable.tsx` into `TableRows.tsx` and `printableCells` through a shared table cell formatter. Cover the compact school line, which currently bypasses `cellText`. Compact rows continue showing only the fields they already expose. Keep row values used for sorting and filtering unchanged. A change to the setting or translations must update the print rows callback and cause the dialog to remeasure before printing.
+- For School and Classes, format each canonical ID through `schoolAbbreviation`, `classAbbreviation`, and `abbreviationShort` in `src/locales/abbreviations.ts`. Preserve class order, commas, missing and empty states, and full readable labels for any unmapped value.
+- For Casting time, recognize an action, bonus action, reaction, or numeric duration before replacing its recognized token or unit. Use the existing catalog values (`A`, `BA`, `R`, `min`, `h`). Preserve written counts, decimals, caret markers, timing qualifiers, separators, and unsupported text. For Range, apply catalog matches to recognized ranges, numeric units, and safe terms in compound ranges. For example, `60 feet` becomes `60 ft`, `4,5 Meter` becomes `4,5 m`, and `Berührung` becomes `Ber.`. Keep a value such as `Sight` or `Sicht` as authored when no suitable entry exists.
+- Map known saving throw abilities to the existing semantic IDs from `strengthSavingThrow` through `charismaSavingThrow`. Format each save separately and keep the existing separators, deduplication, DC, repeat and condition handling. Use those IDs for the custom spell's explicit save fallback as well. A German `KON-Rettungswurf / GES-Rettungswurf / WEI-Rettungswurf` legacy summary becomes `KO-RW / GE-RW / WE-RW` when checked. English uses `CON save / DEX save / WIS save`. Keep the details dialog's separate existing wording and preserve the rendering for unknown saves and no reviewed attack or save.
+- Format attack types from their structured identifiers. Use the catalog's `spellAttack` short form and combine it with the existing localized qualifier. For example, use `Ranged SATK` and `Fernkampf-ZAng.`, with corresponding melee forms. The qualifier retains its meaning and generic attacks use `SATK` / `ZAng.`. Keep compound wording in table-specific translations. Avoid global changes to the prose catalogs solely to match summary text.
+- For Effect, choose catalog entries at structured interpolation points, including a safe mapping for generated damage and the spellcasting modifier, and use boundary-aware matching on reviewed text with an explicit set of suitable catalog entries. For example, `damage` / `Schaden` can use `dmg` / `SCH`. Preserve full wording where a compound or interpolated phrase lacks a safe match. Apply the same rules to retained scaling and restrictions from [the Notes summary change](remove-mechanics-notes-spec.md).
+- Reuse the existing catalog and safe matching primitives in `abbreviations.ts` and `abbreviation-transform.ts`. Table matching should be single-pass, locale-aware, boundary-safe, and prefer the longest eligible term. Restrict prose abbreviation to suitable terms for the cell, leaving numbers written as words, quantities, units without an equivalent, DCs, operators, damage choices, negation, and outcome logic intact. Avoid invoking the entire editor transform with all catalog replacements. Keep the existing editor matching and global abbreviations behavior intact. Use UI language for structured UI labels, and known content language for raw spell text, including English fallback. Where a custom spell's text language is unknown, apply only unambiguous forms or leave the text intact.
+- Document the new display behavior in the table and table-print sections of [MAIN-spec.md](../MAIN-spec.md) and update subsequent user help only where it describes affected behavior. No dataset, spell schema, or import/export migration is needed for this toggle.
+
+## Acceptance and verification
+
+1. A new or existing browser without the option shows it unchecked. In both languages, turning it on abbreviates all six eligible columns when shown. Switching to Full table or compact rows, changing locale, reloading, and resetting filters retain the selected preference and the existing row visibility rules.
+2. Verify `Action` / `Aktion` to `A`, a reaction with a caret and qualifier, a numeric casting interval, a fractional German range, several classes, an English fallback row, and unsupported or already authored short values. Tests assert equal spell data and stable filter and sort identities before and after toggling.
+3. Verify melee and ranged attacks, multiple saves, fixed DC and repeat/condition handling in print, unknown mechanics, custom save fallback, and a reviewed Effect with damage alternatives, scaling, and conditional outcomes. Check longest and complete-word matches, unchanged unrelated substrings and numbers, and no new malformed compounds. Details and cards keep their own wording regardless of toggle.
+4. Preview and actual print agree in both states and contain all matching rows, including rows beyond the first screen page. Verify the longer values still enter print measurement and retain full text across page breaks. The heading toggle and legend still work independently.
+5. Add targeted cases in the table model, `DeckTable.test.tsx`, relevant abbreviation tests, and `TablePrintDialog.test.tsx`. Run `e2e/table-deck.spec.ts` and `e2e/table-print.spec.ts` plus relevant language coverage. Run `pnpm run check`, `pnpm run typecheck`, and `pnpm run test`.

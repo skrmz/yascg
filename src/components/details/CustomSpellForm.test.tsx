@@ -890,3 +890,88 @@ describe("CustomSpellForm short descriptions", () => {
     expect((descriptionInput() as HTMLTextAreaElement).value).toBe("English short text.");
   });
 });
+
+describe("inherited mechanics in the editor", () => {
+  const mechanics = { attack: true, save: false } as const;
+  const saveButton = () => screen.getByRole("button", { name: "Save spell" });
+  const warning = () => screen.getByRole("dialog", { name: "Remove inherited mechanics?" });
+  const confirm = () => screen.getByRole("button", { name: "Save without inherited mechanics" });
+  const spell = makeCustomSpell({ name: "Magic Missile", mechanics, castingTime: "1 Action" });
+
+  it("retains mechanics for reversion and trusted abbreviation only", async () => {
+    const user = userEvent.setup();
+    mocks.saveCustomSpell.mockResolvedValue(null);
+    renderForm(spell);
+    const name = screen.getByLabelText("Name");
+    fireEvent.change(name, { target: { value: "Replacement" } });
+    fireEvent.change(name, { target: { value: "Magic Missile " } });
+    await user.click(screen.getByRole("button", { name: "Abbreviate" }));
+    await user.click(saveButton());
+    expect(mocks.saveCustomSpell).toHaveBeenCalledWith(
+      expect.objectContaining({ name: spell.name, mechanics, castingTime: "1 A" }),
+      spell,
+    );
+  });
+
+  it("requires confirmation for a name edit even after a trusted abbreviation", async () => {
+    const user = userEvent.setup();
+    mocks.saveCustomSpell.mockResolvedValue(null);
+    renderForm(spell);
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Renamed" } });
+    await user.click(screen.getByRole("button", { name: "Abbreviate" }));
+    await user.click(saveButton());
+    expect(warning()).not.toBeNull();
+    await user.keyboard("{Escape}");
+    expect(mocks.saveCustomSpell).not.toHaveBeenCalled();
+    expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Renamed");
+    await user.click(saveButton());
+    await user.click(confirm());
+    const [candidate, expected] = mocks.saveCustomSpell.mock.calls[0];
+    expect(candidate).toMatchObject({ name: "Renamed", castingTime: "1 A" });
+    expect(candidate).not.toHaveProperty("mechanics");
+    expect(expected).toBe(spell);
+  });
+
+  it("treats the two paragraphs of a curated replacement as one operation", async () => {
+    const user = userEvent.setup();
+    mocks.saveCustomSpell.mockResolvedValue(null);
+    const sourceSpellId = "srd-fireball";
+    const original = {
+      ...spell,
+      description: ["Original rules."],
+      higherLevels: ["Original scaling."],
+    };
+    mocks.shortDescriptions.value = shortDescriptions({
+      [sourceSpellId]: { description: "Curated rules.", higherLevels: "Curated scaling." },
+    });
+    render(
+      <CustomSpellForm
+        open
+        onOpenChange={() => {}}
+        spell={original}
+        editableCopy
+        sourceSpellId={sourceSpellId}
+      />,
+    );
+    const description = screen.getByLabelText("Description (Markdown)");
+    fireEvent.change(description, { target: { value: "Manual draft replaced below." } });
+    await user.click(screen.getByRole("button", { name: "Apply short description" }));
+    await user.click(saveButton());
+    expect(mocks.saveCustomSpell).toHaveBeenCalledWith(expect.objectContaining({ mechanics }));
+    mocks.saveCustomSpell.mockClear();
+    fireEvent.change(description, { target: { value: "Original rules." } });
+    await user.click(saveButton());
+    expect(warning()).not.toBeNull();
+    expect(mocks.saveCustomSpell).not.toHaveBeenCalled();
+  });
+
+  it("never adds mechanics to a spell that has none", async () => {
+    const user = userEvent.setup();
+    mocks.saveCustomSpell.mockResolvedValue(null);
+    renderForm(makeCustomSpell({ castingTime: "1 Action" }));
+    await user.click(screen.getByRole("button", { name: "Abbreviate" }));
+    await user.click(saveButton());
+    expect(mocks.saveCustomSpell.mock.calls[0][0]).not.toHaveProperty("mechanics");
+    expect(screen.queryByRole("dialog", { name: "Remove inherited mechanics?" })).toBeNull();
+  });
+});

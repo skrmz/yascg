@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { classSummary, componentSummary, materialDetailText } from "@/cards/Card.tsx";
+import { classSummary, componentSummary } from "@/cards/Card.tsx";
+import { reviewedMaterialText } from "@/components/deck/table/mechanics.ts";
 import { resolveContentLanguage } from "@/content-language.ts";
 import type { Spell } from "@/domain/spells";
 import { componentKey, damageTypeKey, subclassLabel } from "@/locales/labels.ts";
@@ -22,7 +23,7 @@ export function SpellDetailsContent({
     verbal: t(componentKey("verbal")),
     somatic: t(componentKey("somatic")),
   });
-  const material = materialDetailText(spell, t);
+  const material = reviewedMaterialText(spell, t);
   const subclasses =
     spell.subclasses && spell.subclasses.length > 0
       ? spell.subclasses.map((id) => subclassLabel(id, t)).join(", ")

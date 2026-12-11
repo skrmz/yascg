@@ -265,8 +265,11 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
   );
   const printRows = useCallback(
     () =>
-      matching.map((row) => ({ id: row.id, cells: printableCells(row, preferences.columns, t) })),
-    [matching, preferences.columns, t],
+      matching.map((row) => ({
+        id: row.id,
+        cells: printableCells(row, preferences.columns, t, preferences.abbreviateValues),
+      })),
+    [matching, preferences.columns, preferences.abbreviateValues, t],
   );
   const filterSummary = summarizeFilters(preferences.filters, casting, t);
 
@@ -348,6 +351,16 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
                     setPreferences((previous) => ({
                       ...previous,
                       stickyName: event.target.checked,
+                    }))
+                  }
+                />
+                <Checkbox
+                  label={t("deckTable.abbreviateValues")}
+                  checked={preferences.abbreviateValues}
+                  onChange={(event) =>
+                    setPreferences((previous) => ({
+                      ...previous,
+                      abbreviateValues: event.target.checked,
                     }))
                   }
                 />
@@ -494,6 +507,7 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
               columns={preferences.columns}
               sort={preferences.sort}
               stickyName={preferences.stickyName}
+              abbreviateValues={preferences.abbreviateValues}
               selection={selection}
               matchingCount={matching.length}
               matchingSelected={matchingSelected}

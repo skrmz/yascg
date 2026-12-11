@@ -212,7 +212,10 @@ export async function loadEnrichment(
           reviewed: abilities,
         });
       }
-      if (mechanics.material && source.material_consumed !== mechanics.material.consumed) {
+      if (
+        mechanics.material?.consumed !== undefined &&
+        source.material_consumed !== mechanics.material.consumed
+      ) {
         details.push({
           field: "materialConsumed",
           candidate: source.material_consumed,

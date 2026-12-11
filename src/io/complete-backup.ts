@@ -36,7 +36,7 @@ import { loadLanguageDataset, loadManifest } from "@/services/data/load.ts";
 import { downloadText, exportDateStamp } from "./export.ts";
 
 export const COMPLETE_BACKUP_TYPE = "yascg-complete-backup";
-export const COMPLETE_BACKUP_VERSION = 3;
+export const COMPLETE_BACKUP_VERSION = 4;
 
 // IndexedDB distinguishes an absent optional field from an own property set
 // to undefined. V1 uses JSON null for the latter on known optional fields.
@@ -89,7 +89,7 @@ const savedSchema = savedDeckSchema.strict().extend({
 
 const customSchema = z
   .strictObject({
-    ...spellSchema.shape,
+    ...z.object(spellSchema.shape).omit({ mechanics: true }).shape,
     id: nonblank(LIMITS.NAME_MAX).refine((id) => !isReservedSrdId(id)),
     source: z.literal("Custom"),
     name: nonblank(LIMITS.NAME_MAX),
@@ -177,13 +177,24 @@ const backupV2Schema = backupV1Schema
   .refine(hasSelectedBackground, { path: ["personalBackgroundId"] });
 
 const backupV3Schema = collectionSchema
-  .extend({ version: z.literal(COMPLETE_BACKUP_VERSION), ...backgroundFields })
+  .extend({ version: z.literal(3), ...backgroundFields })
+  .refine(hasSelectedBackground, { path: ["personalBackgroundId"] });
+
+const backupV4Schema = collectionSchema
+  .extend({
+    version: z.literal(COMPLETE_BACKUP_VERSION),
+    ...backgroundFields,
+    customSpells: z
+      .array(customSchema.safeExtend({ mechanics: spellSchema.shape.mechanics }))
+      .refine((records) => unique(records, (record) => record.id)),
+  })
   .refine(hasSelectedBackground, { path: ["personalBackgroundId"] });
 
 const backupSchema = z.discriminatedUnion("version", [
   backupV1Schema,
   backupV2Schema,
   backupV3Schema,
+  backupV4Schema,
 ]);
 type BackupWithSpells<T> = T extends { customSpells: unknown }
   ? Omit<T, "customSpells"> & { customSpells: Spell[] }
@@ -247,7 +258,12 @@ export function parseCompleteBackup(text: string): CompleteBackup {
   if (!("version" in raw) || typeof raw.version !== "number" || !Number.isInteger(raw.version)) {
     throw new AppError(message("backup.invalidVersion"));
   }
-  if (raw.version !== 1 && raw.version !== 2 && raw.version !== COMPLETE_BACKUP_VERSION) {
+  if (
+    raw.version !== 1 &&
+    raw.version !== 2 &&
+    raw.version !== 3 &&
+    raw.version !== COMPLETE_BACKUP_VERSION
+  ) {
     throw new AppError(message("backup.unsupportedVersion", { version: raw.version }));
   }
   const result = backupSchema.safeParse(raw);
@@ -339,7 +355,7 @@ export async function exportCompleteBackup(): Promise<void> {
     const url = await backgroundDataUrl(image);
     encodedImages.push({ ...metadata, jpeg: url.slice(url.indexOf(",") + 1) });
   }
-  const backup: Extract<CompleteBackup, { version: 3 }> = {
+  const backup: Extract<CompleteBackup, { version: typeof COMPLETE_BACKUP_VERSION }> = {
     type: COMPLETE_BACKUP_TYPE,
     version: COMPLETE_BACKUP_VERSION,
     ...collection,
@@ -348,7 +364,7 @@ export async function exportCompleteBackup(): Promise<void> {
   };
   let hasNegativeZero = false;
   const text = JSON.stringify(backup, (key, value: unknown) => {
-    if (key === "componentNotes" && value === undefined) return undefined;
+    if ((key === "componentNotes" || key === "mechanics") && value === undefined) return undefined;
     if (Object.is(value, -0)) hasNegativeZero = true;
     return value === undefined ? null : value;
   });
@@ -365,7 +381,9 @@ function stringifyWithSignedZero(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stringifyWithSignedZero).join(",")}]`;
   if (value !== null && typeof value === "object") {
     const members = Object.entries(value)
-      .filter(([key, entry]) => key !== "componentNotes" || entry !== undefined)
+      .filter(
+        ([key, entry]) => (key !== "componentNotes" && key !== "mechanics") || entry !== undefined,
+      )
       .map(([key, entry]) => `${JSON.stringify(key)}:${stringifyWithSignedZero(entry)}`);
     return `{${members.join(",")}}`;
   }

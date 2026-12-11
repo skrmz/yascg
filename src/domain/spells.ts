@@ -1,5 +1,14 @@
 import { z } from "zod";
-import type { SrdMechanics } from "./srd-mechanics.ts";
+import {
+  ABILITY_SCORES,
+  DAMAGE_TYPES,
+  abilityScoreSchema,
+  cachedSrdMechanicsSchema,
+  srdMechanicsSchema,
+  type SrdMechanics,
+} from "./srd-mechanics.ts";
+
+export { ABILITY_SCORES, DAMAGE_TYPES, abilityScoreSchema };
 
 export const SPELL_SCHOOLS = [
   "Abjuration",
@@ -26,24 +35,6 @@ export const CORE_CLASSES = [
   "Warlock",
   "Wizard",
 ] as const;
-
-export const DAMAGE_TYPES = [
-  "acid",
-  "bludgeoning",
-  "cold",
-  "fire",
-  "force",
-  "lightning",
-  "necrotic",
-  "piercing",
-  "poison",
-  "psychic",
-  "radiant",
-  "slashing",
-  "thunder",
-] as const;
-
-export const ABILITY_SCORES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 
 export const SPELL_SOURCES = ["SRD-5.2.1", "Custom"] as const;
 
@@ -122,7 +113,6 @@ export const LIMITS = {
 
 export const spellSchoolSchema = z.enum(SPELL_SCHOOLS);
 export const coreClassSchema = z.enum(CORE_CLASSES);
-export const abilityScoreSchema = z.enum(ABILITY_SCORES);
 export const spellSourceSchema = z.enum(SPELL_SOURCES);
 // "multi-card" is a retired alias accepted only at deck-entry validation boundaries and never emitted.
 export const cardFitModeSchema = z
@@ -161,50 +151,56 @@ export const srdSpellOverrideSchema = z.object({
 
 export type SrdSpellOverride = z.infer<typeof srdSpellOverrideSchema>;
 
-export const spellSchema = z
-  .object({
-    id: spellIdSchema,
-    name: trimmedNonEmpty(LIMITS.NAME_MAX),
-    level: z.number().int().min(0).max(9),
-    school: spellSchoolSchema,
-    castingTime: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
-    range: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
-    components: spellComponentsSchema,
-    duration: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
-    concentration: z.boolean(),
-    ritual: z.boolean(),
-    classes: z.array(coreClassSchema).refine((values) => new Set(values).size === values.length, {
-      message: "class names must be unique",
-    }),
-    /**
-     * Canonical `"<ClassName>: <SubclassName>"` identifiers for SRD data. The
-     * runtime schema intentionally only enforces non-empty unique strings so that
-     * custom spells and imports stay tolerant; the raw SRD adapter enforces the
-     * `"<CORE_CLASS>: <Sub>"` prefix rule.
-     */
-    subclasses: z
-      .array(trimmedNonEmpty(LIMITS.META_MAX))
-      .refine((values) => new Set(values).size === values.length, {
-        message: "subclass identifiers must be unique",
-      })
-      .optional(),
-    savingThrow: abilityScoreSchema.optional(),
-    damageTypes: z.array(trimmedNonEmpty(LIMITS.META_MAX)).optional(),
-    description: z.array(z.string().max(LIMITS.DESCRIPTION_ITEM_MAX)).min(1),
-    higherLevels: z.array(z.string().max(LIMITS.DESCRIPTION_ITEM_MAX)).optional(),
-    source: spellSourceSchema,
-    sourceLabel: optionalMeta,
-    updatedAt: z.number().int().nonnegative().optional(),
-  })
-  .refine(
-    (spell) =>
-      combinedDescriptionLength(spell.description, spell.higherLevels) <=
-      LIMITS.DESCRIPTION_TOTAL_MAX,
-    {
-      message: `combined description and higher-level text must be at most ${LIMITS.DESCRIPTION_TOTAL_MAX} characters`,
-      path: ["description"],
-    },
-  );
+const baseSpellSchema = z.object({
+  id: spellIdSchema,
+  name: trimmedNonEmpty(LIMITS.NAME_MAX),
+  level: z.number().int().min(0).max(9),
+  school: spellSchoolSchema,
+  castingTime: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
+  range: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
+  components: spellComponentsSchema,
+  duration: trimmedNonEmpty(LIMITS.FREETEXT_MAX),
+  concentration: z.boolean(),
+  ritual: z.boolean(),
+  classes: z.array(coreClassSchema).refine((values) => new Set(values).size === values.length, {
+    message: "class names must be unique",
+  }),
+  /**
+   * Canonical `"<ClassName>: <SubclassName>"` identifiers for SRD data. The
+   * runtime schema intentionally only enforces non-empty unique strings so that
+   * custom spells and imports stay tolerant; the raw SRD adapter enforces the
+   * `"<CORE_CLASS>: <Sub>"` prefix rule.
+   */
+  subclasses: z
+    .array(trimmedNonEmpty(LIMITS.META_MAX))
+    .refine((values) => new Set(values).size === values.length, {
+      message: "subclass identifiers must be unique",
+    })
+    .optional(),
+  savingThrow: abilityScoreSchema.optional(),
+  damageTypes: z.array(trimmedNonEmpty(LIMITS.META_MAX)).optional(),
+  description: z.array(z.string().max(LIMITS.DESCRIPTION_ITEM_MAX)).min(1),
+  higherLevels: z.array(z.string().max(LIMITS.DESCRIPTION_ITEM_MAX)).optional(),
+  source: spellSourceSchema,
+  sourceLabel: optionalMeta,
+  updatedAt: z.number().int().nonnegative().optional(),
+  mechanics: srdMechanicsSchema.optional(),
+});
+
+const descriptionLimit = {
+  message: `combined description and higher-level text must be at most ${LIMITS.DESCRIPTION_TOTAL_MAX} characters`,
+  path: ["description"],
+};
+const hasValidDescriptionLength = (spell: Pick<Spell, "description" | "higherLevels">) =>
+  combinedDescriptionLength(spell.description, spell.higherLevels) <= LIMITS.DESCRIPTION_TOTAL_MAX;
+
+export const spellSchema = baseSpellSchema.refine(hasValidDescriptionLength, descriptionLimit);
+
+export function cachedBundledSrdSpellSchema(tag: string) {
+  return baseSpellSchema
+    .extend({ mechanics: cachedSrdMechanicsSchema(tag).optional() })
+    .refine(hasValidDescriptionLength, descriptionLimit);
+}
 
 export function combinedDescriptionLength(
   description: readonly string[],

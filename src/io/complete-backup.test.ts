@@ -77,6 +77,23 @@ beforeEach(async () => {
 });
 
 describe("complete backup fidelity", () => {
+  it("exports and restores a version 4 spell with independent copied mechanics", async () => {
+    const mechanics = { attack: false, save: true, saves: [{ ability: "WIS" as const, dc: 15 }] };
+    const custom = await putCustomSpell(makeCustomSpell({ mechanics }));
+    const copy = await duplicateCustomSpell(custom.id);
+    expect(copy.id).not.toBe(custom.id);
+    expect(copy.mechanics).toEqual(mechanics);
+
+    const download = vi.spyOn(downloads, "downloadText").mockImplementation(() => {});
+    await exportCompleteBackup();
+    const text = download.mock.calls[0][1];
+    expect(parseCompleteBackup(text).version).toBe(4);
+    await db.delete();
+    await (await reviewCompleteBackup(text, loadContext)).commit();
+    expect((await db.customSpells.get(custom.id))?.mechanics).toEqual(mechanics);
+    expect((await db.customSpells.get(copy.id))?.mechanics).toEqual(mechanics);
+  });
+
   it("exports one snapshot and restores the exact records after closing and reopening storage", async () => {
     const custom = makeCustomSpell({
       id: "original-id",
@@ -136,7 +153,7 @@ describe("complete backup fidelity", () => {
       activeDeck: migratedActive,
       savedDecks: migratedSaved,
       customSpells: backup.customSpells,
-      version: 3,
+      version: 4,
       personalBackgrounds: [],
       personalBackgroundId: null,
     });
@@ -263,7 +280,7 @@ describe("complete backup validation", () => {
     ["spell format", encode({ type: "custom-spells" })],
     ["missing version", encode({ ...emptyBackup(), version: undefined })],
     ["fractional version", encode({ ...emptyBackup(), version: 1.5 })],
-    ["newer version", encode({ ...emptyBackup(), version: 3 })],
+    ["newer version", encode({ ...emptyBackup(), version: 5 })],
     ["missing section", encode({ ...emptyBackup(), customSpells: undefined })],
     ["unknown field", encode({ ...emptyBackup(), generation: "invalid" })],
     [

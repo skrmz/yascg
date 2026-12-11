@@ -97,7 +97,7 @@ test("print continues long rows with repeated headers and fits all columns on ea
   await expect(sheets.first()).toBeVisible();
   const pageCount = await sheets.count();
   expect(pageCount).toBeGreaterThan(1);
-  await expect(sheets.first().getByRole("columnheader")).toHaveCount(15);
+  await expect(sheets.first().getByRole("columnheader")).toHaveCount(14);
   const descriptionIndex = (
     await sheets.first().getByRole("columnheader").allTextContents()
   ).indexOf("Description");

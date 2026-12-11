@@ -304,6 +304,10 @@ This section maps those contracts to the implementation.
   encodes an explicitly stored `undefined` optional property as JSON `null`, and leaves
   absent properties absent. Confirmation compares the reviewed change token and atomically
   replaces all collection stores, the selected personal image ID, and both tokens.
+- Inherited mechanics use the localized snapshot schema from `src/domain/srd-mechanics.ts`.
+  `CustomSpellForm` tracks trusted patches alongside the visible draft and restores them
+  through the existing Undo stack. The confirmed save removes mechanics and updates the spell
+  in the same transaction. The database checks the expected custom record for these edits.
 - Database upgrades 6 and 7 move existing records to guarded stores and reserve the old store
   names with incompatible key paths. Older Dexie clients can reopen with a versionless
   connection, so the old store names must stay isolated from the current collection.

@@ -623,7 +623,7 @@ test("exports only committed data and requires confirmation to replace a populat
     await expect(dialog).toContainText("Working deck: Working deck (1 entry)");
     await expect(dialog).toContainText("Saved decks: 1");
     await dialog.getByRole("button", { name: "Cancel" }).press("Enter");
-    expect(await exportBackup(target)).toEqual(emptyBackup);
+    expect(await exportBackup(target)).toEqual({ ...emptyBackup, version: 4 });
 
     dialog = await reviewFile(target, backup);
     await dialog.getByRole("button", { name: "Replace entire collection" }).press("Enter");
@@ -705,7 +705,7 @@ test("exports only committed data and requires confirmation to replace a populat
     await target.keyboard.press("Escape");
     await expect(target.getByLabel("Card background")).toHaveValue("none");
     await target.reload();
-    expect(await exportBackup(target)).toEqual(emptyBackup);
+    expect(await exportBackup(target)).toEqual({ ...emptyBackup, version: 4 });
     await expect(target.getByLabel("Card background")).toHaveValue("none");
   } finally {
     await destination.close();
@@ -796,7 +796,7 @@ test("validates, restores and downloads offline in the receiving language", asyn
   const downloaded = page.waitForEvent("download");
   await menuAction(page, "Vollständiges Backup exportieren", "Menü öffnen");
   const contents = JSON.parse(await readFile(await (await downloaded).path(), "utf8"));
-  expect(contents.version).toBe(3);
+  expect(contents.version).toBe(4);
   expect(contents.activeDeck.entries[0].componentNotes).toEqual({
     de: { verbal: "Offline-Notiz" },
   });

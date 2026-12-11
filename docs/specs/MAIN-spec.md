@@ -458,8 +458,15 @@ introduce a second vertical scroll container or page-level horizontal overflow.
   - The editor preserves unexposed fields on later ordinary edits: it saves from the existing
     record and only overwrites fields it exposes, including merging component fields so
     `componentsDisplayOverride` and other unexposed component data survive.
-  - Copies are ordinary custom spells for import, export, backup, saved-deck resolution, and
-    deletion. No new format or persistence model is required.
+  - Both copy actions preserve an independent mechanics snapshot in the source spell's
+    displayed language. Saving with no changes or using only Abbreviate, a curated short
+    description, or their Undo keeps the snapshot. A manual change to any saved field
+    requires confirmation and removes the snapshot in the same write as the edit.
+    Cancelling the confirmation returns to the editor. Reverting all manual edits preserves
+    the snapshot. A paired curated description and higher-level text are evaluated together.
+    Spells without a snapshot show no warning, and trusted actions never recreate one.
+  - Copies use the ordinary custom-spell import, export, backup, saved-deck resolution,
+    and deletion flows. Existing copies without a snapshot continue using their base spell data.
 - **Abbreviate custom prose:** every non-SRD draft (new custom spell, ordinary custom edit, and
   editable copy) offers **Abbreviate** and **Undo abbreviation** in the custom-spell editor. The
   deck component notes editor does not offer them.
@@ -693,31 +700,34 @@ migration keep the token absent and block Save until the user uses Open or Save 
   **Fix first column** keeps the spell name column in view while Full table scrolls horizontally.
   **Columns** and the icon-only **Print table** trigger are direct toolbar controls.
   Column settings apply to Full table and table printing. Compact rows also show the selected
-  Casting time, Range, Attack / Save, Effect, and Notes columns alongside their fixed fields.
+  Casting time, Range, Attack / Save, and Effect columns alongside their fixed fields.
 - The default columns are Select, Spell name, Level, Components, Casting time, Range,
   Duration, Concentration, and Actions. Select, Spell name, and Actions remain visible. The
-  table also supports School, Classes, Ritual, Description, Source, Attack / Save, Effect,
-  and Notes. Details expose full values and descriptions. The Components column shows
+  table also supports School, Classes, Ritual, Description, Source, Attack / Save, and Effect.
+  Details expose full values and descriptions. The Components column shows
   abbreviations only. An unavailable translation shows the labeled English spell
   if available. Unresolved references retain their stored name and are removable. Unknown values
   stay distinct from valid negative values and sort last in both directions. Boolean columns
   show a checkmark for Yes and a blank cell for No, with localized text for assistive technology
   and in print.
-- Use **Columns** to turn on Attack / Save, Effect, and Notes. These columns are off by default
+- Use **Columns** to turn on Attack / Save and Effect. Both columns are off by default
   and display only. Attack / Save shows both when applicable. A dash means the spell review
-  found neither. Attack / Save and Notes use question marks for unknown values. A custom
-  spell can show its explicit save ability. Unresolved references use question marks in
-  Attack / Save and Notes.
+  found neither. Attack / Save uses question marks for unknown values. A custom spell
+  without a snapshot can show its explicit save ability. Unresolved references show a
+  question mark in Attack / Save.
 - Spell details in List and Table show a collapsed **Mechanics summary** below the full rules.
-  Expand it to read Attack / Save, Effect, and Notes.
-- Effect uses the reviewed summary or the first verified damage or healing event. Open the
-  spell from the row to read secondary events and conditions. Table print includes these
-  conditions. Effect stays blank when no reviewed value is available, including for custom
-  spells and unresolved references. This applies to compact rows, Full table, details,
-  and table print. The app localizes labels and reviewed summaries in English and German.
-  Casting time abbreviates recognized simple values and retains compound or special values.
-- Notes shows concentration, duration except instantaneous, ritual, V/S/M, significant
-  material costs or consumption, and verified scaling or restrictions in that order.
+  Expand it to read Attack / Save and Effect. Reviewed component requirements belong in
+  the Material details and in table print when Components is enabled.
+- Effect leads with the reviewed summary or the first verified damage or healing event.
+  It includes reviewed scaling and gameplay restrictions. Spell details and table print
+  include the secondary events and their conditions. Effect stays blank when no reviewed
+  value is available. The app localizes labels and reviewed summaries in English and German.
+- **Use abbreviations** beside **Fix first column** is off by default. It controls value
+  formatting for School, Classes, Casting time, Range, Attack / Save, and Effect on
+  screen and in table print. When unchecked, Casting time shows the stored text and
+  known saving throw abilities use full labels. Existing rules notation and stored
+  custom text keep their meaning. Filters, sorts, card output, and details use
+  their own existing formatting. The browser remembers the setting with table preferences.
 - Search matches the displayed spell name after case and whitespace normalization. School
   and Classes allow multiple choices, Concentration and Ritual offer Any/Yes/No, and Casting
   time uses normalized values from the active deck. Filter groups combine with AND and
@@ -734,7 +744,7 @@ migration keep the token absent and block Save until the user uses Open or Save 
   authored content. Missing and untranslated references keep their existing inspection paths.
 - Default order follows the active deck, including changes made in List. Use the grouped
   **Sort by** and **Sort direction** controls in either layout or the column headers in Full table. All sortable
-  columns are available, including hidden columns. Description and the three summary columns
+  columns are available, including hidden columns. Description and the two summary columns
   are display only. Sorting is stable
   and uses deck position to break ties. Choose **Use deck order** to clear sorting and retain
   filters. This changes display order only. Under **Filters**, **Apply table sort to deck**
@@ -841,7 +851,8 @@ contents and behavior regardless of the selected SRD language.
 
 The header menu offers collection-level backup export and restore. Export captures one consistent
 snapshot of the committed working deck, saved decks, custom spells, personal backgrounds, and
-saved personal selection. Version 3 embeds component notes in each deck entry and stores each
+saved personal selection. Version 4 preserves optional custom spell mechanics snapshots and
+accepts backups from versions 1 through 3. Since version 3, backups embed component notes in each deck entry and store each
 normalized JPEG once as Base64 with its stable ID and name. Restore validates the file before
 confirmation and replaces all records and the saved selection atomically. Legacy versions 1 and
 2 validate their SRD override records, then copy them by language to matching SRD entries in the
@@ -1070,8 +1081,9 @@ must print.
 - **Print table** is available in Table when at least one row matches. Its preview shows
   the filters, sort, row count, columns, paper, orientation and page boundaries. It uses
   all matching rows across screen pages in table order and all enabled data columns in
-  display order. Selection and interactive columns are excluded. Data values and descriptions
-  print in full, with their localized labels and fallback status.
+  display order. Selection and interactive columns are excluded. Preview and print follow
+  **Use abbreviations** for table values and preserve detailed effects, descriptions,
+  localized labels, and fallback status.
 - Table pages use the chosen Letter or A4 paper and portrait or landscape orientation.
   Displayed headings and values size compact columns, leaving more width for spell names
   and descriptions. Spell names are bold, with a strong header rule and fine rules between

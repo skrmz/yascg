@@ -1,5 +1,22 @@
 import { z } from "zod";
-import { abilityScoreSchema, DAMAGE_TYPES, spellSchema } from "./spells.ts";
+
+export const DAMAGE_TYPES = [
+  "acid",
+  "bludgeoning",
+  "cold",
+  "fire",
+  "force",
+  "lightning",
+  "necrotic",
+  "piercing",
+  "poison",
+  "psychic",
+  "radiant",
+  "slashing",
+  "thunder",
+] as const;
+export const ABILITY_SCORES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
+export const abilityScoreSchema = z.enum(ABILITY_SCORES);
 
 const localized = z.strictObject({ en: z.string().min(1), de: z.string().min(1) });
 const displayText = z.string().min(1);
@@ -58,8 +75,9 @@ function mechanicsSchema<Text extends z.ZodType>(text: Text) {
         .strictObject({
           cost: z.number().positive().optional(),
           minimum: z.boolean().optional(),
-          consumed: z.boolean(),
+          consumed: z.boolean().optional(),
           item: text.optional(),
+          detail: text.optional(),
         })
         .optional(),
       targetScaling: z
@@ -90,15 +108,11 @@ export function localizedSrdMechanicsSchema(tag: string) {
 
 export type SrdMechanics = z.infer<typeof srdMechanicsSchema>;
 
-export const bundledSrdSpellSchema = spellSchema.safeExtend({
-  mechanics: srdMechanicsSchema.optional(),
-});
-
-export function cachedBundledSrdSpellSchema(tag: string) {
+export function cachedSrdMechanicsSchema(tag: string) {
   // Previously precached datasets can still carry bilingual text.
   const text = z.union([
     displayText,
     localized.transform((value) => value[mechanicsLanguage(tag)]),
   ]);
-  return spellSchema.safeExtend({ mechanics: mechanicsSchema(text).optional() });
+  return mechanicsSchema(text);
 }

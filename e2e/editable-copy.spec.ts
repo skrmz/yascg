@@ -21,6 +21,12 @@ test("creates an editable copy of an SRD spell and replaces the active deck entr
   const name = editor.getByLabel("Name");
   await name.fill("Fireball (Homebrew)");
   await editor.getByRole("button", { name: "Save spell" }).click();
+  const mechanics = page.getByRole("dialog", { name: "Remove inherited mechanics?" });
+  await expect(mechanics).toBeVisible();
+  await mechanics.getByRole("button", { name: "Cancel" }).click();
+  await expect(name).toHaveValue("Fireball (Homebrew)");
+  await editor.getByRole("button", { name: "Save spell" }).click();
+  await mechanics.getByRole("button", { name: "Save without inherited mechanics" }).click();
 
   const confirmation = page.getByRole("dialog", {
     name: 'Replace the deck entry with "Fireball (Homebrew)"?',

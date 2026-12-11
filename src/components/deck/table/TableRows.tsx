@@ -24,6 +24,7 @@ interface TableRowsProps {
   columns: DataColumn[];
   sort: TableSort | null;
   stickyName: boolean;
+  abbreviateValues: boolean;
   onSort: (column: SortColumn) => void;
   onToggleMatching: (checked: boolean) => void;
   onToggle: (id: string, checked: boolean) => void;
@@ -48,9 +49,53 @@ function RowName({ row }: { row: TableRow }) {
   );
 }
 
-function RowCell({ row, column }: { row: TableRow; column: DataColumn }) {
+function AbbreviatedValue({
+  text,
+  full,
+  className,
+}: {
+  text: string;
+  full: string;
+  className?: string;
+}) {
+  if (text === full) return <span className={className}>{text}</span>;
+  return (
+    <>
+      <span className={className} aria-hidden="true" title={full}>
+        {text}
+      </span>
+      <span className="sr-only">{full}</span>
+    </>
+  );
+}
+
+function RowCell({
+  row,
+  column,
+  abbreviated,
+}: {
+  row: TableRow;
+  column: DataColumn;
+  abbreviated: boolean;
+}) {
   const { t } = useTranslation();
-  const value = cellText(row, column, t);
+  const value = cellText(row, column, t, false, abbreviated);
+  const full = abbreviated ? cellText(row, column, t) : value;
+  if (value !== full) {
+    const className =
+      column === "attackSave"
+        ? "deck-table-attack-save"
+        : column === "classes"
+          ? "deck-table-class-value"
+          : "deck-table-clamp";
+    return (
+      <AbbreviatedValue
+        text={value}
+        full={column === "attackSave" ? full.replaceAll("?", t("deckTable.unknown")) : full}
+        className={className}
+      />
+    );
+  }
   if (isSummaryColumn(column)) {
     if (column === "effect")
       return value ? <span className="deck-table-clamp">{value}</span> : null;
@@ -131,6 +176,7 @@ export function TableRows({
   columns,
   sort,
   stickyName,
+  abbreviateValues,
   onSort,
   onToggleMatching,
   onToggle,
@@ -254,7 +300,7 @@ export function TableRows({
                     .filter((column) => column !== "name")
                     .map((column) => (
                       <td key={column} data-column={column}>
-                        <RowCell row={row} column={column} />
+                        <RowCell row={row} column={column} abbreviated={abbreviateValues} />
                       </td>
                     ))}
                   <td>{actions(row, false)}</td>
@@ -278,7 +324,10 @@ export function TableRows({
                   <p className="deck-table-row-note">
                     {t(levelLabelKey(row.spell.level), { level: row.spell.level })}
                     {" · "}
-                    {row.values.school}
+                    <AbbreviatedValue
+                      text={cellText(row, "school", t, false, abbreviateValues)}
+                      full={cellText(row, "school", t)}
+                    />
                     {row.values.concentration ? ` · ${t("deckTable.column.concentration")}` : ""}
                   </p>
                 ) : null}
@@ -292,7 +341,7 @@ export function TableRows({
                       <div key={column}>
                         <dt>{t(`deckTable.column.${column}`)}</dt>
                         <dd>
-                          <RowCell row={row} column={column} />
+                          <RowCell row={row} column={column} abbreviated={abbreviateValues} />
                         </dd>
                       </div>
                     ))}

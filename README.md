@@ -61,9 +61,10 @@ the original spell. Decks contain at most one entry per spell.
 **Append all** skips spells already in the deck and reports how many it added and skipped.
 **Replace deck** replaces the active entries after confirmation.
 
-Open **Table**, then choose **Columns** to show Attack / Save, Effect, and Notes.
+Open **Table**, then choose **Columns** to show Attack / Save and Effect.
 Use **Read full spell** to see secondary effects and conditions. Effect is blank when
 no reviewed summary is available. Table print uses the selected columns and includes the conditions.
+In **Filters**, **Use abbreviations** shortens supported table values on screen and in print.
 
 On narrow screens the library is list-first: search and **Filters** share one row, filters open
 in a bottom sheet with removable chips for active filters, and **Append all**, **Replace deck**,

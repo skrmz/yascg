@@ -84,6 +84,8 @@ test("applies a short description to an editable copy, undoes it, and prints the
   await details.getByRole("button", { name: "Show details" }).click();
   const dialog = page.getByRole("dialog", { name: "Fireball" });
   await expect(dialog.getByText(new RegExp(SHORT_PHRASE))).toBeVisible();
+  await dialog.getByRole("button", { name: "Mechanics summary" }).click();
+  await expect(dialog.locator(".deck-table-summary-details")).toContainText("8d6");
   await page.keyboard.press("Escape");
 
   await page.getByRole("button", { name: "Print cards" }).first().click();
@@ -145,6 +147,7 @@ test("keeps the editor usable when the sidecar request fails", async ({ page }) 
 
   await editor.getByLabel("Name").fill("Fireball (Manual)");
   await editor.getByRole("button", { name: "Save spell" }).click();
+  await page.getByRole("button", { name: "Save without inherited mechanics" }).click();
   await expect(page.getByRole("dialog", { name: /Replace the deck entry/ })).toBeVisible();
 });
 
@@ -172,6 +175,15 @@ test("does not offer the action when a saved copy is reopened through the edit p
   const edit = page.getByRole("dialog", { name: "Edit custom spell" });
   await expect(edit).toBeVisible();
   await expect(edit.getByRole("button", { name: "Apply short description" })).toHaveCount(0);
+  await edit.getByLabel("Name").fill("Renamed Fireball");
+  await edit.getByRole("button", { name: "Save spell" }).click();
+  await page.getByRole("button", { name: "Save without inherited mechanics" }).click();
+  await expect(edit).toBeHidden();
+  const preview = page.getByRole("region", { name: "Spell preview" });
+  await preview.getByRole("button", { name: "Show details" }).click();
+  const details = page.getByRole("dialog", { name: "Renamed Fireball" });
+  await details.getByRole("button", { name: "Mechanics summary" }).click();
+  await expect(details.locator(".deck-table-summary-details")).not.toContainText("8d6");
 });
 
 async function switchToGerman(page: import("@playwright/test").Page): Promise<void> {

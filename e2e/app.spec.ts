@@ -181,7 +181,7 @@ test("opens spell details from the persistent header button", async ({ page }) =
   await disclosure.press("Space");
   await expect(disclosure).toHaveAttribute("aria-expanded", "true");
   await expect(summary).toBeVisible();
-  await expect(summary.locator("dt")).toHaveText(["Attack / Save", "Effect", "Notes"]);
+  await expect(summary.locator("dt")).toHaveText(["Attack / Save", "Effect"]);
   await expect(summary).toContainText("8d6");
   await disclosure.press("Enter");
   await expect(disclosure).toHaveAttribute("aria-expanded", "false");

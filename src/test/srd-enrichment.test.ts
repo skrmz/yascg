@@ -8,8 +8,7 @@ import {
   readFixture,
 } from "../../scripts/srd/enrichment.ts";
 import { buildSrdArtifacts } from "../../scripts/normalize-srd.ts";
-import { bundledSrdSpellSchema, cachedBundledSrdSpellSchema } from "../domain/srd-mechanics.ts";
-import { spellSchema, type Spell } from "../domain/spells.ts";
+import { spellSchema, cachedBundledSrdSpellSchema, type Spell } from "../domain/spells.ts";
 import { createCustomSpellCopy } from "../db/custom-spells.ts";
 
 const directory = "data/srd/enrichment";
@@ -127,20 +126,22 @@ describe("SRD mechanics audit", () => {
             : value,
         );
         expect(spell.mechanics).toEqual(expected);
-        expect(bundledSrdSpellSchema.parse(spell)).toEqual(spell);
+        expect(spellSchema.parse(spell)).toEqual(spell);
       }
     }
     expect(english).toHaveLength(339);
     expect(new Set(english.map(({ id }) => id)).size).toBe(339);
   });
 
-  it("keeps summaries out of custom spell schemas and accepts legacy SRD data", async () => {
+  it("preserves copied mechanics and accepts legacy SRD data", async () => {
     const orb = english.find(({ id }) => id === "srd-chromatic-orb")!;
-    const legacy = spellSchema.parse(orb);
+    const { mechanics: _mechanics, ...legacy } = orb;
     expect(legacy).not.toHaveProperty("mechanics");
-    expect(bundledSrdSpellSchema.parse(legacy)).toEqual(legacy);
-    expect(bundledSrdSpellSchema.parse(orb)).toEqual(orb);
-    expect(createCustomSpellCopy(orb)).not.toHaveProperty("mechanics");
+    expect(spellSchema.parse(legacy)).toEqual(legacy);
+    expect(spellSchema.parse(orb)).toEqual(orb);
+    const copy = createCustomSpellCopy(orb);
+    expect(copy.mechanics).toEqual(orb.mechanics);
+    expect(copy.mechanics?.events?.[0]).not.toBe(orb.mechanics?.events?.[0]);
     const { mechanicsById } = await loadEnrichment(directory, english);
     const previouslyCached = { ...orb, mechanics: mechanicsById.get(orb.id) };
     expect(cachedBundledSrdSpellSchema("en").parse(previouslyCached).mechanics).toEqual(
@@ -172,6 +173,10 @@ describe("SRD mechanics audit", () => {
       saves: [{ ability: "DEX" }],
       events: [{ amount: "8d6", outcome: "halfOnSave" }],
     });
+    expect(mechanics("forbiddance")?.material?.detail).toContain("only on the last casting");
+    expect(mechanics("forbiddance")).not.toHaveProperty("restriction");
+    expect(mechanics("create-undead")?.restriction).toBe("Cast only at night.");
+    expect(mechanics("guardian-of-faith")?.restriction).toContain("60 damage");
     expect(mechanics("ice-knife")).toMatchObject({
       attack: true,
       save: true,

@@ -176,7 +176,6 @@ const flexibleColumns: Readonly<
   components: { minimum: 5, preferred: 5, cap: 14 },
   attackSave: { minimum: 3, preferred: 6, cap: 16 },
   effect: { minimum: 4, preferred: 7, cap: 24 },
-  notes: { minimum: 4, preferred: 7, cap: 20 },
   description: { minimum: 12, preferred: 40, cap: 48 },
 };
 

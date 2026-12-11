@@ -244,7 +244,7 @@ export interface AppContextValue {
   newActiveDeck: () => Promise<DeckActionOutcome>;
   importDeck: (plan: DeckImportPlan) => Promise<DeckActionOutcome>;
 
-  saveCustomSpell: (spell: Spell) => Promise<Spell | null>;
+  saveCustomSpell: (spell: Spell, expected?: Spell) => Promise<Spell | null>;
   duplicateSpell: (id: string) => Promise<void>;
   deleteSpell: (id: string) => Promise<boolean>;
   canUndo: boolean;
@@ -1022,9 +1022,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const saveCustomSpell = useCallback(
-    async (spell: Spell): Promise<Spell | null> => {
+    async (spell: Spell, expected?: Spell): Promise<Spell | null> => {
       try {
-        const saved = await putCustomSpell(spell, collectionGeneration);
+        const saved = await putCustomSpell(spell, collectionGeneration, expected);
         publishChange("custom-spells");
         refreshAll();
         return saved;

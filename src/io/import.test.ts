@@ -22,6 +22,28 @@ beforeEach(async () => {
 });
 
 describe("custom spell import analysis", () => {
+  it("round-trips an optional mechanics snapshot and rejects malformed nested data", async () => {
+    const spell = makeCustomSpell({
+      id: "with-mechanics",
+      mechanics: { attack: false, save: true, saves: [{ ability: "WIS" }] },
+    });
+    const exported = buildCustomSpellsPayload([spell, makeCustomSpell({ id: "legacy" })]);
+    const imported = analyzeCustomImport(JSON.stringify(exported), []);
+    expect(imported.ok).toBe(true);
+    if (!imported.ok) throw new Error("Custom spell export could not be imported");
+    await applyCustomImport(imported.plan, "overwrite", new Map());
+    expect((await db.customSpells.get(spell.id))?.mechanics).toEqual(spell.mechanics);
+    expect(await db.customSpells.get("legacy")).not.toHaveProperty("mechanics");
+    expect(
+      analyzeCustomImport(
+        payload([
+          { ...spell, mechanics: { attack: true, save: false, saves: [{ ability: "WIS" }] } },
+        ]),
+        [],
+      ).ok,
+    ).toBe(false);
+  });
+
   it("accepts a valid payload", () => {
     const analysis = analyzeCustomImport(payload([makeCustomSpell({ id: "c1" })]), []);
     expect(analysis.ok).toBe(true);

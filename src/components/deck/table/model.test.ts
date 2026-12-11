@@ -64,11 +64,10 @@ describe("active deck table data", () => {
     );
     expect(
       [legacy, neither, partial, custom, unresolved].map((row) => cellText(row, "attackSave", t)),
-    ).toEqual(["?", "—", "Ranged spell attack / ?", "? / WIS save", "?"]);
-    expect(printableCells(unresolved, ["attackSave", "effect", "notes"], t)).toEqual({
+    ).toEqual(["?", "—", "Ranged spell attack / ?", "? / wisdom saving throw", "?"]);
+    expect(printableCells(unresolved, ["attackSave", "effect"], t)).toEqual({
       attackSave: "?",
       effect: "",
-      notes: "?",
     });
     for (const row of [legacy, neither, partial, custom, unresolved]) {
       expect(cellText(row, "effect", t)).toBe("");
@@ -77,7 +76,7 @@ describe("active deck table data", () => {
     }
   });
 
-  it("abbreviates simple casting times and preserves compound timings in print", () => {
+  it("shortens casting time only when enabled and preserves the qualifier", () => {
     const [action, compound] = makeTableRows(
       [
         resolved("action", makeSpell({ castingTime: "1 Bonus Action" })),
@@ -87,10 +86,62 @@ describe("active deck table data", () => {
       "en",
       t,
     );
-    expect(cellText(action, "castingTime", t)).toBe("Bonus act.");
+    expect(cellText(action, "castingTime", t)).toBe("1 Bonus Action");
+    expect(cellText(action, "castingTime", t, false, true)).toBe("1 BA");
     expect(printableCells(compound, ["castingTime"], t)).toEqual({
       castingTime: "1 minute or Ritual",
     });
+    expect(printableCells(compound, ["castingTime"], t, true)).toEqual({
+      castingTime: "1 min or Ritual",
+    });
+  });
+
+  it("formats six German columns without changing their source values or effect formulas", () => {
+    const de = i18n.getFixedT("de");
+    const [row] = makeTableRows(
+      [
+        resolved(
+          "one",
+          makeSpell({
+            school: "Evocation",
+            classes: ["Sorcerer", "Wizard"],
+            castingTime: "Reaktion ^",
+            range: "4,5 Meter",
+            mechanics: {
+              attack: true,
+              attackTypes: ["ranged"],
+              save: true,
+              saves: [{ ability: "CON", dc: 15 }, { ability: "DEX" }],
+              events: [
+                {
+                  kind: "damage",
+                  amount: "3d8",
+                  types: ["acid"],
+                  scaling: { by: "slot", above: 1, increment: "1d8" },
+                },
+              ],
+              restriction: "Schadensgrenze: 60 Schaden.",
+            },
+          }),
+        ),
+      ],
+      new Map(),
+      "de",
+      de,
+    );
+    const columns = ["school", "classes", "castingTime", "range", "attackSave", "effect"] as const;
+    const original = row.values;
+    expect(printableCells(row, [...columns], de, true)).toEqual({
+      school: "HER",
+      classes: "ZAU, MAG",
+      castingTime: "R ^",
+      range: "4,5 m",
+      attackSave: "Fernkampf-ZAng. / KO-RW · SG 15\nGE-RW",
+      effect: "3d8 SCH (Säure) · +1d8 je Zauberplatzgrad über 1\nSchadensgrenze: 60 SCH.",
+    });
+    expect(cellText(row, "attackSave", de)).toContain("Konstitutionsrettungswurf");
+    expect(cellText(row, "effect", de, false, true)).toContain("Schadensgrenze: 60 SCH.");
+    expect(row.values).toBe(original);
   });
 
   it("uses English notes in a fallback row's spell body but keeps them out of printable cells", () => {
@@ -311,7 +362,7 @@ describe("active deck table UI state", () => {
     localStorage.setItem(
       "spellCards.deckTable",
       JSON.stringify({
-        columns: ["actions", "description", "source", "obsolete"],
+        columns: ["actions", "description", "source", "obsolete", "notes"],
         filters: {
           schools: ["Evocation", "obsolete"],
           classes: ["Wizard", "obsolete"],
@@ -333,10 +384,19 @@ describe("active deck table UI state", () => {
       pageSize: 25,
       fullTable: true,
       stickyName: true,
+      abbreviateValues: false,
     });
     writeTablePreferences(
-      resetTableFilters({ ...preferences, sort: { column: "name", direction: "ascending" } }),
+      resetTableFilters({
+        ...preferences,
+        abbreviateValues: true,
+        sort: { column: "name", direction: "ascending" },
+      }),
     );
-    expect(readTablePreferences()).toEqual({ ...preferences, filters: all });
+    expect(readTablePreferences()).toEqual({
+      ...preferences,
+      filters: all,
+      abbreviateValues: true,
+    });
   });
 });

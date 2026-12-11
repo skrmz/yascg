@@ -591,6 +591,7 @@ export const en = {
     customSpellReservedId: 'Custom spell IDs must not use the reserved "srd-" prefix.',
     customSpellNotFound: 'Custom spell "{{id}}" was not found.',
     customSpellInvalid: "The custom spell is invalid and could not be saved.",
+    customSpellChanged: "This spell changed while you were editing it. Reopen it before saving.",
     undoIdInUse: 'Cannot undo: the spell ID "{{id}}" is already in use.',
     srdOverrideUnknownSpell: 'Unknown SRD spell "{{spellId}}".',
     srdOverrideUnsupportedLocale: 'Unsupported locale "{{locale}}".',
@@ -820,6 +821,12 @@ export const en = {
     descriptionField: "Description (Markdown)",
     higherLevels: "Higher levels (Markdown, optional)",
     save: "Save spell",
+    removeMechanics: {
+      title: "Remove inherited mechanics?",
+      description:
+        "Saving your manual changes will remove the mechanics summary inherited from the source spell.",
+      confirm: "Save without inherited mechanics",
+    },
     abbreviate: {
       action: "Abbreviate",
       undo: "Undo abbreviation",

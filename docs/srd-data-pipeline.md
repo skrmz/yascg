@@ -212,6 +212,8 @@ The normalizer reads the existing English and German sources and validates the t
 
 The normalizer selects each dataset's text when it creates `mechanics`. German tags use German. English supplies the text for other tags until the review has their translations. Mechanical identifiers, formulas, and scaling stay the same across datasets. The loader accepts old cached spells without mechanics and converts old bilingual mechanics to the locale of the cached file.
 
+Use `restriction` for effect or casting rules and `material.detail` for reviewed component information missing from the base material description. A material record can omit `consumed` when one boolean cannot describe all of its items. The reader and table print show supplementary material text with the base description. Effect uses reviewed scaling and effect restrictions.
+
 | File | Role |
 | --- | --- |
 | `data/srd/srd-spells-2024.json` | Authoritative English base input |

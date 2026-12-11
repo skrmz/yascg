@@ -96,6 +96,8 @@ type DraftAction = "abbreviation" | "shortDescription";
 interface UndoSnapshot {
   action: DraftAction;
   values: Partial<DraftState>;
+  trustedValues: Partial<DraftState>;
+  pairedDescription?: boolean;
 }
 
 type ActionStatus =
@@ -164,6 +166,65 @@ function unexposedComponents(components: SpellComponents): Partial<SpellComponen
   return preserved;
 }
 
+function spellFromDraft(base: Spell, draft: DraftState): Spell {
+  return {
+    ...base,
+    name: draft.name.trim(),
+    level: draft.level,
+    school: draft.school,
+    castingTime: draft.castingTime.trim(),
+    range: draft.range.trim(),
+    duration: draft.duration.trim(),
+    components: {
+      ...unexposedComponents(base.components),
+      verbal: draft.verbal,
+      somatic: draft.somatic,
+      material: draft.material,
+      ...(draft.verbalDescription.trim() !== ""
+        ? { verbalDescription: draft.verbalDescription.trim() }
+        : {}),
+      ...(draft.somaticDescription.trim() !== ""
+        ? { somaticDescription: draft.somaticDescription.trim() }
+        : {}),
+      ...(draft.material && draft.materialDescription.trim() !== ""
+        ? { materialDescription: draft.materialDescription.trim() }
+        : {}),
+      ...(draft.material && draft.materialCost.trim() !== ""
+        ? { materialCost: draft.materialCost.trim() }
+        : {}),
+      ...(draft.material && draft.materialConsumed ? { materialConsumed: true } : {}),
+    },
+    concentration: draft.concentration,
+    ritual: draft.ritual,
+    classes: draft.classes,
+    description: [draft.description],
+    ...(draft.higherLevels.trim() !== ""
+      ? { higherLevels: [draft.higherLevels] }
+      : { higherLevels: undefined }),
+    source: "Custom",
+  };
+}
+
+function hasManualChanges(
+  base: Spell,
+  candidate: Spell,
+  trustedDraft: DraftState,
+  pairedDescription: boolean,
+): boolean {
+  const initial = toDraft(spellFromDraft(base, toDraft(base)));
+  const trusted = toDraft(spellFromDraft(base, trustedDraft));
+  const current = toDraft(candidate);
+  if (pairedDescription) {
+    const sameDescription = (other: DraftState) =>
+      current.description === other.description && current.higherLevels === other.higherLevels;
+    if (!sameDescription(initial) && !sameDescription(trusted)) return true;
+  }
+  return (Object.keys(current) as (keyof DraftState)[]).some((key) => {
+    const value = JSON.stringify(current[key]);
+    return value !== JSON.stringify(initial[key]) && value !== JSON.stringify(trusted[key]);
+  });
+}
+
 function validationDescriptor(issue: ZodIssue): MessageDescriptor {
   const path = issue.path.map(String).join(".");
   const root = String(issue.path[0] ?? "");
@@ -214,9 +275,15 @@ export function CustomSpellForm({
     [spell, session.language],
   );
   const [draft, setDraft] = useState<DraftState>(() => toDraft(base));
+  const [trustedDraft, setTrustedDraft] = useState<DraftState>(() => toDraft(base));
   const [errors, setErrors] = useState<Record<string, MessageDescriptor>>({});
   const [undoStack, setUndoStack] = useState<UndoSnapshot[]>([]);
   const [actionStatus, setActionStatus] = useState<ActionStatus | null>(null);
+  const [pendingSave, setPendingSave] = useState<Spell | null>(null);
+  const [saving, setSaving] = useState(false);
+  const submitting = useRef(false);
+  const editorSession = useRef(0);
+  const saveButton = useRef<HTMLButtonElement>(null);
   const errorText = (field: string): string | undefined =>
     errors[field] ? translateMessage(t, errors[field]) : undefined;
 
@@ -230,17 +297,31 @@ export function CustomSpellForm({
   const showShortDescriptionAction = editableCopy && sourceSpellId !== undefined;
 
   useEffect(() => {
+    editorSession.current += 1;
+    setPendingSave(null);
     setUndoStack([]);
     setActionStatus(null);
     if (!open) return;
     const nextLanguage = languageRef.current;
     setSession({ language: nextLanguage });
-    setDraft(toDraft(spell ?? createCustomSpellDraft(nextLanguage)));
+    const initial = toDraft(spell ?? createCustomSpellDraft(nextLanguage));
+    setDraft(initial);
+    setTrustedDraft(initial);
     setErrors({});
   }, [open, spell]);
 
   const update = <K extends keyof DraftState>(key: K, value: DraftState[K]) => {
     setDraft((previous) => ({ ...previous, [key]: value }));
+  };
+
+  const applyTrustedAction = (
+    snapshot: UndoSnapshot,
+    changedValues: Partial<DraftState>,
+    trustedChanges: Partial<DraftState>,
+  ) => {
+    setDraft((previous) => ({ ...previous, ...changedValues }));
+    setTrustedDraft((previous) => ({ ...previous, ...trustedChanges }));
+    setUndoStack((previous) => [...previous, snapshot]);
   };
 
   const onAbbreviate = () => {
@@ -252,6 +333,8 @@ export function CustomSpellForm({
 
     const changedValues: Partial<DraftState> = {};
     const snapshot: Partial<DraftState> = {};
+    const trustedValues: Partial<DraftState> = {};
+    const trustedChanges: Partial<DraftState> = {};
     const skipped: SkippedAbbreviation[] = [];
     let changedFields = 0;
     let appliedCount = 0;
@@ -262,6 +345,8 @@ export function CustomSpellForm({
       if (!result.changed) continue;
       changedValues[key] = result.text;
       snapshot[key] = draft[key];
+      trustedValues[key] = trustedDraft[key];
+      trustedChanges[key] = transformAbbreviationText(trustedDraft[key], { locale, mode }).text;
       changedFields += 1;
       appliedCount += result.applied.reduce((total, entry) => total + entry.count, 0);
     }
@@ -271,8 +356,11 @@ export function CustomSpellForm({
       return;
     }
 
-    setDraft((previous) => ({ ...previous, ...changedValues }));
-    setUndoStack((previous) => [...previous, { action: "abbreviation", values: snapshot }]);
+    applyTrustedAction(
+      { action: "abbreviation", values: snapshot, trustedValues },
+      changedValues,
+      trustedChanges,
+    );
     setActionStatus({ kind: "abbreviationSuccess", count: appliedCount });
     if (import.meta.env.DEV && skipped.length > 0) {
       console.debug("[abbreviation]", { skipped });
@@ -307,8 +395,21 @@ export function CustomSpellForm({
       return;
     }
 
-    setDraft((previous) => ({ ...previous, ...changedValues }));
-    setUndoStack((previous) => [...previous, { action: "shortDescription", values: snapshot }]);
+    const trustedValues: Partial<DraftState> = {};
+    if (changedValues.description !== undefined)
+      trustedValues.description = trustedDraft.description;
+    if (changedValues.higherLevels !== undefined)
+      trustedValues.higherLevels = trustedDraft.higherLevels;
+    applyTrustedAction(
+      {
+        action: "shortDescription",
+        values: snapshot,
+        trustedValues,
+        pairedDescription: Boolean(higherLevels?.trim()),
+      },
+      changedValues,
+      changedValues,
+    );
     setActionStatus({ kind: "shortDescriptionApplied" });
   };
 
@@ -321,6 +422,7 @@ export function CustomSpellForm({
   const onUndo = () => {
     if (!topSnapshot) return;
     setDraft((previous) => ({ ...previous, ...topSnapshot.values }));
+    setTrustedDraft((previous) => ({ ...previous, ...topSnapshot.trustedValues }));
     setUndoStack((previous) => previous.slice(0, -1));
     setActionStatus(
       topSnapshot.action === "shortDescription"
@@ -336,43 +438,30 @@ export function CustomSpellForm({
         ? t(STATUS_KEYS.abbreviationSuccess, { count: actionStatus.count })
         : t(STATUS_KEYS[actionStatus.kind]);
 
-  const onSubmit = async () => {
-    const candidate: Spell = {
-      ...base,
-      name: draft.name.trim(),
-      level: draft.level,
-      school: draft.school,
-      castingTime: draft.castingTime.trim(),
-      range: draft.range.trim(),
-      duration: draft.duration.trim(),
-      components: {
-        ...unexposedComponents(base.components),
-        verbal: draft.verbal,
-        somatic: draft.somatic,
-        material: draft.material,
-        ...(draft.verbalDescription.trim() !== ""
-          ? { verbalDescription: draft.verbalDescription.trim() }
-          : {}),
-        ...(draft.somaticDescription.trim() !== ""
-          ? { somaticDescription: draft.somaticDescription.trim() }
-          : {}),
-        ...(draft.material && draft.materialDescription.trim() !== ""
-          ? { materialDescription: draft.materialDescription.trim() }
-          : {}),
-        ...(draft.material && draft.materialCost.trim() !== ""
-          ? { materialCost: draft.materialCost.trim() }
-          : {}),
-        ...(draft.material && draft.materialConsumed ? { materialConsumed: true } : {}),
-      },
-      concentration: draft.concentration,
-      ritual: draft.ritual,
-      classes: draft.classes,
-      description: [draft.description],
-      ...(draft.higherLevels.trim() !== ""
-        ? { higherLevels: [draft.higherLevels] }
-        : { higherLevels: undefined }),
-      source: "Custom",
-    };
+  const commit = async (candidate: Spell) => {
+    if (submitting.current) return;
+    submitting.current = true;
+    setSaving(true);
+    setPendingSave(null);
+    const sessionId = editorSession.current;
+    try {
+      const saved =
+        spell?.mechanics && !editableCopy
+          ? await saveCustomSpell(candidate, spell)
+          : await saveCustomSpell(candidate);
+      if (!saved || editorSession.current !== sessionId) return;
+      if (selectOnSave) selectSpell(saved.id);
+      onOpenChange(false);
+      onSaved?.(saved);
+    } finally {
+      submitting.current = false;
+      setSaving(false);
+    }
+  };
+
+  const onSubmit = () => {
+    if (submitting.current || pendingSave) return;
+    const candidate = spellFromDraft(base, draft);
 
     const nextErrors: Record<string, MessageDescriptor> = {};
     const maxLength = LIMITS.FREETEXT_MAX;
@@ -393,278 +482,313 @@ export function CustomSpellForm({
       }
     }
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    const saved = await saveCustomSpell(parsed.success ? parsed.data : candidate);
-    if (saved) {
-      if (selectOnSave) selectSpell(saved.id);
-      onOpenChange(false);
-      onSaved?.(saved);
+    if (!parsed.success || Object.keys(nextErrors).length > 0) return;
+    if (
+      parsed.data.mechanics &&
+      hasManualChanges(
+        base,
+        parsed.data,
+        trustedDraft,
+        undoStack.some((entry) => entry.pairedDescription),
+      )
+    ) {
+      const withoutMechanics = { ...parsed.data };
+      delete withoutMechanics.mechanics;
+      setPendingSave(withoutMechanics);
+      return;
     }
+    void commit(parsed.data);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        title={t(editableCopy ? "form.title.copy" : spell ? "form.title.edit" : "form.title.new")}
-        description={t(editableCopy ? "form.descriptionCopy" : "form.description")}
-        className="w-[min(92vw,42rem)]"
-        footer={
-          <>
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
-              {t("common.cancel")}
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
+          title={t(editableCopy ? "form.title.copy" : spell ? "form.title.edit" : "form.title.new")}
+          description={t(editableCopy ? "form.descriptionCopy" : "form.description")}
+          className="w-[min(92vw,42rem)]"
+          footer={
+            <>
+              <Button variant="outline" onClick={() => onOpenChange(false)}>
+                {t("common.cancel")}
+              </Button>
+              <Button ref={saveButton} disabled={saving} onClick={onSubmit}>
+                {t("form.save")}
+              </Button>
+            </>
+          }
+        >
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <Button type="button" variant="outline" onClick={onAbbreviate}>
+              {t("form.abbreviate.action")}
             </Button>
-            <Button onClick={() => void onSubmit()}>{t("form.save")}</Button>
-          </>
-        }
-      >
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" onClick={onAbbreviate}>
-            {t("form.abbreviate.action")}
-          </Button>
-          {showShortDescriptionAction ? (
+            {showShortDescriptionAction ? (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={shortDescriptionCandidate === undefined}
+                {...(shortDescriptionCandidate === undefined
+                  ? { "aria-describedby": "cs-short-description-hint" }
+                  : {})}
+                onClick={onApplyShortDescription}
+              >
+                {t("form.shortDescription.action")}
+              </Button>
+            ) : null}
+            {showShortDescriptionAction && shortDescriptionCandidate === undefined ? (
+              <span id="cs-short-description-hint" className="text-xs text-muted-foreground">
+                {t("form.shortDescription.hint")}
+              </span>
+            ) : null}
             <Button
               type="button"
               variant="outline"
-              disabled={shortDescriptionCandidate === undefined}
-              {...(shortDescriptionCandidate === undefined
-                ? { "aria-describedby": "cs-short-description-hint" }
-                : {})}
-              onClick={onApplyShortDescription}
+              disabled={undoStack.length === 0}
+              aria-describedby="cs-abbreviation-undo-hint"
+              onClick={onUndo}
             >
-              {t("form.shortDescription.action")}
+              {undoLabel}
             </Button>
-          ) : null}
-          {showShortDescriptionAction && shortDescriptionCandidate === undefined ? (
-            <span id="cs-short-description-hint" className="text-xs text-muted-foreground">
-              {t("form.shortDescription.hint")}
+            <span id="cs-abbreviation-undo-hint" className="text-xs text-muted-foreground">
+              {t("form.abbreviate.undoHint")}
             </span>
-          ) : null}
-          <Button
-            type="button"
-            variant="outline"
-            disabled={undoStack.length === 0}
-            aria-describedby="cs-abbreviation-undo-hint"
-            onClick={onUndo}
-          >
-            {undoLabel}
-          </Button>
-          <span id="cs-abbreviation-undo-hint" className="text-xs text-muted-foreground">
-            {t("form.abbreviate.undoHint")}
-          </span>
-          {actionStatusText ? (
-            <p role="status" aria-live="polite" className="basis-full text-sm">
-              {actionStatusText}
-            </p>
-          ) : null}
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="col-span-2">
-            <Label htmlFor="cs-name">{t("form.name")}</Label>
-            <Input
-              id="cs-name"
-              value={draft.name}
-              onChange={(event) => update("name", event.target.value)}
-              aria-invalid={Boolean(errors.name)}
-            />
-            <FieldError>{errorText("name")}</FieldError>
+            {actionStatusText ? (
+              <p role="status" aria-live="polite" className="basis-full text-sm">
+                {actionStatusText}
+              </p>
+            ) : null}
           </div>
-          <div>
-            <Label htmlFor="cs-level">{t("form.level")}</Label>
-            <Input
-              id="cs-level"
-              type="number"
-              min={0}
-              max={9}
-              value={draft.level}
-              onChange={(event) => update("level", Number(event.target.value))}
-              aria-invalid={Boolean(errors.level)}
-            />
-            <FieldError>{errorText("level")}</FieldError>
-          </div>
-          <div>
-            <Label htmlFor="cs-school">{t("form.school")}</Label>
-            <NativeSelect
-              id="cs-school"
-              value={draft.school}
-              onChange={(event) => update("school", event.target.value as SpellSchool)}
-            >
-              {SPELL_SCHOOLS.map((school) => (
-                <option key={school} value={school}>
-                  {t(schoolKey(school))}
-                </option>
-              ))}
-            </NativeSelect>
-          </div>
-          <div>
-            <Label htmlFor="cs-casting">{t("spell.metadata.castingTime")}</Label>
-            <Input
-              id="cs-casting"
-              value={draft.castingTime}
-              placeholder={t("form.placeholder.castingTime")}
-              onChange={(event) => update("castingTime", event.target.value)}
-              aria-invalid={Boolean(errors.castingTime)}
-            />
-            <FieldError>{errorText("castingTime")}</FieldError>
-          </div>
-          <div>
-            <Label htmlFor="cs-range">{t("spell.metadata.range")}</Label>
-            <Input
-              id="cs-range"
-              value={draft.range}
-              placeholder={t("form.placeholder.range")}
-              onChange={(event) => update("range", event.target.value)}
-              aria-invalid={Boolean(errors.range)}
-            />
-            <FieldError>{errorText("range")}</FieldError>
-          </div>
-          <div>
-            <Label htmlFor="cs-duration">{t("spell.metadata.duration")}</Label>
-            <Input
-              id="cs-duration"
-              value={draft.duration}
-              placeholder={t("form.placeholder.duration")}
-              onChange={(event) => update("duration", event.target.value)}
-              aria-invalid={Boolean(errors.duration)}
-            />
-            <FieldError>{errorText("duration")}</FieldError>
-          </div>
-          <div className="flex items-end gap-3">
-            <Checkbox
-              label={t("spell.flag.concentration")}
-              checked={draft.concentration}
-
-              onChange={(event) => update("concentration", event.target.checked)}
-            />
-            <Checkbox
-              label={t("spell.flag.ritual")}
-              checked={draft.ritual}
-
-              onChange={(event) => update("ritual", event.target.checked)}
-            />
-          </div>
-          <div className="col-span-2 flex flex-wrap items-center gap-3">
-            <Checkbox
-              label={t("form.verbal")}
-              checked={draft.verbal}
-
-              onChange={(event) => update("verbal", event.target.checked)}
-            />
-            <Checkbox
-              label={t("form.somatic")}
-              checked={draft.somatic}
-
-              onChange={(event) => update("somatic", event.target.checked)}
-            />
-            <Checkbox
-              label={t("form.material")}
-              checked={draft.material}
-
-              onChange={(event) => update("material", event.target.checked)}
-            />
-          </div>
-          {draft.verbal ? (
+          <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <Label htmlFor="cs-verbal-desc">{t("form.verbalDescription")}</Label>
+              <Label htmlFor="cs-name">{t("form.name")}</Label>
               <Input
-                id="cs-verbal-desc"
-                value={draft.verbalDescription}
-                maxLength={LIMITS.META_MAX}
-                onChange={(event) => update("verbalDescription", event.target.value)}
+                id="cs-name"
+                value={draft.name}
+                onChange={(event) => update("name", event.target.value)}
+                aria-invalid={Boolean(errors.name)}
+              />
+              <FieldError>{errorText("name")}</FieldError>
+            </div>
+            <div>
+              <Label htmlFor="cs-level">{t("form.level")}</Label>
+              <Input
+                id="cs-level"
+                type="number"
+                min={0}
+                max={9}
+                value={draft.level}
+                onChange={(event) => update("level", Number(event.target.value))}
+                aria-invalid={Boolean(errors.level)}
+              />
+              <FieldError>{errorText("level")}</FieldError>
+            </div>
+            <div>
+              <Label htmlFor="cs-school">{t("form.school")}</Label>
+              <NativeSelect
+                id="cs-school"
+                value={draft.school}
+                onChange={(event) => update("school", event.target.value as SpellSchool)}
+              >
+                {SPELL_SCHOOLS.map((school) => (
+                  <option key={school} value={school}>
+                    {t(schoolKey(school))}
+                  </option>
+                ))}
+              </NativeSelect>
+            </div>
+            <div>
+              <Label htmlFor="cs-casting">{t("spell.metadata.castingTime")}</Label>
+              <Input
+                id="cs-casting"
+                value={draft.castingTime}
+                placeholder={t("form.placeholder.castingTime")}
+                onChange={(event) => update("castingTime", event.target.value)}
+                aria-invalid={Boolean(errors.castingTime)}
+              />
+              <FieldError>{errorText("castingTime")}</FieldError>
+            </div>
+            <div>
+              <Label htmlFor="cs-range">{t("spell.metadata.range")}</Label>
+              <Input
+                id="cs-range"
+                value={draft.range}
+                placeholder={t("form.placeholder.range")}
+                onChange={(event) => update("range", event.target.value)}
+                aria-invalid={Boolean(errors.range)}
+              />
+              <FieldError>{errorText("range")}</FieldError>
+            </div>
+            <div>
+              <Label htmlFor="cs-duration">{t("spell.metadata.duration")}</Label>
+              <Input
+                id="cs-duration"
+                value={draft.duration}
+                placeholder={t("form.placeholder.duration")}
+                onChange={(event) => update("duration", event.target.value)}
+                aria-invalid={Boolean(errors.duration)}
+              />
+              <FieldError>{errorText("duration")}</FieldError>
+            </div>
+            <div className="flex items-end gap-3">
+              <Checkbox
+                label={t("spell.flag.concentration")}
+                checked={draft.concentration}
+
+                onChange={(event) => update("concentration", event.target.checked)}
+              />
+              <Checkbox
+                label={t("spell.flag.ritual")}
+                checked={draft.ritual}
+
+                onChange={(event) => update("ritual", event.target.checked)}
               />
             </div>
-          ) : null}
-          {draft.somatic ? (
-            <div className="col-span-2">
-              <Label htmlFor="cs-somatic-desc">{t("form.somaticDescription")}</Label>
-              <Input
-                id="cs-somatic-desc"
-                value={draft.somaticDescription}
-                maxLength={LIMITS.META_MAX}
-                onChange={(event) => update("somaticDescription", event.target.value)}
+            <div className="col-span-2 flex flex-wrap items-center gap-3">
+              <Checkbox
+                label={t("form.verbal")}
+                checked={draft.verbal}
+
+                onChange={(event) => update("verbal", event.target.checked)}
+              />
+              <Checkbox
+                label={t("form.somatic")}
+                checked={draft.somatic}
+
+                onChange={(event) => update("somatic", event.target.checked)}
+              />
+              <Checkbox
+                label={t("form.material")}
+                checked={draft.material}
+
+                onChange={(event) => update("material", event.target.checked)}
               />
             </div>
-          ) : null}
-          {draft.material ? (
-            <div className="col-span-2 space-y-2">
-              <div>
-                <Label htmlFor="cs-material">{t("form.materialDescription")}</Label>
+            {draft.verbal ? (
+              <div className="col-span-2">
+                <Label htmlFor="cs-verbal-desc">{t("form.verbalDescription")}</Label>
                 <Input
-                  id="cs-material"
-                  value={draft.materialDescription}
+                  id="cs-verbal-desc"
+                  value={draft.verbalDescription}
                   maxLength={LIMITS.META_MAX}
-
-                  onChange={(event) => update("materialDescription", event.target.value)}
+                  onChange={(event) => update("verbalDescription", event.target.value)}
                 />
               </div>
-              <Collapsible defaultOpen={false}>
-                <CollapsibleTrigger asChild>
-                  <Button type="button" variant="ghost" size="sm">
-                    {t("form.advanced")}
-                  </Button>
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <div className="space-y-3 pt-2">
-                    <div>
-                      <Label htmlFor="cs-material-cost">{t("form.materialCost")}</Label>
-                      <Input
-                        id="cs-material-cost"
-                        value={draft.materialCost}
-                        maxLength={LIMITS.META_MAX}
+            ) : null}
+            {draft.somatic ? (
+              <div className="col-span-2">
+                <Label htmlFor="cs-somatic-desc">{t("form.somaticDescription")}</Label>
+                <Input
+                  id="cs-somatic-desc"
+                  value={draft.somaticDescription}
+                  maxLength={LIMITS.META_MAX}
+                  onChange={(event) => update("somaticDescription", event.target.value)}
+                />
+              </div>
+            ) : null}
+            {draft.material ? (
+              <div className="col-span-2 space-y-2">
+                <div>
+                  <Label htmlFor="cs-material">{t("form.materialDescription")}</Label>
+                  <Input
+                    id="cs-material"
+                    value={draft.materialDescription}
+                    maxLength={LIMITS.META_MAX}
 
-                        onChange={(event) => update("materialCost", event.target.value)}
+                    onChange={(event) => update("materialDescription", event.target.value)}
+                  />
+                </div>
+                <Collapsible defaultOpen={false}>
+                  <CollapsibleTrigger asChild>
+                    <Button type="button" variant="ghost" size="sm">
+                      {t("form.advanced")}
+                    </Button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <div className="space-y-3 pt-2">
+                      <div>
+                        <Label htmlFor="cs-material-cost">{t("form.materialCost")}</Label>
+                        <Input
+                          id="cs-material-cost"
+                          value={draft.materialCost}
+                          maxLength={LIMITS.META_MAX}
+
+                          onChange={(event) => update("materialCost", event.target.value)}
+                        />
+                      </div>
+                      <Checkbox
+                        label={t("form.materialConsumed")}
+                        checked={draft.materialConsumed}
+
+                        onChange={(event) => update("materialConsumed", event.target.checked)}
                       />
                     </div>
-                    <Checkbox
-                      label={t("form.materialConsumed")}
-                      checked={draft.materialConsumed}
-
-                      onChange={(event) => update("materialConsumed", event.target.checked)}
-                    />
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
+                  </CollapsibleContent>
+                </Collapsible>
+              </div>
+            ) : null}
+            <div className="col-span-2">
+              <Label>{t("form.classes")}</Label>
+              <MultiSelect<CoreClass>
+                aria-label={t("form.classes")}
+                allLabel={t("form.classesNone")}
+                options={CORE_CLASSES}
+                selected={draft.classes}
+                onChange={(classes) => update("classes", classes)}
+                getLabel={(cls) => {
+                  const key = classKey(cls);
+                  return key ? t(key) : cls;
+                }}
+              />
+              <FieldError>{errorText("classes")}</FieldError>
             </div>
-          ) : null}
-          <div className="col-span-2">
-            <Label>{t("form.classes")}</Label>
-            <MultiSelect<CoreClass>
-              aria-label={t("form.classes")}
-              allLabel={t("form.classesNone")}
-              options={CORE_CLASSES}
-              selected={draft.classes}
-              onChange={(classes) => update("classes", classes)}
-              getLabel={(cls) => {
-                const key = classKey(cls);
-                return key ? t(key) : cls;
-              }}
-            />
-            <FieldError>{errorText("classes")}</FieldError>
-          </div>
-          <div className="col-span-2">
-            <Label htmlFor="cs-description">{t("form.descriptionField")}</Label>
-            <Textarea
-              id="cs-description"
-              rows={6}
-              value={draft.description}
+            <div className="col-span-2">
+              <Label htmlFor="cs-description">{t("form.descriptionField")}</Label>
+              <Textarea
+                id="cs-description"
+                rows={6}
+                value={draft.description}
 
-              onChange={(event) => update("description", event.target.value)}
-            />
-            <FieldError>{errorText("description")}</FieldError>
-          </div>
-          <div className="col-span-2">
-            <Label htmlFor="cs-higher">{t("form.higherLevels")}</Label>
-            <Textarea
-              id="cs-higher"
-              rows={3}
-              value={draft.higherLevels}
+                onChange={(event) => update("description", event.target.value)}
+              />
+              <FieldError>{errorText("description")}</FieldError>
+            </div>
+            <div className="col-span-2">
+              <Label htmlFor="cs-higher">{t("form.higherLevels")}</Label>
+              <Textarea
+                id="cs-higher"
+                rows={3}
+                value={draft.higherLevels}
 
-              onChange={(event) => update("higherLevels", event.target.value)}
-            />
-            <FieldError>{errorText("higherLevels")}</FieldError>
+                onChange={(event) => update("higherLevels", event.target.value)}
+              />
+              <FieldError>{errorText("higherLevels")}</FieldError>
+            </div>
           </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={open && pendingSave !== null}
+        onOpenChange={(next) => !next && setPendingSave(null)}
+      >
+        <DialogContent
+          title={t("form.removeMechanics.title")}
+          description={t("form.removeMechanics.description")}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            saveButton.current?.focus();
+          }}
+          footer={
+            <>
+              <Button variant="outline" onClick={() => setPendingSave(null)}>
+                {t("common.cancel")}
+              </Button>
+              <Button onClick={() => pendingSave && void commit(pendingSave)}>
+                {t("form.removeMechanics.confirm")}
+              </Button>
+            </>
+          }
+        />
+      </Dialog>
+    </>
   );
 }

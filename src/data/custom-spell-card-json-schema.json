@@ -207,6 +207,397 @@
           "updatedAt": {
             "type": "integer",
             "description": "Optional last-updated Unix timestamp in milliseconds."
+          },
+          "mechanics": {
+            "description": "Optional localized snapshot of reviewed spell mechanics.",
+            "type": "object",
+            "properties": {
+              "attack": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "save": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "attackTypes": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "melee",
+                    "ranged"
+                  ]
+                }
+              },
+              "attackCondition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "saves": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ability": {
+                      "type": "string",
+                      "enum": [
+                        "STR",
+                        "DEX",
+                        "CON",
+                        "INT",
+                        "WIS",
+                        "CHA"
+                      ]
+                    },
+                    "dc": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "condition": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "repeat": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ability"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "events": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string",
+                          "pattern": "^(?:\\d+d\\d+|\\d+)(?: \\+ (?:MOD|\\d+))?$"
+                        },
+                        "condition": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "scaling": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "by": {
+                                  "type": "string",
+                                  "const": "slot"
+                                },
+                                "above": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 8
+                                },
+                                "increment": {
+                                  "type": "string",
+                                  "pattern": "^\\d+(?:d\\d+)?$"
+                                }
+                              },
+                              "required": [
+                                "by",
+                                "above",
+                                "increment"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "by": {
+                                  "type": "string",
+                                  "const": "character"
+                                },
+                                "levels": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "increment": {
+                                  "type": "string",
+                                  "pattern": "^\\d+(?:d\\d+)?$"
+                                }
+                              },
+                              "required": [
+                                "by",
+                                "levels",
+                                "increment"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "kind": {
+                          "type": "string",
+                          "const": "damage"
+                        },
+                        "types": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "acid",
+                              "bludgeoning",
+                              "cold",
+                              "fire",
+                              "force",
+                              "lightning",
+                              "necrotic",
+                              "piercing",
+                              "poison",
+                              "psychic",
+                              "radiant",
+                              "slashing",
+                              "thunder"
+                            ]
+                          }
+                        },
+                        "chooseType": {
+                          "type": "boolean"
+                        },
+                        "outcome": {
+                          "type": "string",
+                          "enum": [
+                            "halfOnSave",
+                            "noneOnSave",
+                            "halfOnMiss"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "kind",
+                        "types"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string",
+                          "pattern": "^(?:\\d+d\\d+|\\d+)(?: \\+ (?:MOD|\\d+))?$"
+                        },
+                        "condition": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "scaling": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "by": {
+                                  "type": "string",
+                                  "const": "slot"
+                                },
+                                "above": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 8
+                                },
+                                "increment": {
+                                  "type": "string",
+                                  "pattern": "^\\d+(?:d\\d+)?$"
+                                }
+                              },
+                              "required": [
+                                "by",
+                                "above",
+                                "increment"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "by": {
+                                  "type": "string",
+                                  "const": "character"
+                                },
+                                "levels": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "increment": {
+                                  "type": "string",
+                                  "pattern": "^\\d+(?:d\\d+)?$"
+                                }
+                              },
+                              "required": [
+                                "by",
+                                "levels",
+                                "increment"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "kind": {
+                          "type": "string",
+                          "const": "healing"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "effect": {
+                "type": "string",
+                "minLength": 1
+              },
+              "material": {
+                "type": "object",
+                "properties": {
+                  "cost": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minimum": {
+                    "type": "boolean"
+                  },
+                  "consumed": {
+                    "type": "boolean"
+                  },
+                  "item": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              "targetScaling": {
+                "type": "object",
+                "properties": {
+                  "above": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "additional": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "above",
+                  "additional"
+                ],
+                "additionalProperties": false
+              },
+              "restriction": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "attack",
+              "save"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "attackTypes"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "attackCondition"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "attack": {
+                      "const": true
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "saves"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "save": {
+                      "const": true
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "material"
+                  ],
+                  "properties": {
+                    "material": {
+                      "required": [
+                        "minimum"
+                      ],
+                      "properties": {
+                        "minimum": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "material": {
+                      "required": [
+                        "cost"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         "required": [

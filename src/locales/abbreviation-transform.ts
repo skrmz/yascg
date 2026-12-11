@@ -635,7 +635,7 @@ function plainProtectedRanges(text: string): Uint8Array {
  */
 export function transformAbbreviationText(
   text: string,
-  options: { locale: string; mode: AbbreviationTextMode },
+  options: { locale: string; mode: AbbreviationTextMode; allowedIds?: ReadonlySet<AbbreviationId> },
 ): AbbreviationTransformResult {
   if (text === "" || abbreviationCatalog(options.locale) === null) {
     return { text, applied: [], skipped: [], changed: false };
@@ -643,6 +643,9 @@ export function transformAbbreviationText(
 
   const locale = options.locale as AbbreviationLocale;
   const matcher = matcherFor(locale);
+  const eligible = options.allowedIds
+    ? matcher.eligible.filter(({ entry }) => options.allowedIds?.has(entry.id))
+    : matcher.eligible;
   const mask =
     options.mode === "markdown" ? markdownProtectedRanges(text) : plainProtectedRanges(text);
 
@@ -658,17 +661,14 @@ export function transformAbbreviationText(
       continue;
     }
 
-    const appliedMatch = matchAt(text, cursor, mask, matcher.eligible, locale);
-    if (
-      appliedMatch &&
-      !isPartOfLongerPhrase(text, cursor, appliedMatch, matcher.eligible, locale)
-    ) {
+    const appliedMatch = matchAt(text, cursor, mask, eligible, locale);
+    if (appliedMatch && !isPartOfLongerPhrase(text, cursor, appliedMatch, eligible, locale)) {
       if (appliedMatch.entry.quantityPrefix) {
         const quantity = matchQuantityAfter(
           text,
           cursor + appliedMatch.surface.length,
           mask,
-          matcher.eligible,
+          eligible,
           locale,
         );
         if (!quantity) {
