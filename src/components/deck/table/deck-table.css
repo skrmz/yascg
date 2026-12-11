@@ -377,22 +377,12 @@
     white-space: normal;
   }
 }
-.deck-table-compact-fields,
-.deck-table-summary-details {
+.deck-table-compact-fields {
   display: grid;
   gap: 0.25rem 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
 
-.deck-table-compact-fields dt,
-.deck-table-summary-details dt {
+.deck-table-compact-fields dt {
   font-weight: 600;
-}
-
-.deck-table-summary-details {
-  margin-bottom: 1rem;
-}
-
-.deck-table-summary-details dd {
-  white-space: pre-line;
 }

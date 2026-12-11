@@ -523,6 +523,7 @@ export const de = {
       "Dieser Deck-Eintrag hat sich geändert. Öffne den Editor erneut, um die Notizen zu bearbeiten.",
     editNotes: "Komponentennotizen bearbeiten",
     openPreview: "Vorschau öffnen",
+    mechanicsSummary: "Spielmechanik",
     close: "Schließen",
     title: "Zaubervorschau",
     empty: "Wähle einen Zauber aus, um seine Karte anzuzeigen.",

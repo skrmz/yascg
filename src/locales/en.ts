@@ -514,6 +514,7 @@ export const en = {
     notesChanged: "This deck entry has changed. Reopen the editor to update its notes.",
     editNotes: "Edit component notes",
     openPreview: "Open Preview",
+    mechanicsSummary: "Mechanics summary",
     close: "Close",
     title: "Spell preview",
     empty: "Select a spell to preview its card.",

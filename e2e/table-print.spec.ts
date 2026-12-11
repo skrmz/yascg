@@ -80,6 +80,7 @@ test("print continues long rows with repeated headers and fits all columns on ea
   const row = page.getByRole("row").filter({ hasText: "Long table test spell" });
   await row.getByRole("button", { name: /Read full spell/ }).click();
   const reader = page.getByRole("dialog");
+  await reader.getByRole("button", { name: "Mechanics summary" }).click();
   const detailsEffect = reader
     .locator(".deck-table-summary-details > div")
     .filter({ has: page.getByText("Effect", { exact: true }) });

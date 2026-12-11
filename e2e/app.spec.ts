@@ -163,12 +163,29 @@ test("opens spell details from the persistent header button", async ({ page }) =
     .click();
 
   const details = page.getByRole("region", { name: "Spell preview" });
+  await expect(page.getByRole("button", { name: "List", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await details.getByRole("button", { name: "Show details" }).click();
 
   const dialog = page.getByRole("dialog", { name: "Fireball" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText("Casting Time")).toBeVisible();
   await expect(dialog.getByText("Level 3 \u00b7 Evocation")).toBeVisible();
+
+  const disclosure = dialog.getByRole("button", { name: "Mechanics summary" });
+  const summary = dialog.locator(".spell-details-content + div .deck-table-summary-details");
+  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+  await expect(summary).toBeHidden();
+  await disclosure.press("Space");
+  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+  await expect(summary).toBeVisible();
+  await expect(summary.locator("dt")).toHaveText(["Attack / Save", "Effect", "Notes"]);
+  await expect(summary).toContainText("8d6");
+  await disclosure.press("Enter");
+  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+  await expect(summary).toBeHidden();
 
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(dialog).toHaveCount(0);

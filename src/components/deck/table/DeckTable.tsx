@@ -34,7 +34,6 @@ import {
   type TableSort,
 } from "./model.ts";
 import "./deck-table.css";
-import { SUMMARY_COLUMNS } from "./mechanics.ts";
 
 const SORT_COLUMNS = DATA_COLUMNS.filter(canSort);
 
@@ -591,16 +590,7 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
                 }
               : undefined
           }
-        >
-          <dl className="deck-table-summary-details">
-            {SUMMARY_COLUMNS.map((column) => (
-              <div key={column}>
-                <dt>{t(`deckTable.column.${column}`)}</dt>
-                <dd>{cellText(detailsRow, column, t, true)}</dd>
-              </div>
-            ))}
-          </dl>
-        </SpellDetailsDialog>
+        />
       ) : null}
       {detailsRow && !detailsRow.spell ? (
         <Dialog open={active} onOpenChange={(open) => !open && setDetails(null)}>

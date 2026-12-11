@@ -708,6 +708,8 @@ migration keep the token absent and block Save until the user uses Open or Save 
   found neither. Attack / Save and Notes use question marks for unknown values. A custom
   spell can show its explicit save ability. Unresolved references use question marks in
   Attack / Save and Notes.
+- Spell details in List and Table show a collapsed **Mechanics summary** below the full rules.
+  Expand it to read Attack / Save, Effect, and Notes.
 - Effect uses the reviewed summary or the first verified damage or healing event. Open the
   spell from the row to read secondary events and conditions. Table print includes these
   conditions. Effect stays blank when no reviewed value is available, including for custom

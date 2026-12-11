@@ -120,9 +120,19 @@ test("reviewed spell columns and keyboard details work in German offline", async
   await details.focus();
   await page.keyboard.press("Enter");
   const reader = page.getByRole("dialog");
-  await expect(reader).toContainText("Bei einem Treffer kann die Kugel");
+  await expect(reader.locator(".spell-details-content")).toContainText(
+    "Bei einem Treffer erleidet das Ziel 3W8 Schaden",
+  );
+  const disclosure = reader.getByRole("button", { name: "Spielmechanik" });
+  const summary = reader.locator(".spell-details-content + div .deck-table-summary-details");
+  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+  await expect(summary).toBeHidden();
+  await disclosure.press("Enter");
+  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
+  await expect(summary).toBeVisible();
+  await expect(summary).toContainText("Bei einem Treffer kann die Kugel");
   for (const type of ["Säure", "Kälte", "Feuer", "Blitz", "Gift", "Schall"]) {
-    await expect(reader.locator(".deck-table-summary-details")).toContainText(type);
+    await expect(summary).toContainText(type);
   }
   await page.keyboard.press("Escape");
   await expect(details).toBeFocused();
