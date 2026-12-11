@@ -21,6 +21,7 @@ import {
   deckEntrySchema,
   savedDeckSchema,
 } from "@/domain/deck";
+import { migrateLegacyComponentNotes } from "@/domain/component-notes.ts";
 import { isReservedSrdId, newUuid } from "@/domain/ids";
 import {
   LIMITS,
@@ -29,13 +30,13 @@ import {
   spellSchema,
   srdSpellOverrideSchema,
 } from "@/domain/spells";
-import type { SrdOverrideValidationContext } from "@/domain/srd-overrides.ts";
+import type { Spell } from "@/domain/spells";
 import { AppError, message, type MessageDescriptor } from "@/locales/messages.ts";
 import { loadLanguageDataset, loadManifest } from "@/services/data/load.ts";
 import { downloadText, exportDateStamp } from "./export.ts";
 
 export const COMPLETE_BACKUP_TYPE = "yascg-complete-backup";
-export const COMPLETE_BACKUP_VERSION = 2;
+export const COMPLETE_BACKUP_VERSION = 3;
 
 // IndexedDB distinguishes an absent optional field from an own property set
 // to undefined. V1 uses JSON null for the latter on known optional fields.
@@ -126,12 +127,15 @@ const overrideSchema = srdSpellOverrideSchema.strict().extend({
   somaticDescription: optional(metadataText),
 });
 
-const backupV1Schema = z.strictObject({
+const collectionSchema = z.strictObject({
   type: z.literal(COMPLETE_BACKUP_TYPE),
-  version: z.literal(1),
   activeDeck: activeSchema,
   savedDecks: z.array(savedSchema).refine((records) => unique(records, (record) => record.id)),
   customSpells: z.array(customSchema).refine((records) => unique(records, (record) => record.id)),
+});
+
+const backupV1Schema = collectionSchema.extend({
+  version: z.literal(1),
   srdSpellOverrides: z
     .array(overrideSchema)
     .refine((records) =>
@@ -139,45 +143,57 @@ const backupV1Schema = z.strictObject({
     ),
 });
 
+const backgroundFields = {
+  personalBackgrounds: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(PERSONAL_BACKGROUND_ID),
+        name: nonblank(BACKGROUND_NAME_MAX),
+        jpeg: z
+          .string()
+          .min(1)
+          .max(Math.ceil(BACKGROUND_JPEG_MAX_BYTES / 3) * 4),
+      }),
+    )
+    .refine((images) => unique(images, (image) => image.id)),
+  personalBackgroundId: z.string().regex(PERSONAL_BACKGROUND_ID).nullable().default(null),
+};
+
+function hasSelectedBackground({
+  personalBackgrounds,
+  personalBackgroundId,
+}: {
+  personalBackgrounds: { id: string }[];
+  personalBackgroundId: string | null;
+}): boolean {
+  return (
+    personalBackgroundId === null ||
+    personalBackgrounds.some(({ id }) => id === personalBackgroundId)
+  );
+}
+
 const backupV2Schema = backupV1Schema
-  .extend({
-    version: z.literal(COMPLETE_BACKUP_VERSION),
-    personalBackgrounds: z
-      .array(
-        z.strictObject({
-          id: z.string().regex(PERSONAL_BACKGROUND_ID),
-          name: nonblank(BACKGROUND_NAME_MAX),
-          jpeg: z
-            .string()
-            .min(1)
-            .max(Math.ceil(BACKGROUND_JPEG_MAX_BYTES / 3) * 4),
-        }),
-      )
-      .refine((images) => unique(images, (image) => image.id)),
-    personalBackgroundId: z.string().regex(PERSONAL_BACKGROUND_ID).nullable().default(null),
-  })
-  .refine(
-    ({ personalBackgrounds, personalBackgroundId }) =>
-      personalBackgroundId === null ||
-      personalBackgrounds.some(({ id }) => id === personalBackgroundId),
-    { path: ["personalBackgroundId"] },
-  );
+  .extend({ version: z.literal(2), ...backgroundFields })
+  .refine(hasSelectedBackground, { path: ["personalBackgroundId"] });
 
-const backupSchema = z.discriminatedUnion("version", [backupV1Schema, backupV2Schema]);
+const backupV3Schema = collectionSchema
+  .extend({ version: z.literal(COMPLETE_BACKUP_VERSION), ...backgroundFields })
+  .refine(hasSelectedBackground, { path: ["personalBackgroundId"] });
 
-export type CompleteBackup = Omit<
-  Awaited<ReturnType<typeof readCollectionSnapshot>>["collection"],
-  "activeDeck" | "personalBackgrounds" | "personalBackgroundId"
-> & {
-  type: typeof COMPLETE_BACKUP_TYPE;
-  activeDeck: z.infer<typeof activeSchema>;
-} & (
-    | { version: 1 }
-    | Pick<
-        z.infer<typeof backupV2Schema>,
-        "version" | "personalBackgrounds" | "personalBackgroundId"
-      >
-  );
+const backupSchema = z.discriminatedUnion("version", [
+  backupV1Schema,
+  backupV2Schema,
+  backupV3Schema,
+]);
+type BackupWithSpells<T> = T extends { customSpells: unknown }
+  ? Omit<T, "customSpells"> & { customSpells: Spell[] }
+  : never;
+export type CompleteBackup = BackupWithSpells<z.infer<typeof backupSchema>>;
+
+interface SrdOverrideValidationContext {
+  srdSpellsById: ReadonlyMap<string, Spell>;
+  supportedLocales: readonly string[];
+}
 
 export class BackupCompatibilityError extends AppError {
   constructor(readonly issues: MessageDescriptor[]) {
@@ -231,7 +247,7 @@ export function parseCompleteBackup(text: string): CompleteBackup {
   if (!("version" in raw) || typeof raw.version !== "number" || !Number.isInteger(raw.version)) {
     throw new AppError(message("backup.invalidVersion"));
   }
-  if (raw.version !== 1 && raw.version !== COMPLETE_BACKUP_VERSION) {
+  if (raw.version !== 1 && raw.version !== 2 && raw.version !== COMPLETE_BACKUP_VERSION) {
     throw new AppError(message("backup.unsupportedVersion", { version: raw.version }));
   }
   const result = backupSchema.safeParse(raw);
@@ -274,12 +290,10 @@ export function validateBackupOverrides(
   { srdSpellsById, supportedLocales }: SrdOverrideValidationContext,
 ): void {
   const issues: MessageDescriptor[] = [];
-  for (const {
-    spellId,
-    locale,
-    verbalDescription,
-    somaticDescription,
-  } of backup.srdSpellOverrides) {
+  for (const { spellId, locale, verbalDescription, somaticDescription } of "srdSpellOverrides" in
+  backup
+    ? backup.srdSpellOverrides
+    : []) {
     const spell = srdSpellsById.get(spellId);
     const reasons: MessageDescriptor[] = [];
     if (!isReservedSrdId(spellId) || spell?.source !== "SRD-5.2.1") {
@@ -325,7 +339,7 @@ export async function exportCompleteBackup(): Promise<void> {
     const url = await backgroundDataUrl(image);
     encodedImages.push({ ...metadata, jpeg: url.slice(url.indexOf(",") + 1) });
   }
-  const backup: CompleteBackup = {
+  const backup: Extract<CompleteBackup, { version: 3 }> = {
     type: COMPLETE_BACKUP_TYPE,
     version: COMPLETE_BACKUP_VERSION,
     ...collection,
@@ -333,7 +347,8 @@ export async function exportCompleteBackup(): Promise<void> {
     personalBackgrounds: encodedImages,
   };
   let hasNegativeZero = false;
-  const text = JSON.stringify(backup, (_, value: unknown) => {
+  const text = JSON.stringify(backup, (key, value: unknown) => {
+    if (key === "componentNotes" && value === undefined) return undefined;
     if (Object.is(value, -0)) hasNegativeZero = true;
     return value === undefined ? null : value;
   });
@@ -349,9 +364,9 @@ function stringifyWithSignedZero(value: unknown): string {
   if (Object.is(value, -0)) return "-0";
   if (Array.isArray(value)) return `[${value.map(stringifyWithSignedZero).join(",")}]`;
   if (value !== null && typeof value === "object") {
-    const members = Object.entries(value).map(
-      ([key, entry]) => `${JSON.stringify(key)}:${stringifyWithSignedZero(entry)}`,
-    );
+    const members = Object.entries(value)
+      .filter(([key, entry]) => key !== "componentNotes" || entry !== undefined)
+      .map(([key, entry]) => `${JSON.stringify(key)}:${stringifyWithSignedZero(entry)}`);
     return `{${members.join(",")}}`;
   }
   return JSON.stringify(value);
@@ -362,7 +377,7 @@ export interface RestoreReview {
   activeEntries: number;
   savedDecks: number;
   customSpells: number;
-  overrides: number;
+  componentNotes: number;
   personalBackgrounds: number;
   removesPersonalBackgrounds: boolean;
   commit: () => Promise<void>;
@@ -374,7 +389,7 @@ export async function reviewCompleteBackup(
 ): Promise<RestoreReview> {
   const backup = parseCompleteBackup(text);
   const images: PersonalBackground[] = [];
-  if (backup.version === COMPLETE_BACKUP_VERSION) {
+  if (backup.version !== 1) {
     for (const { id, name, jpeg } of backup.personalBackgrounds) {
       try {
         images.push({ id, name, image: await decodeBackgroundJpeg(jpeg) });
@@ -383,9 +398,19 @@ export async function reviewCompleteBackup(
       }
     }
   }
-  if (backup.srdSpellOverrides.length > 0) {
-    validateBackupOverrides(backup, await loadContext());
-  }
+  const legacyOverrides = "srdSpellOverrides" in backup ? backup.srdSpellOverrides : [];
+  if (legacyOverrides.length > 0) validateBackupOverrides(backup, await loadContext());
+  const migrated = migrateLegacyComponentNotes(
+    legacyOverrides,
+    backup.activeDeck,
+    backup.savedDecks,
+  );
+  const collection = {
+    ...backup,
+    activeDeck: migrated.activeDeck ?? backup.activeDeck,
+    savedDecks: migrated.savedDecks,
+  };
+  const reviewedDecks = [collection.activeDeck, ...collection.savedDecks];
   await openCollectionStorage();
   const { changeToken, existingImages } = await db.transaction(
     "r",
@@ -400,10 +425,12 @@ export async function reviewCompleteBackup(
     activeEntries: backup.activeDeck.entries.length,
     savedDecks: backup.savedDecks.length,
     customSpells: backup.customSpells.length,
-    overrides: backup.srdSpellOverrides.length,
+    componentNotes: reviewedDecks
+      .flatMap(({ entries }) => entries)
+      .reduce((count, entry) => count + Object.keys(entry.componentNotes ?? {}).length, 0),
     personalBackgrounds: images.length,
     removesPersonalBackgrounds: backup.version === 1 && existingImages > 0,
-    commit: () => replaceCollection(backup, images, changeToken),
+    commit: () => replaceCollection(collection, images, changeToken),
   };
 }
 
@@ -421,10 +448,8 @@ async function replaceCollection(
     await db.activeDeck.add(backup.activeDeck);
     await db.savedDecks.bulkAdd(backup.savedDecks);
     await db.customSpells.bulkAdd(backup.customSpells);
-    await db.srdSpellOverrides.bulkAdd(backup.srdSpellOverrides);
     await db.personalBackgrounds.bulkAdd(images);
-    const selected =
-      backup.version === COMPLETE_BACKUP_VERSION ? backup.personalBackgroundId : null;
+    const selected = backup.version === 1 ? null : backup.personalBackgroundId;
     await db.collectionMetadata.put({
       id: "collection",
       generation: newUuid(),

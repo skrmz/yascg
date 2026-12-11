@@ -14,7 +14,7 @@ and printing settings, see the [README](../README.md).
 | [SRD data pipeline](srd-data-pipeline.md)                      | Raw source shape, normalization, translations, generated artifacts, migrations, subclass reconciliation, drift protection |
 | [Short-description import guide](short-descriptions-import.md) | Artifact validation, SRD snapshot refresh, and reviewed JSON imports                                                      |
 | [Cloudflare deployment guide](cloudflare-deployment-guide.md)  | Workers Static Assets configuration, Workers Builds, deployment operations, `compatibility_date`                          |
-| [Custom spell import guide](custom-spell-import-guide.md)      | Custom-spell JSON format, examples, collisions, SRD override import/export                                                |
+| [Custom spell import guide](custom-spell-import-guide.md)      | Custom-spell JSON format, examples, collisions, and legacy import compatibility                                                |
 | [Official subclass catalog](subclasses.md)                     | Canonical official 2024 subclass list                                                                                     |
 | [AGENTS.md](../AGENTS.md)                                      | Agent/contributor workflow, tests to run, review checklist, documentation ownership                                       |
 
@@ -134,8 +134,7 @@ Paths are relative to the repository root.
 
 - `src/domain/` — Zod schemas, types, limits, deck/baseline/status rules, ID rules, subclass
   registry, and import/export payload schemas (`payloads.ts`).
-- `src/db/` — Dexie schema v5 (`customSpells`, `savedDecks`, singleton `activeDeck`,
-  `srdSpellOverrides`) with compare-and-swap revisions, saved-snapshot revision tokens,
+- `src/db/` — Dexie collection stores with compare-and-swap revisions, saved-snapshot revision tokens,
   deck-entry normalization, and advisory `BroadcastChannel` notifications.
 - `src/services/data/` — manifest/dataset loading, language preference, search and filters, and
   deck reference resolution. The loader also fetches and validates the optional short-description
@@ -322,7 +321,7 @@ in the [custom spell import guide](custom-spell-import-guide.md). Implementation
 - `src/io/export.ts` — payload builders plus `downloadText` (raw text) and `downloadJson`
   (pretty-printed payload) download helpers.
 - `src/io/import-deck.ts`, `src/io/import-custom.ts` — full-payload validation, collision
-  analysis, ID remapping, override validation, and atomic commit paths.
+  analysis, ID remapping, legacy record warnings, and atomic commit paths.
 - `src/components/import-export/DeckImportExportDialog.tsx` — deck import/export dialog.
 - `src/components/import-export/CustomSpellImportExportDialog.tsx` — custom-spell dialog,
   triggered from `LibraryPane` by **Custom spell import/export** (next to **Create custom
@@ -333,10 +332,10 @@ in the [custom spell import guide](custom-spell-import-guide.md). Implementation
   what the user copies and remains directly importable.
 - Both dialogs share presentation helpers in `components/import-export/shared.tsx` but keep
   separate analysis, validation, and commit paths.
-- Custom spells persist in the Dexie `customSpells` table; SRD component-text overrides persist
-  per `[spellId+locale]` in `srdSpellOverrides` (added by the additive `version(2)` migration).
-  The override merge happens at read time over the loaded dataset and never mutates the shared
-  dataset cache or `src/data/**`.
+- `src/domain/component-notes.ts` defines note validation, read-time overlays, and shared
+  legacy migration for the Dexie upgrade and complete-backup restore. Note edits go through
+  the active deck compare-and-swap transaction. The database upgrade moves metadata to
+  `collectionMetadataWithNotes` and uses the guarded old key path to abort older writes.
 
 ## Localization
 
@@ -370,7 +369,7 @@ Product-level switching and confirmation behavior is owned by
   `document.documentElement.lang` follows the resolved UI locale (`applyDocumentLanguage` in
   `src/i18n.ts`).
 - Bundled, unmodified SRD content carries its actual dataset language via
-  `resolveContentLanguage`; custom spells, imported content, and SRD overrides can mix author
+  `resolveContentLanguage`; custom spells and imported content can mix author
   languages and therefore omit a content `lang`. Card fitting re-measures on locale change, so
   switching languages never leaves stale measurements.
 - Custom-spell abbreviation is user-triggered in `CustomSpellForm`. `session.language` captures the
@@ -453,7 +452,7 @@ settings are in the [README](../README.md#printing). Implementation details:
   authored short forms `A`, `BA`/`B`, `R`, `MIN`/`HR`, `min`, and `Std.` (with a Unicode boundary
   after the unit token); rendering never invokes the abbreviation transformer. Compact fit blocks
   are both the measured and printed blocks. `src/cards/fingerprint.ts` keys the cache with design,
-  content fingerprint (including overrides), and that block fingerprint.
+  content fingerprint (including component notes), and that block fingerprint.
 - `src/locales/abbreviations.ts` maps schools, core classes, and V/S/M components to shared catalog
   semantic IDs; `.short` is display text and `.full` is the accessible/tooltip/legend text. It
   builds each locale catalog from that locale's own definitions in `abbreviations-en.ts` /
@@ -543,6 +542,6 @@ open card printing and verify the original deck order.
 
 ## Limitations
 
-User-facing limitations (SRD-only content, local SRD notes, no accounts/sync/PDF/card backs,
+User-facing limitations (SRD-only content, per-deck component notes, no accounts/sync/PDF/card backs,
 and print variability) are documented in the [README](../README.md#limitations). Product scope
 exclusions are in [MAIN-spec §1](specs/MAIN-spec.md#1-purpose-and-scope).

@@ -7,6 +7,10 @@ import { translateMessage } from "@/locales/messages.ts";
 import { Header } from "./Header.tsx";
 import { SectionErrorBoundary } from "./ErrorBoundary.tsx";
 import { LibraryPane } from "./library/LibraryPane.tsx";
+import {
+  ComponentNotesDialog,
+  type ComponentNotesSession,
+} from "./details/ComponentNotesDialog.tsx";
 import { DetailsPane } from "./details/DetailsPane.tsx";
 import { DeckPane } from "./deck/DeckPane.tsx";
 import { SpellDetailsDialog } from "./details/SpellDetailsDialog.tsx";
@@ -90,6 +94,7 @@ export function AppShell() {
     sequence: number;
   }>();
   const [inspection, setInspection] = useState<{ id: string; generation: string } | null>(null);
+  const [notesSession, setNotesSession] = useState<ComponentNotesSession | null>(null);
   const inspectionTrigger = useRef<HTMLElement | null>(null);
   const previewExit = useRef(false);
   const focusCards = useRef(false);
@@ -125,8 +130,11 @@ export function AppShell() {
       // The switch remains usable when browser storage is unavailable.
     }
   };
-  const openPreview = (spellId?: string, moveFocus = true) => {
-    if (spellId) selectSpell(spellId);
+  const openPreview = (spellId?: string, moveFocus = true, entryId?: string) => {
+    if (spellId) {
+      if (entryId === undefined) selectSpell(spellId);
+      else selectSpell(spellId, entryId);
+    }
     previewExit.current = true;
     setInspection(null);
     choosePresentation("list");
@@ -232,7 +240,7 @@ export function AppShell() {
           const sourceStaysVisible =
             (options?.source === "library" && mode !== "compact") ||
             (options?.source === "deck" && wide);
-          openPreview(options?.spellId, !sourceStaysVisible);
+          openPreview(options?.spellId, !sourceStaysVisible, options?.entryId);
         }}
       >
         <WorkspaceLayoutContext.Provider value={mode}>
@@ -334,6 +342,7 @@ export function AppShell() {
                   ]}
                 >
                   <DetailsPane
+                    onEditComponentNotes={setNotesSession}
                     previewActive={paneVisible("details") && !tableVisible}
                     appearanceRequest={
                       appearanceRequest?.generation === collectionGeneration
@@ -373,6 +382,9 @@ export function AppShell() {
               </TabsContent>
             </Tabs>
           </main>
+          {notesSession && (
+            <ComponentNotesDialog session={notesSession} onClose={() => setNotesSession(null)} />
+          )}
           {inspectedSpell ? (
             <SpellDetailsDialog
               spell={inspectedSpell}

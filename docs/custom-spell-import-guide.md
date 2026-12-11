@@ -29,7 +29,6 @@ The file must be a JSON object (the import envelope) containing an array of spel
 
 - `type` — must be exactly `"custom-spells"`.
 - `spells` — array of spell records; it may be empty but is required.
-- `srdSpellOverrides` — optional; see [SRD component-text overrides](#optional-srd-component-text-overrides).
 
 The format is unversioned: there is no `version` field and no legacy or unknown-version compatibility path. The envelope is strict: unknown **top-level** keys are rejected. Unknown keys **inside a spell record** are silently discarded rather than rejected, so a typo can be lost without an error (this includes `locale` or `language`; see [Language and translations](#language-and-translations)). IDs must be unique within the file; a duplicate ID aborts the whole import.
 
@@ -205,33 +204,9 @@ Do not expect **Overwrite existing** to link versions: it replaces the stored re
 - **No partial imports.** A single invalid record rejects the whole file; fix the reported record and retry.
 - **No deck side effects.** Import never adds spells to the active deck, saves a deck, or changes saved decks.
 
-## Optional: SRD component-text overrides
+## Older custom-spell files
 
-A custom-spell file may also carry SRD spell overrides. These let you attach verbal/somatic notes to bundled SRD spells without modifying `src/data/`:
-
-```json
-{
-  "type": "custom-spells",
-  "spells": [],
-  "srdSpellOverrides": [
-    {
-      "spellId": "srd-fireball",
-      "locale": "en",
-      "verbalDescription": "Speak the final word with force"
-    }
-  ]
-}
-```
-
-Rules:
-
-- `spellId` must be an existing `srd-` ID from the loaded SRD data.
-- `locale` must be one of the app's available locales (for example `en` or `de`).
-- Only `verbalDescription` and `somaticDescription` are accepted, each max 500 chars, and only for a component the SRD spell actually has enabled.
-- An override with both descriptions empty is ignored (it does not delete an existing override).
-- If any override is invalid, the entire import aborts with a per-record error.
-
-You can omit `srdSpellOverrides` entirely. Normal app exports always include it, possibly as an empty array.
+If a file contains a legacy `srdSpellOverrides` array, the import review reports the number of records it will skip before you confirm. Valid custom spell definitions can still be imported. Deck entries now hold component notes. Use deck JSON or a complete backup to transfer them.
 
 ## Troubleshooting
 
@@ -245,7 +220,6 @@ You can omit `srdSpellOverrides` entirely. Normal app exports always include it,
 | `locale` / `language` in a spell record has no effect        | These fields are not part of the custom spell shape and are silently discarded. Language variants must be separate records with distinct IDs.                                                                                                            |
 | `… SRD-sourced records cannot be imported as custom spells.` | Set `"source": "Custom"`. SRD records are not editable through this import.                                                                                                                                                                              |
 | `The file exceeds the 5 MiB custom-spell import limit.`      | Split the file into smaller imports.                                                                                                                                                                                                                     |
-| Import button disabled                                       | The spell library and SRD validation data are still loading, or loading failed. Wait or reload, then retry.                                                                                                                                              |
 | Spell imports but the description is missing                 | Use at least one non-empty description entry; entries are rendered as Markdown and empty entries add no visible text.                                                                                                                                    |
 | Class name rejected                                          | Use an exact English core class name from the list above; translations are display-only.                                                                                                                                                                 |
 

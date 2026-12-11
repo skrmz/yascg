@@ -28,16 +28,7 @@ export function CustomSpellImportExportDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const {
-    customSpells,
-    refreshAll,
-    srdSpellOverrides,
-    englishById,
-    manifest,
-    dataLoading,
-    dataError,
-    collectionGeneration,
-  } = useApp();
+  const { customSpells, refreshAll, collectionGeneration } = useApp();
   const { t } = useTranslation();
   const [notice, setNotice] = useState<Notice | null>(null);
   const [plan, setPlan] = useState<CustomImportPlan | null>(null);
@@ -46,10 +37,6 @@ export function CustomSpellImportExportDialog({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const analysisRef = useRef(0);
 
-  // Override validation needs the loaded SRD lookup and manifest; analyzing
-  // before they arrive would misreport real spell ids as unknown.
-  const canAnalyzeCustom =
-    !dataLoading && !dataError && manifest.length > 0 && englishById.size > 0;
   const hasPendingImport = plan !== null;
 
   const resetImport = () => {
@@ -79,60 +66,29 @@ export function CustomSpellImportExportDialog({
   };
 
   const exportCustom = () => {
-    downloadJson(
-      customSpellsExportFilename(),
-      buildCustomSpellsPayload(customSpells, srdSpellOverrides),
-    );
+    downloadJson(customSpellsExportFilename(), buildCustomSpellsPayload(customSpells));
     setNotice({
       tone: "ok",
-      texts: [
-        message("importExport.exportedSpells", { count: customSpells.length }),
-        message("importExport.exportedOverrides", { count: srdSpellOverrides.length }),
-      ],
+      texts: [message("importExport.exportedSpells", { count: customSpells.length })],
     });
   };
 
   const onCustomFile = async (file: File) => {
     const requestId = ++analysisRef.current;
     setConfirmDiscard(false);
-    if (!canAnalyzeCustom) {
-      setPlan(null);
-      setNotice({
-        tone: "error",
-        texts: [dataError ?? message("importExport.error.validationUnavailable")],
-      });
-      return;
-    }
     const text = await readFileText(file);
     if (requestId !== analysisRef.current) return;
-    const analysis = analyzeCustomImport(text, customSpells, {
-      srdSpellsById: englishById,
-      supportedLocales: manifest.map((entry) => entry.code),
-    });
+    const analysis = analyzeCustomImport(text, customSpells);
     if (!analysis.ok) {
       setPlan(null);
-      const texts: MessageDescriptor[] = [analysis.error];
-      for (const entry of analysis.overrideErrors ?? []) {
-        texts.push(
-          message("importExport.error.overrideAt", {
-            index: entry.index,
-            spellId: entry.spellId || "?",
-            locale: entry.locale || "?",
-          }),
-        );
-        texts.push(entry.reason);
-      }
-      setNotice({ tone: "error", texts });
+      setNotice({ tone: "error", texts: [analysis.error] });
       return;
     }
     setPlan(analysis.plan);
     setStrategies("skip");
     setNotice({
       tone: "ok",
-      texts: [
-        message("importExport.validatedSpells", { count: analysis.plan.entries.length }),
-        message("importExport.validatedOverrides", { count: analysis.plan.overrides.length }),
-      ],
+      texts: [message("importExport.validatedSpells", { count: analysis.plan.entries.length })],
     });
   };
 
@@ -151,7 +107,6 @@ export function CustomSpellImportExportDialog({
           copied: counts.copied,
           skipped: counts.skipped,
           remapped: counts.remapped,
-          overrides: counts.overrides,
         }),
       ];
       if (plan.remaps.length > 0) {
@@ -168,11 +123,7 @@ export function CustomSpellImportExportDialog({
       const appliedSpells = counts.imported + counts.overwritten + counts.copied;
       const totalSpells = plan.entries.length;
       const hasDetails =
-        counts.overwritten > 0 ||
-        counts.copied > 0 ||
-        counts.skipped > 0 ||
-        counts.overrides > 0 ||
-        counts.remapped > 0;
+        counts.overwritten > 0 || counts.copied > 0 || counts.skipped > 0 || counts.remapped > 0;
       const description = hasDetails
         ? texts.map((text) => translateMessage(t, text)).join(" ")
         : undefined;
@@ -186,15 +137,10 @@ export function CustomSpellImportExportDialog({
             : t("importExport.customImportSuccessTitle", { count: appliedSpells }),
           description ? { description } : undefined,
         );
-      } else if (totalSpells === 0 && counts.overrides > 0) {
-        toast.success(t("importExport.customOverrideSuccessTitle", { count: counts.overrides }));
       } else {
         const details: string[] = [];
         if (counts.skipped > 0) {
           details.push(t("importExport.customImportSkippedDescription", { count: counts.skipped }));
-        }
-        if (counts.overrides > 0) {
-          details.push(t("importExport.customOverrideSuccessTitle", { count: counts.overrides }));
         }
         toast.info(t("importExport.customImportNothingTitle"), {
           description: details.length > 0 ? details.join(" ") : undefined,
@@ -237,12 +183,7 @@ export function CustomSpellImportExportDialog({
               <Button variant="secondary" size="sm" onClick={exportCustom}>
                 {t("importExport.exportCustom")}
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={!canAnalyzeCustom}
-                onClick={() => inputRef.current?.click()}
-              >
+              <Button variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
                 {t("importExport.importCustom")}
               </Button>
               <FileInput inputRef={inputRef} onFile={(file) => void onCustomFile(file)} />
@@ -276,10 +217,14 @@ export function CustomSpellImportExportDialog({
                 ) : (
                   <p>{t("importExport.noCollisions")}</p>
                 )}
-                <p>
-                  {t("importExport.appliedSpells", { count: plan.entries.length })}{" "}
-                  {t("importExport.appliedOverrides", { count: plan.overrides.length })}
-                </p>
+                {plan.skippedLegacyOverrides > 0 && (
+                  <p role="status" className="text-amber-300">
+                    {t("importExport.skippedLegacyOverrides", {
+                      count: plan.skippedLegacyOverrides,
+                    })}
+                  </p>
+                )}
+                <p>{t("importExport.appliedSpells", { count: plan.entries.length })}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button size="sm" onClick={() => void commitCustom()}>
                     {t("importExport.commitCustom")}

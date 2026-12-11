@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { withComponentNotes } from "@/domain/component-notes.ts";
 import { classSummary, materialDetailText } from "@/cards/format.ts";
 import { resolveContentLanguage } from "@/content-language.ts";
 import { CORE_CLASSES, SPELL_COMPONENT_KEYS, SPELL_SCHOOLS, type Spell } from "@/domain/spells.ts";
@@ -162,7 +163,12 @@ export function makeTableRows(
   return entries.map(({ entry, resolution }) => {
     const canonical =
       entry.reference.source === "SRD-5.2.1" ? englishById.get(entry.spellId) : undefined;
-    const spell = resolution.status === "resolved" ? resolution.spell : (canonical ?? null);
+    const spell =
+      resolution.status === "resolved"
+        ? resolution.spell
+        : canonical
+          ? withComponentNotes(canonical, entry.componentNotes?.en)
+          : null;
     const status = resolution.status === "resolved" ? "resolved" : spell ? "fallback" : "missing";
     const datasetLanguage = status === "fallback" ? "en" : language;
     const name = spell?.name ?? entry.reference.name;
@@ -394,6 +400,14 @@ export function cellText(row: TableRow, column: DataColumn, t: TFunction): strin
   return value === "" ? t("deckTable.none") : String(value);
 }
 
+export function componentDetailLines(spell: Spell, t: TFunction): string[] {
+  const { components } = spell;
+  return (["verbal", "somatic"] as const).flatMap((key) => {
+    const description = components[key] && components[`${key}Description`];
+    return description ? [`${t(componentKey(key))} ${description}`] : [];
+  });
+}
+
 export function printableCells(row: TableRow, columns: DataColumn[], t: TFunction) {
   return Object.fromEntries(
     columns.map((column) => {
@@ -402,7 +416,9 @@ export function printableCells(row: TableRow, columns: DataColumn[], t: TFunctio
         column === "name"
           ? rowNote(row, t)
           : column === "components" && row.spell
-            ? materialDetailText(row.spell, t)
+            ? [...componentDetailLines(row.spell, t), materialDetailText(row.spell, t)]
+                .filter(Boolean)
+                .join("\n")
             : null;
       return [column, detail ? `${text}\n${detail}` : text];
     }),

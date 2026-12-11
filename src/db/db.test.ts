@@ -11,6 +11,7 @@ import {
   removeEntry,
   removeEntries,
   repairEntry,
+  saveEntryComponentNotes,
   replaceEntryWithSpell,
   reorderEntries,
   reorderMatchingEntries,
@@ -27,6 +28,7 @@ import {
 } from "@/db/saved-decks.ts";
 import { deleteCustomSpell, putCustomSpell, restoreDeletedSpell } from "@/db/custom-spells.ts";
 import { isDeckDirty, type ActiveDeckRecord, type DeckEntry, type SavedDeck } from "@/domain/deck";
+import { readCollectionSnapshot } from "@/db/collection-state.ts";
 import type { CardFitMode } from "@/domain/spells";
 import { makeCustomSpell } from "@/test/fixtures/spells.ts";
 
@@ -662,7 +664,7 @@ describe("database migration", () => {
     await upgraded.open();
     try {
       expect(await upgraded.customSpells.get("c1")).toBeDefined();
-      expect(await upgraded.srdSpellOverrides.count()).toBe(0);
+      expect(await upgraded.table("collectionSrdSpellOverrides").count()).toBe(0);
       const active = await upgraded.activeDeck.get("active");
       expect(active?.entries.map((entry) => entry.spellId)).toEqual(["srd-a", "srd-b"]);
       expect(active?.revision).toBe(4);
@@ -919,4 +921,141 @@ describe("database migration", () => {
       await Dexie.delete(name);
     }
   });
+});
+
+describe("component notes persistence", () => {
+  it("rejects stale drafts and leaves the revision and token untouched for unchanged notes", async () => {
+    const entry = makeEntry("srd-note", "SRD-5.2.1", "Note");
+    await mutateActiveDeck(0, (deck) => addEntry(deck, entry));
+    const target = {
+      generation: "initial",
+      revision: 1,
+      entryId: entry.entryId,
+      spellId: entry.spellId,
+      language: "en",
+    };
+    await saveEntryComponentNotes(target, { verbal: " First " });
+    await expect(saveEntryComponentNotes(target, { verbal: "Stale" })).rejects.toBeInstanceOf(
+      DeckConflictError,
+    );
+    const before = await readCollectionSnapshot();
+    await saveEntryComponentNotes({ ...target, revision: 2 }, { verbal: " First " });
+    expect(await readCollectionSnapshot()).toStrictEqual(before);
+    const cleared = await saveEntryComponentNotes({ ...target, revision: 2 }, {});
+    expect(cleared.entries[0]).not.toHaveProperty("componentNotes");
+  });
+
+  it("retains notes for an editable copy and clears them for a repair", () => {
+    const entry = {
+      ...makeEntry("srd-note", "SRD-5.2.1", "Note"),
+      componentNotes: { en: { verbal: "Words" } },
+    };
+    const deck: ActiveDeckRecord = {
+      id: "active",
+      name: "Deck",
+      revision: 1,
+      baseline: null,
+      entries: [entry],
+    };
+    const target = {
+      spellId: "custom-copy",
+      reference: { source: "Custom" as const, name: "Copy" },
+    };
+    const copied = replaceEntryWithSpell(
+      deck,
+      { name: deck.name },
+      entry.entryId,
+      entry.spellId,
+      target,
+    );
+    expect(copied).toMatchObject({
+      status: "replaced",
+      deck: { entries: [{ componentNotes: entry.componentNotes }] },
+    });
+    expect(repairEntry(deck, entry.entryId, target).entries[0]).not.toHaveProperty(
+      "componentNotes",
+    );
+  });
+
+  it.each([false, true])(
+    "migrates both languages with dirty state %s and rolls back old-client writes",
+    async (dirty) => {
+      const name = `component-notes-${crypto.randomUUID()}`;
+      const legacy = new Dexie(name);
+      legacy.version(9).stores({
+        customSpells: "collectionWriteGuard, name, updatedAt",
+        savedDecks: "collectionWriteGuard, updatedAt",
+        activeDeck: "collectionWriteGuard",
+        srdSpellOverrides: "collectionWriteGuard, spellId, locale",
+        collectionCustomSpells: "id, name, updatedAt",
+        collectionSavedDecks: "id, updatedAt",
+        collectionActiveDeck: "id",
+        collectionSrdSpellOverrides: "[spellId+locale], spellId, locale",
+        collectionMetadata: "id",
+        personalBackgrounds: "id",
+      });
+      const entry = makeEntry("srd-note", "SRD-5.2.1", "Note");
+      const saved = { id: "saved", name: "Snapshot", entries: [entry], revision: 7, updatedAt: 12 };
+      const active: ActiveDeckRecord = {
+        id: "active",
+        name: saved.name,
+        savedDeckId: saved.id,
+        revision: 3,
+        entries: dirty ? [{ ...entry, fitMode: "auto-shrink" }] : [entry],
+        baseline: { name: saved.name, entries: saved.entries, savedRevision: saved.revision },
+      };
+      const upgraded = new SpellCardsDatabase(name);
+      try {
+        await legacy.table("collectionActiveDeck").add(active);
+        await legacy.table("collectionSavedDecks").bulkAdd([saved, { ...saved, id: "second" }]);
+        await legacy.table("collectionMetadata").add({
+          id: "collection",
+          generation: "old",
+          changeToken: "old",
+          personalBackgroundId: "selection",
+        });
+        await legacy.table("collectionSrdSpellOverrides").bulkAdd([
+          { spellId: entry.spellId, locale: "en", verbalDescription: "Words", updatedAt: 1 },
+          { spellId: entry.spellId, locale: "de", somaticDescription: "Geste", updatedAt: 2 },
+          { spellId: "srd-unmatched", locale: "en", verbalDescription: "Unused", updatedAt: 3 },
+        ]);
+        legacy.close();
+        await upgraded.open();
+        const stored = (await upgraded.activeDeck.get("active"))!;
+        const notes = { en: { verbal: "Words" }, de: { somatic: "Geste" } };
+        expect(stored).toMatchObject({
+          revision: 4,
+          savedDeckId: saved.id,
+          entries: [{ componentNotes: notes }],
+          baseline: { savedRevision: 7, entries: [{ componentNotes: notes }] },
+        });
+        expect(isDeckDirty(stored)).toBe(dirty);
+        for (const deck of await upgraded.savedDecks.toArray()) {
+          expect(deck).toMatchObject({ revision: 7, entries: [{ componentNotes: notes }] });
+        }
+        const metadata = await upgraded.collectionMetadata.get("collection");
+        expect(metadata?.generation).not.toBe("old");
+        expect(metadata?.changeToken).not.toBe("old");
+        expect(metadata?.personalBackgroundId).toBe("selection");
+        expect(await upgraded.table("collectionSrdSpellOverrides").count()).toBe(0);
+        await legacy.open();
+        const oldDeckTable = legacy.table("collectionActiveDeck");
+        const oldMetadataTable = legacy.table("collectionMetadata");
+        await expect(
+          legacy.transaction("rw", oldDeckTable, oldMetadataTable, async () => {
+            await oldDeckTable.put(active);
+            await oldMetadataTable.put({
+              id: "collection",
+              generation: "old",
+              changeToken: "stale",
+            });
+          }),
+        ).rejects.toMatchObject({ name: "DataError" });
+        expect(await upgraded.activeDeck.get("active")).toEqual(stored);
+      } finally {
+        legacy.close();
+        await upgraded.delete();
+      }
+    },
+  );
 });

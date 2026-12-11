@@ -1,7 +1,9 @@
+import { withComponentNotes } from "@/domain/component-notes.ts";
 import type { DeckEntry } from "@/domain/deck";
 import type { Spell } from "@/domain/spells";
 
 export interface ResolutionContext {
+  language?: string;
   /** Selected-language SRD spells keyed by canonical ID. */
   languageSpellsById: ReadonlyMap<string, Spell>;
   /** Canonical English SRD spells keyed by ID (used to detect missing translations). */
@@ -19,7 +21,11 @@ export function resolveEntry(entry: DeckEntry, context: ResolutionContext): Entr
   const byId =
     entry.reference.source === "Custom" ? context.customSpellsById : context.languageSpellsById;
   const spell = byId.get(entry.spellId);
-  if (spell) return { status: "resolved", spell };
+  if (spell)
+    return {
+      status: "resolved",
+      spell: withComponentNotes(spell, entry.componentNotes?.[context.language ?? "en"]),
+    };
   if (entry.reference.source === "SRD-5.2.1" && context.englishSpellsById.has(entry.spellId)) {
     return { status: "translation-unavailable", referenceName: entry.reference.name };
   }

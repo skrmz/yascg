@@ -15,6 +15,7 @@ export function readDeckPresentation(): DeckPresentation {
 export const ShowDetailsContext = createContext<
   (options?: {
     spellId?: string;
+    entryId?: string;
     trigger?: HTMLElement;
     source?: "library" | "deck" | "table";
   }) => void

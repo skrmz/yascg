@@ -569,7 +569,11 @@ export function DeckTable({ active, deckInstance, removeEntries }: DeckTableProp
               ? () => {
                   previewExit.current = true;
                   setDetails(null);
-                  showDetails({ spellId: detailsRow.spellId, source: "table" });
+                  showDetails({
+                    spellId: detailsRow.spellId,
+                    entryId: detailsRow.id,
+                    source: "table",
+                  });
                 }
               : undefined
           }

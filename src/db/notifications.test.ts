@@ -15,7 +15,7 @@ async function twoTabs() {
 }
 
 describe("cross-tab change notifications", () => {
-  it("delivers the srd-overrides change kind to another tab", async () => {
+  it("delivers the active-deck change kind to another tab", async () => {
     const { tabA, tabB } = await twoTabs();
 
     const received = new Promise<ChangeKind>((resolve, reject) => {
@@ -27,8 +27,8 @@ describe("cross-tab change notifications", () => {
       });
     });
 
-    tabA.publishChange("srd-overrides");
-    await expect(received).resolves.toBe("srd-overrides");
+    tabA.publishChange("active-deck");
+    await expect(received).resolves.toBe("active-deck");
   });
 
   it("stops delivering after the subscriber unsubscribes", async () => {
@@ -44,11 +44,11 @@ describe("cross-tab change notifications", () => {
         resolve();
       });
     });
-    tabA.publishChange("srd-overrides");
+    tabA.publishChange("active-deck");
     await first;
 
     tabA.publishChange("custom-spells");
     await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(seen).toEqual(["srd-overrides"]);
+    expect(seen).toEqual(["active-deck"]);
   });
 });

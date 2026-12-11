@@ -26,7 +26,6 @@ vi.mock("@/state/AppProvider.tsx", () => ({
   useApp: () => ({
     customSpells: [],
     refreshAll: () => undefined,
-    srdSpellOverrides: [],
     englishById: new Map([["srd-test-spell", { id: "srd-test-spell" }]]),
     manifest: [{ code: "en" }],
     dataLoading: false,
@@ -68,7 +67,7 @@ function Harness() {
 
 async function openAndAnalyzeCustomFile(
   payload = customPayload,
-  expectedText = "1 spell record will be applied. 0 override records will be applied.",
+  expectedText = "1 spell record will be applied.",
 ) {
   const user = userEvent.setup();
   render(<Harness />);
@@ -81,6 +80,35 @@ async function openAndAnalyzeCustomFile(
 }
 
 describe("CustomSpellImportExportDialog pending import handling", () => {
+  it("warns before confirmation when a legacy array contains records to skip", async () => {
+    const payload = JSON.stringify({
+      ...JSON.parse(customPayload),
+      srdSpellOverrides: [{ spellId: "srd-fireball", locale: "en", verbalDescription: "Words" }],
+    });
+    const user = await openAndAnalyzeCustomFile(payload);
+    expect(screen.getByText(/1 legacy SRD override will be skipped/)).not.toBeNull();
+    expect(importCustomMock.applyCustomImport).not.toHaveBeenCalled();
+    importCustomMock.applyCustomImport.mockResolvedValue({
+      imported: 1,
+      overwritten: 0,
+      copied: 0,
+      skipped: 0,
+      remapped: 0,
+    });
+    await user.click(screen.getByRole("button", { name: "Commit import" }));
+    expect(importCustomMock.applyCustomImport).toHaveBeenCalledWith(
+      expect.objectContaining({
+        skippedLegacyOverrides: 1,
+        entries: [
+          expect.objectContaining({ record: expect.objectContaining({ id: "custom-import-1" }) }),
+        ],
+      }),
+      "skip",
+      new Map(),
+      undefined,
+    );
+  });
+
   it("asks before closing with an analyzed import and keeps it when canceled", async () => {
     const user = await openAndAnalyzeCustomFile();
 
@@ -96,9 +124,7 @@ describe("CustomSpellImportExportDialog pending import handling", () => {
     await user.click(screen.getByRole("button", { name: "Keep reviewing" }));
 
     expect(screen.queryByText(/Closing the dialog now discards it/)).toBeNull();
-    expect(
-      screen.getByText("1 spell record will be applied. 0 override records will be applied."),
-    ).not.toBeNull();
+    expect(screen.getByText("1 spell record will be applied.")).not.toBeNull();
   });
 
   it("keeps the pending import when dismissing the dialog", async () => {
@@ -123,9 +149,7 @@ describe("CustomSpellImportExportDialog pending import handling", () => {
 
     await user.click(screen.getByRole("button", { name: "Open custom import/export" }));
 
-    expect(
-      screen.queryByText("1 spell record will be applied. 0 override records will be applied."),
-    ).toBeNull();
+    expect(screen.queryByText("1 spell record will be applied.")).toBeNull();
   });
 
   it("resets the pending import from inside the dialog", async () => {
@@ -133,9 +157,7 @@ describe("CustomSpellImportExportDialog pending import handling", () => {
 
     await user.click(screen.getByRole("button", { name: "Reset import" }));
 
-    expect(
-      screen.queryByText("1 spell record will be applied. 0 override records will be applied."),
-    ).toBeNull();
+    expect(screen.queryByText("1 spell record will be applied.")).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Close" }));
 
@@ -153,11 +175,10 @@ describe("CustomSpellImportExportDialog commit feedback", () => {
       copied: 0,
       skipped: 0,
       remapped: 0,
-      overrides: 0,
     });
     const user = await openAndAnalyzeCustomFile(
       twoSpellPayload,
-      "2 spell records will be applied. 0 override records will be applied.",
+      "2 spell records will be applied.",
     );
 
     await user.click(commit());
@@ -173,11 +194,10 @@ describe("CustomSpellImportExportDialog commit feedback", () => {
       copied: 0,
       skipped: 1,
       remapped: 0,
-      overrides: 0,
     });
     const user = await openAndAnalyzeCustomFile(
       twoSpellPayload,
-      "2 spell records will be applied. 0 override records will be applied.",
+      "2 spell records will be applied.",
     );
 
     await user.click(commit());

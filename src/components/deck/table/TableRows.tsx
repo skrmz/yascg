@@ -8,6 +8,7 @@ import {
   activeComponents,
   canSort,
   cellText,
+  componentDetailLines,
   rowNote,
   type DataColumn,
   type SortColumn,
@@ -73,6 +74,11 @@ function RowCell({ row, column }: { row: TableRow; column: DataColumn }) {
       <>
         <span aria-hidden="true">{value}</span>
         <span className="sr-only">{labels.join(", ")}</span>
+        {componentDetailLines(row.spell, t).map((line) => (
+          <span key={line} className="block [overflow-wrap:anywhere]" lang={row.contentLanguage}>
+            {line}
+          </span>
+        ))}
       </>
     ) : (
       value

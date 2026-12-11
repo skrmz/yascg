@@ -759,7 +759,11 @@ export function DeckPane({
                   }}
                   onSelect={() => {
                     if (resolution.status === "resolved") {
-                      showDetails({ spellId: resolution.spell.id, source: "deck" });
+                      showDetails({
+                        spellId: resolution.spell.id,
+                        entryId: entry.entryId,
+                        source: "deck",
+                      });
                     }
                   }}
                 />

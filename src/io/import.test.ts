@@ -4,8 +4,6 @@ import { analyzeCustomImport, applyCustomImport, ImportConflictError } from "@/i
 import { buildCustomSpellsPayload } from "@/io/export.ts";
 import { customSpellExportPayloadSchema } from "@/domain/payloads.ts";
 import { putCustomSpell, createCustomSpellCopy } from "@/db/custom-spells.ts";
-import { getSrdOverride, putSrdOverride } from "@/db/srd-overrides.ts";
-import type { SrdOverrideValidationContext } from "@/domain/srd-overrides.ts";
 import { makeCustomSpell, makeSpell } from "@/test/fixtures/spells.ts";
 
 function payload(spells: unknown[]): string {
@@ -17,23 +15,6 @@ function payloadWithOverrides(spells: unknown[], overrides?: unknown[]): string 
   if (overrides !== undefined) body.srdSpellOverrides = overrides;
   return JSON.stringify(body);
 }
-
-const srdFireball = makeSpell({
-  id: "srd-fireball",
-  components: { verbal: true, somatic: false, material: false },
-});
-
-const overrideOptions = {
-  srdSpellsById: new Map([[srdFireball.id, srdFireball]]),
-  supportedLocales: ["en", "de"],
-};
-
-const overrideContext: SrdOverrideValidationContext = {
-  srdSpellsById: overrideOptions.srdSpellsById,
-  supportedLocales: overrideOptions.supportedLocales,
-};
-
-const overrideRecord = { spellId: "srd-fireball", locale: "en", verbalDescription: "Speak" };
 
 beforeEach(async () => {
   await db.delete();
@@ -161,130 +142,39 @@ describe("custom spell import commit", () => {
   });
 });
 
-describe("custom-spell export/import with SRD overrides", () => {
-  it("exports an unversioned payload and omits updatedAt", () => {
-    const body = buildCustomSpellsPayload(
-      [makeCustomSpell({ id: "c1" })],
-      [{ spellId: "srd-fireball", locale: "en", verbalDescription: "Speak", updatedAt: 5 }],
-    );
-    expect(body).not.toHaveProperty("version");
-    expect(body.srdSpellOverrides).toHaveLength(1);
-    expect(body.srdSpellOverrides?.[0]).not.toHaveProperty("updatedAt");
+describe("custom-spell export and legacy import", () => {
+  it("exports custom spells through the original envelope", () => {
+    const body = buildCustomSpellsPayload([makeCustomSpell({ id: "c1" }), makeSpell()]);
+    expect(body).toEqual({ type: "custom-spells", spells: [makeCustomSpell({ id: "c1" })] });
     expect(customSpellExportPayloadSchema.safeParse(body).success).toBe(true);
   });
 
-  it("rejects an override that carries updatedAt (strict wire shape)", () => {
-    const malformed = {
-      type: "custom-spells",
-      spells: [],
-      srdSpellOverrides: [{ spellId: "srd-fireball", locale: "en", updatedAt: 1 }],
-    };
-    expect(customSpellExportPayloadSchema.safeParse(malformed).success).toBe(false);
-  });
-
-  it("rejects overrides that are not an array", () => {
-    const analysis = analyzeCustomImport(
-      JSON.stringify({ type: "custom-spells", spells: [], srdSpellOverrides: {} }),
-      [],
-      overrideOptions,
-    );
-    expect(analysis.ok).toBe(false);
-  });
-
-  it("round-trips overrides through export and import", async () => {
-    const text = JSON.stringify(
-      buildCustomSpellsPayload(
-        [makeCustomSpell({ id: "c1" })],
-        [{ spellId: "srd-fireball", locale: "en", verbalDescription: "Speak", updatedAt: 1 }],
-      ),
-    );
-    const analysis = analyzeCustomImport(text, [], overrideOptions);
-    expect(analysis.ok).toBe(true);
-    if (!analysis.ok) return;
-    expect(analysis.plan.overrides).toHaveLength(1);
-    const counts = await applyCustomImport(analysis.plan, "skip", new Map());
-    expect(counts.overrides).toBe(1);
-    expect((await getSrdOverride("srd-fireball", "en"))?.verbalDescription).toBe("Speak");
-  });
-
-  it("leaves local overrides unchanged when the payload has no overrides", async () => {
-    await putSrdOverride(
-      { spellId: "srd-fireball", locale: "en", verbalDescription: "Keep" },
-      overrideContext,
-    );
-    const analysis = analyzeCustomImport(payload([makeCustomSpell({ id: "c1" })]), []);
-    expect(analysis.ok).toBe(true);
-    if (!analysis.ok) return;
-    await applyCustomImport(analysis.plan, "skip", new Map());
-    expect((await getSrdOverride("srd-fireball", "en"))?.verbalDescription).toBe("Keep");
-  });
-
-  it("treats absent and empty override arrays as no-ops", async () => {
-    await putSrdOverride(
-      { spellId: "srd-fireball", locale: "en", verbalDescription: "Keep" },
-      overrideContext,
-    );
-    for (const text of [payloadWithOverrides([], undefined), payloadWithOverrides([], [])]) {
-      const analysis = analyzeCustomImport(text, [], overrideOptions);
-      expect(analysis.ok).toBe(true);
-      if (!analysis.ok) return;
-      expect(analysis.plan.overrides).toHaveLength(0);
-      await applyCustomImport(analysis.plan, "skip", new Map());
-    }
-    expect((await getSrdOverride("srd-fireball", "en"))?.verbalDescription).toBe("Keep");
-  });
-
-  it("drops empty override records as no-ops", () => {
-    const analysis = analyzeCustomImport(
-      payloadWithOverrides([], [{ spellId: "srd-fireball", locale: "en" }]),
-      [],
-      overrideOptions,
-    );
-    expect(analysis.ok).toBe(true);
-    if (analysis.ok) expect(analysis.plan.overrides).toHaveLength(0);
-  });
-
-  it("refuses to validate overrides when SRD data is not loaded", () => {
-    const analysis = analyzeCustomImport(payloadWithOverrides([], [overrideRecord]), []);
-    expect(analysis.ok).toBe(false);
-    if (!analysis.ok)
-      expect(analysis.error.key).toBe("importExport.error.overridesValidationUnavailable");
-  });
-
-  it("collects every invalid override record and aborts", () => {
-    const analysis = analyzeCustomImport(
-      payloadWithOverrides(
+  it("rejects a legacy override field that is not an array", () => {
+    expect(
+      analyzeCustomImport(
+        JSON.stringify({ type: "custom-spells", spells: [], srdSpellOverrides: {} }),
         [],
-        [
-          { spellId: "srd-unknown", locale: "en", verbalDescription: "x" },
-          { spellId: "srd-fireball", locale: "fr", verbalDescription: "x" },
-          { spellId: "srd-fireball", locale: "en", somaticDescription: "x" },
-          { spellId: "srd-fireball", locale: "en", verbalDescription: "x".repeat(501) },
-        ],
-      ),
-      [],
-      overrideOptions,
-    );
-    expect(analysis.ok).toBe(false);
-    if (!analysis.ok) expect(analysis.overrideErrors).toHaveLength(4);
+      ).ok,
+    ).toBe(false);
   });
 
-  it("aborts the whole batch, including overrides, when a collision target changed", async () => {
-    const existing = await putCustomSpell(makeCustomSpell({ id: "c1", name: "Existing" }));
-    const analysis = analyzeCustomImport(
-      payloadWithOverrides([makeCustomSpell({ id: "c1", name: "Incoming" })], [overrideRecord]),
-      [existing],
-      overrideOptions,
+  it("reports all skipped legacy records and imports the valid custom spells", async () => {
+    const custom = makeCustomSpell({ id: "c1" });
+    const text = payloadWithOverrides(
+      [custom],
+      [
+        { spellId: "srd-fireball", locale: "en", verbalDescription: "Speak" },
+        { spellId: "unknown", extra: true },
+        null,
+      ],
     );
+    const analysis = analyzeCustomImport(text, []);
     if (!analysis.ok) throw new Error("expected ok");
-    const fingerprints = new Map(
-      analysis.plan.collisions.map((collision) => [collision.id, collision.fingerprint]),
-    );
-    await putCustomSpell({ ...existing, name: "Changed elsewhere" });
-    await expect(
-      applyCustomImport(analysis.plan, "overwrite", fingerprints),
-    ).rejects.toBeInstanceOf(ImportConflictError);
-    expect(await getSrdOverride("srd-fireball", "en")).toBeNull();
+    expect(analysis.plan.skippedLegacyOverrides).toBe(3);
+    expect(await applyCustomImport(analysis.plan, "skip", new Map())).toMatchObject({
+      imported: 1,
+    });
+    expect(await db.customSpells.get(custom.id)).toEqual(custom);
   });
 });
 

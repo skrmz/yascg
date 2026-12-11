@@ -9,13 +9,18 @@ import {
   BACKGROUND_SOURCE_MAX_BYTES,
 } from "../src/cards/background-contract";
 
+const fireballEntry = {
+  entryId: "archive-fireball",
+  spellId: "srd-fireball",
+  fitMode: "auto",
+  reference: { source: "SRD-5.2.1", name: "Fireball" },
+};
 const emptyBackup = {
   type: "yascg-complete-backup",
-  version: 2,
+  version: 3,
   activeDeck: { id: "active", name: "", entries: [], revision: 0, baseline: null },
   savedDecks: [],
   customSpells: [],
-  srdSpellOverrides: [],
   personalBackgrounds: [] as { id: string; name: string; jpeg: string }[],
   personalBackgroundId: null as string | null,
 };
@@ -548,6 +553,8 @@ test("exports only committed data and requires confirmation to replace a populat
   await page.goto("/");
   const initial = await reviewFile(page, {
     ...emptyBackup,
+    version: 2,
+    activeDeck: { ...emptyBackup.activeDeck, entries: [fireballEntry] },
     customSpells: [
       {
         id: "archive-light",
@@ -572,7 +579,6 @@ test("exports only committed data and requires confirmation to replace a populat
   await initial.getByRole("button", { name: "Replace entire collection" }).click();
   await expect(initial.getByRole("status")).toHaveText("Complete backup restored.");
   await page.keyboard.press("Escape");
-  await addFireball(page);
   const backgroundId = await importBackgrounds(page);
   await renameDeck(page, "Committed");
   await page.getByRole("button", { name: "Save as…" }).click();
@@ -595,7 +601,7 @@ test("exports only committed data and requires confirmation to replace a populat
   expect(backup.activeDeck.baseline.name).toBe("Committed");
   expect(backup.savedDecks).toHaveLength(1);
   expect(backup.customSpells).toHaveLength(1);
-  expect(backup.srdSpellOverrides).toHaveLength(1);
+  expect(backup.activeDeck.entries[0].componentNotes).toEqual({ en: { verbal: "Fireball note" } });
   expect(backup.personalBackgrounds).toHaveLength(3);
   expect(backup.personalBackgroundId).toBe(backgroundId);
   await name.press("Escape");
@@ -680,7 +686,7 @@ test("exports only committed data and requires confirmation to replace a populat
       // oxlint-disable-next-line typescript/unbound-method -- Called below with the original store receiver.
       const put = IDBObjectStore.prototype.put;
       IDBObjectStore.prototype.put = function (...args: Parameters<typeof put>) {
-        if (this.name === "collectionMetadata") {
+        if (this.name === "collectionMetadataWithNotes") {
           IDBObjectStore.prototype.put = put;
           throw new DOMException("Injected write failure", "QuotaExceededError");
         }
@@ -725,17 +731,13 @@ test("rejects stale cross-tab reviews and delayed editor saves without notificat
   await expect(staleReview.getByRole("button", { name: "Replace entire collection" })).toHaveCount(
     0,
   );
+  await addFireball(b);
   await staleReview.getByRole("button", { name: "Review file again" }).click();
   await expect(
     staleReview.getByRole("button", { name: "Replace entire collection" }),
   ).toBeEnabled();
 
-  await b.getByLabel("Search spells").fill("Fireball");
-  await b
-    .getByRole("list", { name: "Spell results" })
-    .getByRole("button", { name: /^Fireball/ })
-    .first()
-    .click();
+  await b.getByRole("button", { name: "Show Fireball in Preview" }).click();
   await openSpellAction(b, "Edit component notes");
   const editor = b.getByRole("dialog");
   await editor.getByLabel("Verbal description").fill("Stale note");
@@ -743,13 +745,12 @@ test("rejects stale cross-tab reviews and delayed editor saves without notificat
   await expect(staleReview.getByRole("status")).toHaveText("Complete backup restored.");
 
   await editor.getByRole("button", { name: "Save spell" }).click();
-  await expect(
-    b
-      .getByText("The collection was restored after this action started.", { exact: false })
-      .or(b.getByText("The collection was restored. Reopen any editor", { exact: false })),
-  ).toBeVisible();
-  await expect(editor).toHaveCount(0);
-  expect((await exportBackup(b)).srdSpellOverrides).toEqual([]);
+  await expect(editor.getByRole("alert")).toContainText(
+    "The collection was restored after this action started.",
+  );
+  await expect(editor.getByLabel("Verbal description")).toHaveValue("Stale note");
+  await editor.getByRole("button", { name: "Cancel" }).click();
+  expect((await exportBackup(b)).activeDeck.entries).toEqual([]);
   await expect(b.getByLabel("Active deck name")).toHaveValue("");
   await renameDeck(b, "New intent");
   expect((await exportBackup(b)).activeDeck.name).toBe("New intent");
@@ -773,6 +774,8 @@ test("validates, restores and downloads offline in the receiving language", asyn
     buffer: Buffer.from(
       JSON.stringify({
         ...emptyBackup,
+        version: 2,
+        activeDeck: { ...emptyBackup.activeDeck, entries: [fireballEntry] },
         srdSpellOverrides: [
           {
             spellId: "srd-fireball",
@@ -793,9 +796,10 @@ test("validates, restores and downloads offline in the receiving language", asyn
   const downloaded = page.waitForEvent("download");
   await menuAction(page, "Vollständiges Backup exportieren", "Menü öffnen");
   const contents = JSON.parse(await readFile(await (await downloaded).path(), "utf8"));
-  expect(contents.srdSpellOverrides).toEqual([
-    { spellId: "srd-fireball", locale: "de", verbalDescription: "Offline-Notiz", updatedAt: 12 },
-  ]);
+  expect(contents.version).toBe(3);
+  expect(contents.activeDeck.entries[0].componentNotes).toEqual({
+    de: { verbal: "Offline-Notiz" },
+  });
   expect(await page.evaluate(() => localStorage.getItem("spellCards.language"))).toBe("de");
 });
 

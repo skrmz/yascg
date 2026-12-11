@@ -1,4 +1,5 @@
 import { db } from "./database.ts";
+import { componentNotesSchema, type ComponentNote } from "@/domain/component-notes.ts";
 import {
   CollectionChangedError,
   INITIAL_COLLECTION_GENERATION,
@@ -222,6 +223,41 @@ export function clearEntries(current: ActiveDeckRecord): ActiveDeckRecord {
   return { ...current, entries: [] };
 }
 
+export interface ComponentNotesTarget {
+  generation: string;
+  revision: number;
+  entryId: string;
+  spellId: string;
+  language: string;
+}
+
+export async function saveEntryComponentNotes(target: ComponentNotesTarget, note: ComponentNote) {
+  return mutateActiveDeck(
+    target.revision,
+    (current) => {
+      const entry = current.entries.find(({ entryId }) => entryId === target.entryId);
+      if (!entry || entry.spellId !== target.spellId) {
+        throw new AppError(message("details.notesChanged"));
+      }
+      const previous = entry.componentNotes?.[target.language];
+      const componentNotes = componentNotesSchema.parse({
+        ...entry.componentNotes,
+        [target.language]: note,
+      });
+      const next = componentNotes?.[target.language];
+      if (previous?.verbal === next?.verbal && previous?.somatic === next?.somatic) return current;
+      const updated = { ...entry, componentNotes };
+      if (!componentNotes) delete updated.componentNotes;
+      return {
+        ...current,
+        entries: current.entries.map((item) => (item === entry ? updated : item)),
+      };
+    },
+    [],
+    target.generation,
+  );
+}
+
 export function setDeckName(current: ActiveDeckRecord, name: string): ActiveDeckRecord {
   return { ...current, name };
 }
@@ -237,17 +273,11 @@ export function repairEntry(
     (candidate) => candidate.entryId !== entryId && candidate.spellId === target.spellId,
   );
   if (targetAlreadyPresent) return current;
+  const replacement = { ...entry, ...target };
+  if (entry.spellId !== target.spellId) delete replacement.componentNotes;
   return {
     ...current,
-    entries: current.entries.map((candidate) =>
-      candidate.entryId === entryId
-        ? {
-            ...candidate,
-            spellId: target.spellId,
-            reference: { source: target.reference.source, name: target.reference.name },
-          }
-        : candidate,
-    ),
+    entries: current.entries.map((candidate) => (candidate === entry ? replacement : candidate)),
   };
 }
 
@@ -285,7 +315,15 @@ export function replaceEntryWithSpell(
     (candidate) => candidate.entryId !== entryId && candidate.spellId === target.spellId,
   );
   if (targetAlreadyPresent) return { status: "duplicate" };
-  return { status: "replaced", deck: repairEntry(current, entryId, target) };
+  return {
+    status: "replaced",
+    deck: {
+      ...current,
+      entries: current.entries.map((candidate) =>
+        candidate === entry ? { ...entry, ...target } : candidate,
+      ),
+    },
+  };
 }
 
 export interface DeckSnapshot {
@@ -343,5 +381,6 @@ export function cloneEntries(entries: readonly DeckEntry[]): DeckEntry[] {
   return entries.map((entry) => ({
     ...entry,
     reference: { ...entry.reference },
+    ...(entry.componentNotes ? { componentNotes: structuredClone(entry.componentNotes) } : {}),
   }));
 }

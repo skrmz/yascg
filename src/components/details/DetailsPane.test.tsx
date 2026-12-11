@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render as renderReact, screen, fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
@@ -10,7 +11,18 @@ import { CARD_BACKGROUNDS } from "@/cards/backgrounds.ts";
 import { TooltipProvider } from "@/ui/Tooltip.tsx";
 import { WorkspaceLayoutContext, type WorkspaceMode } from "@/components/workspace-layout.ts";
 import type { ReactNode } from "react";
-import { DetailsPane } from "./DetailsPane.tsx";
+import { ComponentNotesDialog, type ComponentNotesSession } from "./ComponentNotesDialog.tsx";
+import { DetailsPane as PreviewPane } from "./DetailsPane.tsx";
+
+function DetailsPane() {
+  const [session, setSession] = useState<ComponentNotesSession | null>(null);
+  return (
+    <>
+      <PreviewPane onEditComponentNotes={setSession} />
+      {session && <ComponentNotesDialog session={session} onClose={() => setSession(null)} />}
+    </>
+  );
+}
 
 function render(ui: ReactNode, mode: WorkspaceMode = "compact") {
   return renderReact(ui, {
@@ -30,6 +42,8 @@ interface FitResultStub {
 
 const holder = vi.hoisted(() => ({
   spell: null as Spell | null,
+  deckSelection: false,
+  saveComponentNotes: vi.fn(),
   activeDeck: null as ActiveDeckRecord | null,
   addSpellToDeck: vi.fn(),
   canUndo: false,
@@ -53,6 +67,9 @@ vi.mock("sonner", () => ({ toast: toastMock }));
 vi.mock("@/state/AppProvider.tsx", () => ({
   useApp: () => ({
     selectedSpell: holder.spell,
+    selectedLibrarySpell: holder.spell,
+    selectedDeckEntry: holder.deckSelection ? holder.activeDeck?.entries[0] : undefined,
+    saveComponentNotes: holder.saveComponentNotes,
     activeDeck: holder.activeDeck,
     language: "en",
     cardDesign: holder.cardDesign,
@@ -62,13 +79,10 @@ vi.mock("@/state/AppProvider.tsx", () => ({
     manifest: [],
     shortDescriptionsByLocale: {},
     englishById: new Map(),
-    srdSpellOverrides: [],
     addSpellToDeck: holder.addSpellToDeck,
     duplicateSpell: () => Promise.resolve(),
     deleteSpell: () => Promise.resolve(true),
     saveCustomSpell: holder.saveCustomSpell,
-    saveSrdOverride: () => Promise.resolve(null),
-    resetSrdOverride: () => Promise.resolve(true),
     selectSpell: holder.selectSpell,
     replaceDeckEntryWithCopy: holder.replaceDeckEntryWithCopy,
     canUndo: holder.canUndo,
@@ -88,6 +102,8 @@ vi.mock("@/cards/fit.tsx", () => ({
 
 beforeEach(() => {
   holder.spell = makeSpell();
+  holder.deckSelection = false;
+  holder.saveComponentNotes.mockReset().mockResolvedValue(null);
   holder.addSpellToDeck.mockReset().mockResolvedValue("added");
   holder.canUndo = false;
   holder.undoDelete.mockReset().mockResolvedValue(true);
@@ -106,6 +122,16 @@ beforeEach(() => {
 afterEach(async () => {
   await i18n.changeLanguage("en");
 });
+
+function selectDeckSpell() {
+  if (!holder.spell) throw new Error("Missing test fixture");
+  holder.deckSelection = true;
+  holder.activeDeck = {
+    ...createEmptyActiveDeck(),
+    revision: 3,
+    entries: [makeEntry(holder.spell.id, holder.spell.source, holder.spell.name)],
+  };
+}
 
 describe("DetailsPane empty selection", () => {
   it("keeps the placeholder without offering custom spell creation", () => {
@@ -130,20 +156,37 @@ describe("DetailsPane empty selection", () => {
 
 describe("DetailsPane preview-only default layout", () => {
   it("shows direct spell actions on desktop", () => {
+    selectDeckSpell();
     render(<DetailsPane />, "wide");
     expect(screen.getByRole("button", { name: "Show details" })).not.toBeNull();
     expect(screen.getByRole("button", { name: "Edit component notes" })).not.toBeNull();
     expect(screen.queryByRole("button", { name: "Spell actions" })).toBeNull();
   });
 
-  it("opens the edit flow from Spell actions", async () => {
+  it("opens the edit flow from Spell actions and retains the draft on failure", async () => {
+    selectDeckSpell();
+    holder.saveComponentNotes.mockResolvedValue({ key: "details.notesChanged" });
     const user = userEvent.setup();
     render(<DetailsPane />);
 
     await user.click(screen.getByRole("button", { name: "Spell actions" }));
     await user.click(screen.getByRole("menuitem", { name: "Edit component notes" }));
 
-    expect(screen.getByRole("dialog", { name: "Edit component notes" })).not.toBeNull();
+    const editor = screen.getByRole("dialog", { name: "Edit component notes" });
+    const input = within(editor).getByLabelText("Verbal description");
+    await user.type(input, "Keep this draft");
+    await user.click(within(editor).getByRole("button", { name: "Save spell" }));
+    expect(within(editor).getByRole("alert").textContent).toContain("This deck entry has changed");
+    expect((input as HTMLInputElement).value).toBe("Keep this draft");
+    expect(holder.saveComponentNotes).toHaveBeenCalledWith(
+      expect.objectContaining({
+        revision: 3,
+        generation: "initial",
+        language: "en",
+        spellId: holder.spell?.id,
+      }),
+      { verbal: "Keep this draft" },
+    );
   });
 
   it("does not duplicate metadata or description in the default layout", () => {
@@ -511,9 +554,7 @@ describe("DetailsPane editable SRD copies", () => {
     holder.spell = makeSpell({ id: "srd-other" });
     holder.activeDeck = makeDeck("srd-test-spell");
     rerender(<DetailsPane />);
-    await user.click(screen.getByRole("button", { name: "Spell actions" }));
-    expect(screen.queryByRole("menuitem", { name: "Create editable copy" })).toBeNull();
-    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("button", { name: "Spell actions" })).toBeNull();
   });
 
   it("shows the action for an SRD spell present in the active deck", async () => {
@@ -591,7 +632,10 @@ describe("DetailsPane editable SRD copies", () => {
       "srd-test-spell",
       { id: "copy-1", name: "Test Spell", source: "Custom" },
     );
-    expect(holder.selectSpell).toHaveBeenCalledWith("copy-1");
+    expect(holder.selectSpell).toHaveBeenCalledWith(
+      "copy-1",
+      holder.activeDeck?.entries[0].entryId,
+    );
     expect(toastMock.success).toHaveBeenCalledWith(
       "The active deck entry now uses your custom copy.",
     );
@@ -646,7 +690,10 @@ describe("DetailsPane editable SRD copies", () => {
       "srd-test-spell",
       { id: "copy-1", name: "Test Spell", source: "Custom" },
     );
-    expect(holder.selectSpell).toHaveBeenCalledWith("copy-1");
+    expect(holder.selectSpell).toHaveBeenCalledWith(
+      "copy-1",
+      holder.activeDeck?.entries[0].entryId,
+    );
   });
 
   it("does not offer retry when the active deck identity changed", async () => {
@@ -686,8 +733,8 @@ describe("DetailsPane editable SRD copies", () => {
 });
 
 describe("DetailsPane SRD editing and source", () => {
-  it("offers Edit for SRD spells while keeping Duplicate/Delete custom-only", async () => {
-    holder.spell = makeSpell();
+  it("offers notes for selected SRD entries while keeping Duplicate/Delete custom-only", async () => {
+    selectDeckSpell();
     const user = userEvent.setup();
     render(<DetailsPane />);
     const trigger = screen.getByRole("button", { name: "Spell actions" });
@@ -733,7 +780,7 @@ describe("DetailsPane short-description origin", () => {
     };
     render(<DetailsPane />);
     await user.click(screen.getByRole("button", { name: "Spell actions" }));
-    await user.click(screen.getByRole("menuitem", { name: /^Edit$/ }));
+    await user.click(screen.getByRole("menuitem", { name: "Edit custom spell" }));
     expect(screen.getByRole("dialog", { name: "Edit custom spell" })).not.toBeNull();
     expect(screen.queryByRole("button", { name: "Apply short description" })).toBeNull();
   });

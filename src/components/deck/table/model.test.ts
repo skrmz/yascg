@@ -46,6 +46,27 @@ const all = DEFAULT_TABLE_PREFERENCES.filters;
 afterEach(() => localStorage.clear());
 
 describe("active deck table data", () => {
+  it("uses English notes in the components of a fallback row and its print cells", () => {
+    const english = makeSpell();
+    const item = resolved("fallback", english);
+    const [row] = makeTableRows(
+      [
+        {
+          entry: {
+            ...item.entry,
+            componentNotes: { en: { verbal: "English note" }, de: { verbal: "Deutsch" } },
+          },
+          resolution: { status: "translation-unavailable", referenceName: english.name },
+        },
+      ],
+      new Map([[english.id, english]]),
+      "de",
+      t,
+    );
+    expect(row.spell?.components.verbalDescription).toBe("English note");
+    expect(printableCells(row, ["components"], t).components).toContain("English note");
+  });
+
   it("resolves localized values and labels the English fallback and missing references", () => {
     const english = makeSpell({ id: "srd-level-zero", name: "Tracing Light", level: 0 });
     const german = makeSpell({ name: "Helles Licht", level: 2 });

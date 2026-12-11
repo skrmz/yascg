@@ -226,20 +226,10 @@
         ]
       },
       "minItems": 1
-    },
-    "srdSpellOverrides": {
-      "type": "array",
-      "description": "Optional SRD override array. For generated custom spells, always emit an empty array.",
-      "items": {
-        "type": "string",
-        "description": "No entries are permitted; this array must remain empty."
-      },
-      "maxItems": 0
     }
   },
   "required": [
     "type",
-    "spells",
-    "srdSpellOverrides"
+    "spells"
   ]
 }

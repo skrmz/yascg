@@ -101,13 +101,13 @@ describe("DeckImportExportDialog", () => {
     expect(screen.queryByRole("dialog", { name: "Import / export deck" })).toBeNull();
   });
 
-  it("states that deck exports are not custom-spell or override backups", async () => {
+  it("explains that deck exports include notes and custom spells are exported separately", async () => {
     render(<Harness />);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Open deck import/export" }));
 
     expect(
-      screen.getByText("Deck JSON is not a backup of custom spells or SRD overrides."),
+      screen.getByText("Deck JSON includes component notes. Export custom spells separately."),
     ).not.toBeNull();
   });
 });

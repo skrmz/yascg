@@ -83,13 +83,13 @@ export const de = {
     activeDeck_other: "Aktives Deck: {{name}} ({{count}} Einträge)",
     savedDecks: "Gespeicherte Decks: {{count}}",
     customSpells: "Eigene Zauber: {{count}}",
-    overrides: "SRD-Anpassungen: {{count}}",
+    componentNotes: "Komponentennotizen in Decks: {{count}}",
     personalBackgrounds: "Eigene Hintergründe: {{count}}",
     legacyBackgroundWarning:
       "Dieses Backup der Version 1 enthält keine eigenen Hintergründe. Beim Wiederherstellen werden alle vorhandenen eigenen Hintergründe und die gespeicherte Auswahl entfernt.",
     invalidBackground: "Das Backup enthält ungültige JPEG-Daten für „{{name}}“.",
     replacementWarning:
-      "Die Wiederherstellung ersetzt die gesamte Sammlung einschließlich des aktiven Decks. Lokale Decks, eigene Zauber und SRD-Anpassungen, die im Backup fehlen, werden entfernt.",
+      "Die Wiederherstellung ersetzt die gesamte Sammlung einschließlich des aktiven Decks. Lokale Decks und eigene Zauber, die im Backup fehlen, werden entfernt.",
     confirmRestore: "Gesamte Sammlung ersetzen",
     restored: "Das vollständige Backup wurde wiederhergestellt.",
     reloadAfterCommit:
@@ -377,14 +377,12 @@ export const de = {
   importExport: {
     deckTitle: "Deck importieren/exportieren",
     deckDescription:
-      "Exportiert die Zauberverweise, den Namen und die Anzeigeeinstellungen des aktiven Decks. Zauberdefinitionen und SRD-Änderungen sind nicht enthalten. Der Import ersetzt das aktive Deck, behält aber gespeicherte Decks und vorhandene Zauberdefinitionen bei.",
+      "Exportiert den Namen, Zauberverweise, Anpassungsmodi und Komponentennotizen des aktiven Decks. Der Import ersetzt das aktive Deck. Gespeicherte Decks und Zauberdefinitionen werden separat verwaltet.",
     customTitle: "Eigene Zauber importieren/exportieren",
     customDescription:
-      "Exportiert eigene Zauberdefinitionen und Änderungen an SRD-Zaubern, einschließlich Komponentenbeschreibungen. Sichere die ganze Sammlung über „Vollständiges Backup exportieren“ im Kopfmenü.",
-    deckBackupNotice:
-      "Deck-JSON ist keine Sicherung von eigenen Zaubern oder SRD-Überschreibungen.",
-    customBackupNotice:
-      "Dieser Export sichert Definitionen eigener Zauber und Änderungen an SRD-Zaubern, einschließlich Komponentenbeschreibungen.",
+      "Exportiert eigene Zauberdefinitionen. Sichere die ganze Sammlung über „Vollständiges Backup exportieren“ im Kopfmenü.",
+    deckBackupNotice: "Deck-JSON enthält Komponentennotizen. Exportiere eigene Zauber separat.",
+    customBackupNotice: "Exportiere das Deck als JSON, um seine Komponentennotizen zu übertragen.",
     dirtyReplaceWarning:
       "Das aktive Deck enthält nicht gespeicherte Änderungen. Der Import ersetzt sie; gespeicherte Decks werden nicht geändert.",
     discardNotice:
@@ -404,12 +402,13 @@ export const de = {
     skip: "Überspringen",
     keepBoth: "Beide behalten",
     overwriteExisting: "Vorhandenes überschreiben",
+    skippedLegacyOverrides_one:
+      "{{count}} alte SRD-Anpassung wird übersprungen. Komponentennotizen gehören jetzt zu Deck-Einträgen.",
+    skippedLegacyOverrides_other:
+      "{{count}} alte SRD-Anpassungen werden übersprungen. Komponentennotizen gehören jetzt zu Deck-Einträgen.",
     appliedSpells: "{{count}} Zauberdatensatz wird angewendet.",
     appliedSpells_one: "{{count}} Zauberdatensatz wird angewendet.",
     appliedSpells_other: "{{count}} Zauberdatensätze werden angewendet.",
-    appliedOverrides: "{{count}} Überschreibungsdatensatz wird angewendet.",
-    appliedOverrides_one: "{{count}} Überschreibungsdatensatz wird angewendet.",
-    appliedOverrides_other: "{{count}} Überschreibungsdatensätze werden angewendet.",
     commitCustom: "Import übernehmen",
     resetCustom: "Import zurücksetzen",
     deckPlan:
@@ -431,23 +430,17 @@ export const de = {
     exportedSpells: "{{count}} eigener Zauber exportiert.",
     exportedSpells_one: "{{count}} eigener Zauber exportiert.",
     exportedSpells_other: "{{count}} eigene Zauber exportiert.",
-    exportedOverrides: "{{count}} SRD-Überschreibung exportiert.",
-    exportedOverrides_one: "{{count}} SRD-Überschreibung exportiert.",
-    exportedOverrides_other: "{{count}} SRD-Überschreibungen exportiert.",
     exportedDeck: "Das aktive Deck wurde exportiert.",
     validatedSpells: "{{count}} Zauberdatensatz validiert.",
     validatedSpells_one: "{{count}} Zauberdatensatz validiert.",
     validatedSpells_other: "{{count}} Zauberdatensätze validiert.",
-    validatedOverrides: "{{count}} Überschreibungsdatensatz validiert.",
-    validatedOverrides_one: "{{count}} Überschreibungsdatensatz validiert.",
-    validatedOverrides_other: "{{count}} Überschreibungsdatensätze validiert.",
     validatedDeck: "{{count}} Deck-Eintrag validiert. Bestätige, um das aktive Deck zu ersetzen.",
     validatedDeck_one:
       "{{count}} Deck-Eintrag validiert. Bestätige, um das aktive Deck zu ersetzen.",
     validatedDeck_other:
       "{{count}} Deck-Einträge validiert. Bestätige, um das aktive Deck zu ersetzen.",
     importedCounts:
-      "Importiert: {{imported}}, überschrieben: {{overwritten}}, kopiert: {{copied}}, übersprungen: {{skipped}}, neu zugeordnet: {{remapped}}, Überschreibungen: {{overrides}}.",
+      "Importiert: {{imported}}, überschrieben: {{overwritten}}, kopiert: {{copied}}, übersprungen: {{skipped}}, neu zugeordnet: {{remapped}}.",
     remapped: "Neu zugeordnet: {{items}}",
     activeDeckReplaced: "Aktives Deck ersetzt.",
     deckImportedTitle: "Deck importiert",
@@ -462,9 +455,6 @@ export const de = {
     customImportPartialTitle: "{{applied}} von {{count}} Zaubern importiert.",
     customImportPartialTitle_one: "{{applied}} von {{count}} Zauber importiert.",
     customImportPartialTitle_other: "{{applied}} von {{count}} Zaubern importiert.",
-    customOverrideSuccessTitle: "{{count}} SRD-Überschreibung importiert.",
-    customOverrideSuccessTitle_one: "{{count}} SRD-Überschreibung importiert.",
-    customOverrideSuccessTitle_other: "{{count}} SRD-Überschreibungen importiert.",
     customImportNothingTitle: "Keine Zauber importiert.",
     customImportSkippedDescription: "{{count}} vorhandener Zauber übersprungen.",
     customImportSkippedDescription_one: "{{count}} vorhandener Zauber übersprungen.",
@@ -478,12 +468,6 @@ export const de = {
       expectedType: 'Es wurden "{{expected}}"-Nutzdaten erwartet, gefunden wurde "{{actual}}".',
       expectedTypeMissing: 'Es wurden "{{expected}}"-Nutzdaten erwartet, gefunden wurde nichts.',
       invalidPayload: 'Ungültige Nutzdaten bei "{{path}}".',
-      validationUnavailable:
-        "Die SRD-Validierungsdaten sind noch nicht geladen. Warte, bis die Zauberbibliothek fertig geladen ist, und versuche es erneut.",
-      overridesValidationUnavailable:
-        "Die SRD-Validierungsdaten sind noch nicht geladen; lade die Zauberdaten neu, bevor du Überschreibungen importierst.",
-      overrideAt: "SRD-Überschreibungsdatensatz #{{index}} ({{spellId}}/{{locale}}).",
-      overrideInvalidSummary: "Ungültige SRD-Überschreibungsdatensätze.",
       sourceNotCustom:
         'Der Datensatz "{{name}}" hat die Quelle "{{source}}"; SRD-Datensätze können nicht als eigene Zauber importiert werden.',
       duplicateId: 'Doppelte Zauber-ID "{{id}}" innerhalb der Importdatei.',
@@ -501,7 +485,7 @@ export const de = {
       library:
         "Durchsuche und filtere die mitgelieferte SRD-5.2.1-Bibliothek auf Deutsch oder Englisch und lies vollständige Zauberregeln bei Bedarf.",
       customSpells:
-        "Erstelle eigene Zauber oder bearbeitbare SRD-Kopien, bearbeite lokale Komponentennotizen und kürze Texte mit Abkürzen oder mitgelieferten Kurzbeschreibungen.",
+        "Erstelle eigene Zauber oder bearbeitbare SRD-Kopien, füge einzelnen Deck-Einträgen sprachspezifische Komponentennotizen hinzu und kürze Texte mit Abkürzen oder mitgelieferten Kurzbeschreibungen.",
       decks:
         "Erstelle ein aktives Deck, speichere benannte Decks, ordne Einträge und verwalte große Decks in der Tabellenansicht mit Filtern, Sortierung und Auswahl über mehrere Seiten.",
       cardDesigns:
@@ -531,7 +515,12 @@ export const de = {
     unavailable:
       "Dieser Zauber ist in der aktuellen Sprache nicht verfügbar. Wähle einen anderen Zauber für die Kartenvorschau.",
     show: "Details anzeigen",
-    edit: "Bearbeiten",
+    edit: "Eigenen Zauber bearbeiten",
+    notesDescription:
+      "Notizen für {{name}} in diesem Deck ({{language}}). Ein leeres Feld verwendet den ursprünglichen Zaubertext.",
+    clearNotes: "Notizen löschen",
+    notesChanged:
+      "Dieser Deck-Eintrag hat sich geändert. Öffne den Editor erneut, um die Notizen zu bearbeiten.",
     editNotes: "Komponentennotizen bearbeiten",
     openPreview: "Vorschau öffnen",
     close: "Schließen",
@@ -615,17 +604,8 @@ export const de = {
     customSpellNotFound: 'Der eigene Zauber "{{id}}" wurde nicht gefunden.',
     customSpellInvalid: "Der eigene Zauber ist ungültig und konnte nicht gespeichert werden.",
     undoIdInUse: 'Rückgängig machen nicht möglich: Die Zauber-ID "{{id}}" wird bereits verwendet.',
-    srdOverrideInvalid: "Die SRD-Überschreibung ist ungültig und konnte nicht gespeichert werden.",
-    srdOverrideUnsupportedField: 'Nicht unterstütztes Überschreibungsfeld "{{field}}".',
-    srdOverrideSpellIdEmpty: "Eine Zauber-ID ist erforderlich.",
-    srdOverrideNotSrdId: '"{{spellId}}" ist keine kanonische SRD-Zauber-ID.',
     srdOverrideUnknownSpell: 'Unbekannter SRD-Zauber "{{spellId}}".',
-    srdOverrideLocaleEmpty: "Ein Sprachcode ist erforderlich.",
     srdOverrideUnsupportedLocale: 'Nicht unterstützter Sprachcode "{{locale}}".',
-    srdOverrideVerbalTooLong:
-      "Die Beschreibung der Verbal-Komponente darf höchstens {{max}} Zeichen lang sein.",
-    srdOverrideSomaticTooLong:
-      "Die Beschreibung der Gestenkomponente darf höchstens {{max}} Zeichen lang sein.",
     srdOverrideNoVerbal: 'Der Zauber "{{spellId}}" hat keine Verbal-Komponente.',
     srdOverrideNoSomatic: 'Der Zauber "{{spellId}}" hat keine Gesten-Komponente.',
   },
@@ -832,15 +812,12 @@ export const de = {
     title: {
       new: "Neuer eigener Zauber",
       edit: "Eigenen Zauber bearbeiten",
-      notes: "Komponentennotizen bearbeiten",
       copy: "Bearbeitbare Kopie erstellen",
     },
     description:
       "Eigene Zauber werden lokal gespeichert und verändern niemals die mitgelieferten SRD-Daten.",
     descriptionCopy:
       "Die Kopie behält den Text und die Sprache, die beim Erstellen erfasst wurden; ein Wechsel der App-Sprache übersetzt sie nicht. Nach dem Speichern der Kopie wirst du gefragt, ob der Eintrag im aktiven Deck ersetzt werden soll.",
-    descriptionSrd:
-      "Die mitgelieferten SRD-Daten werden niemals verändert. Es werden nur deine lokalen Verbal- und Gestenkomponenten für diese Sprache gespeichert.",
     name: "Name",
     level: "Grad (0-9)",
     school: "Schule",
@@ -853,7 +830,6 @@ export const de = {
     materialDescription: "Materialbeschreibung",
     materialCost: "Materialkosten",
     materialConsumed: "Beim Wirken verbraucht",
-    resetToOriginal: "Auf Original zurücksetzen",
     classes: "Klassen",
     classesNone: "Keine",
     descriptionField: "Beschreibung (Markdown)",

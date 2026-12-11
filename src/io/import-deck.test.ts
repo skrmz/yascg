@@ -47,7 +47,13 @@ describe("deck import analysis", () => {
       reference: { source: "SRD-5.2.1", name: "Shield" },
     };
     const analysis = analyzeDeckImport(
-      deckPayload([validEntry, second, validEntry, third, second]),
+      deckPayload([
+        { ...validEntry, componentNotes: { en: { verbal: " First " }, de: { somatic: "Geste" } } },
+        second,
+        { ...validEntry, componentNotes: { en: { verbal: "Discard this" } } },
+        third,
+        second,
+      ]),
     );
     expect(analysis.ok).toBe(true);
     if (analysis.ok) {
@@ -56,6 +62,10 @@ describe("deck import analysis", () => {
         "srd-magic-missile",
         "srd-shield",
       ]);
+      expect(analysis.plan.entries[0].componentNotes).toEqual({
+        en: { verbal: "First" },
+        de: { somatic: "Geste" },
+      });
       expect(analysis.plan.removedDuplicates).toBe(2);
     }
   });
@@ -63,6 +73,7 @@ describe("deck import analysis", () => {
   it("round-trips an exported deck with references and order preserved", () => {
     const entries: DeckEntry[] = [
       {
+        componentNotes: { en: { verbal: "Words" } },
         entryId: "e1",
         spellId: "srd-fireball",
         fitMode: "auto",
@@ -86,7 +97,12 @@ describe("deck import analysis", () => {
     if (analysis.ok) {
       expect(analysis.plan.name).toBe("Deck");
       expect(analysis.plan.entries).toEqual([
-        { spellId: "srd-fireball", fitMode: "auto", reference: validEntry.reference },
+        {
+          spellId: "srd-fireball",
+          fitMode: "auto",
+          reference: validEntry.reference,
+          componentNotes: entries[0].componentNotes,
+        },
         {
           spellId: "custom-1",
           fitMode: "auto",

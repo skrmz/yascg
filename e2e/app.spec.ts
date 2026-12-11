@@ -182,6 +182,7 @@ test("opens card actions from the header action bar only", async ({ page }) => {
     .first()
     .click();
 
+  await page.getByRole("button", { name: "Show Fireball in Preview" }).click();
   const details = page.getByRole("region", { name: "Spell preview" });
   await expect(
     details.getByRole("button", { name: "Edit component notes", exact: true }),

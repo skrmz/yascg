@@ -201,6 +201,7 @@ describe("DeckTable", () => {
     );
     expect(showDetails).toHaveBeenCalledExactlyOnceWith({
       spellId: "srd-spell-2",
+      entryId: "entry-2",
       source: "table",
     });
     expect(screen.queryByRole("dialog")).toBeNull();

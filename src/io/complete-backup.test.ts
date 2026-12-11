@@ -8,7 +8,12 @@ import {
   removePersonalBackground,
   savePersonalBackgroundSelection,
 } from "@/db/personal-backgrounds.ts";
-import { getActiveDeck, makeEntry, mutateActiveDeck } from "@/db/active-deck.ts";
+import {
+  getActiveDeck,
+  makeEntry,
+  mutateActiveDeck,
+  saveEntryComponentNotes,
+} from "@/db/active-deck.ts";
 import {
   deleteCustomSpell,
   duplicateCustomSpell,
@@ -26,7 +31,6 @@ import {
   saveNewDeck,
   SavedDeckConflictError,
 } from "@/db/saved-decks.ts";
-import { deleteSrdOverride, putSrdOverride } from "@/db/srd-overrides.ts";
 import { createEmptyActiveDeck, getDeckStatus, isDeckDirty } from "@/domain/deck";
 import { makeCustomSpell, makeSpell } from "@/test/fixtures/spells.ts";
 import { resolveEntry } from "@/services/data/resolution.ts";
@@ -49,7 +53,7 @@ const context = {
   supportedLocales: ["en", "de"],
 };
 const loadContext = async () => context;
-const emptyBackup = (): CompleteBackup => ({
+const emptyBackup = (): Extract<CompleteBackup, { version: 1 }> => ({
   type: COMPLETE_BACKUP_TYPE,
   version: 1,
   activeDeck: createEmptyActiveDeck(),
@@ -94,7 +98,7 @@ describe("complete backup fidelity", () => {
     const baseline = { name: "Same name", entries: [missing, linked], savedRevision: 2 };
     const a = { id: "a", name: baseline.name, entries: [untranslated], updatedAt: 8, revision: 3 };
     const b = { ...a, id: "b", entries: [], revision: 1 };
-    const backup: CompleteBackup = {
+    const backup = {
       ...emptyBackup(),
       activeDeck: {
         ...createEmptyActiveDeck(),
@@ -116,9 +120,23 @@ describe("complete backup fidelity", () => {
     await exportCompleteBackup();
     expect(download).toHaveBeenCalledTimes(1);
     const text = download.mock.calls[0][1];
+    const componentNotes = {
+      en: { verbal: "Notes" },
+      de: { verbal: "Notes", somatic: "**Geste**" },
+    };
+    const migratedEntry = { ...untranslated, componentNotes };
+    const migratedActive = {
+      ...backup.activeDeck,
+      revision: 10,
+      entries: [linked, missing, unknownSrd, migratedEntry, wrongSource],
+    };
+    const migratedSaved = [{ ...a, entries: [migratedEntry] }, b];
     expect(parseCompleteBackup(text)).toStrictEqual({
-      ...backup,
-      version: 2,
+      type: COMPLETE_BACKUP_TYPE,
+      activeDeck: migratedActive,
+      savedDecks: migratedSaved,
+      customSpells: backup.customSpells,
+      version: 3,
       personalBackgrounds: [],
       personalBackgroundId: null,
     });
@@ -132,10 +150,9 @@ describe("complete backup fidelity", () => {
     db.close();
     const { collection, metadata } = await readCollectionSnapshot();
     expect(collection).toStrictEqual({
-      activeDeck: backup.activeDeck,
-      savedDecks: backup.savedDecks,
+      activeDeck: migratedActive,
+      savedDecks: migratedSaved,
       customSpells: backup.customSpells,
-      srdSpellOverrides: backup.srdSpellOverrides,
       personalBackgrounds: [],
       personalBackgroundId: null,
     });
@@ -152,7 +169,7 @@ describe("complete backup fidelity", () => {
           }).status,
       ),
     ).toEqual(["resolved", "missing", "missing", "translation-unavailable", "missing"]);
-    await expect(saveAssociatedDeck(9, metadata.generation)).rejects.toBeInstanceOf(
+    await expect(saveAssociatedDeck(10, metadata.generation)).rejects.toBeInstanceOf(
       SavedDeckConflictError,
     );
   });
@@ -339,8 +356,48 @@ describe("complete backup validation", () => {
     expect(await readCollectionSnapshot()).toStrictEqual(before);
   });
 
+  it("migrates version 2 notes into active, baseline, and saved entries", async () => {
+    const entry = makeEntry(canonical.id, "SRD-5.2.1", canonical.name);
+    const saved = { id: "saved", name: "Saved", revision: 2, updatedAt: 12, entries: [entry] };
+    const activeDeck = {
+      ...createEmptyActiveDeck(),
+      revision: 3,
+      name: saved.name,
+      entries: [entry],
+      savedDeckId: saved.id,
+      baseline: { name: saved.name, entries: [entry], savedRevision: saved.revision },
+    };
+    const backup = {
+      ...emptyBackup(),
+      version: 2 as const,
+      activeDeck,
+      savedDecks: [saved],
+      srdSpellOverrides: [{ ...override, updatedAt: 15 }],
+      personalBackgrounds: [],
+      personalBackgroundId: null,
+    };
+    await (await review(backup)).commit();
+    const { collection } = await readCollectionSnapshot();
+    const componentNotes = { en: { verbal: "Notes" } };
+    expect(collection.activeDeck).toMatchObject({
+      revision: 4,
+      savedDeckId: saved.id,
+      entries: [{ componentNotes }],
+      baseline: { savedRevision: 2, entries: [{ componentNotes }] },
+    });
+    expect(collection.savedDecks).toMatchObject([{ revision: 2, entries: [{ componentNotes }] }]);
+    expect(isDeckDirty(collection.activeDeck)).toBe(false);
+  });
+
   it("allows validation to be retried after the bundled catalog becomes available", async () => {
-    const backup = { ...emptyBackup(), srdSpellOverrides: [{ ...override, updatedAt: 15 }] };
+    const backup = {
+      ...emptyBackup(),
+      activeDeck: {
+        ...createEmptyActiveDeck(),
+        entries: [makeEntry(canonical.id, "SRD-5.2.1", canonical.name)],
+      },
+      srdSpellOverrides: [{ ...override, updatedAt: 15 }],
+    };
     const { configureDataFetch, clearDataCache } = await import("@/services/data/load.ts");
     const before = await readCollectionSnapshot();
     clearDataCache();
@@ -362,7 +419,9 @@ describe("complete backup validation", () => {
             ),
           ),
       );
-      await expect(reviewCompleteBackup(encode(backup))).resolves.toMatchObject({ overrides: 1 });
+      await expect(reviewCompleteBackup(encode(backup))).resolves.toMatchObject({
+        componentNotes: 1,
+      });
     } finally {
       configureDataFetch(null);
       clearDataCache();
@@ -376,7 +435,6 @@ describe("complete backup transactions", () => {
     await putCustomSpell(matching);
     await putCustomSpell(makeCustomSpell({ id: "destination-only" }));
     await saveNewDeck(0, "Destination-only deck");
-    await putSrdOverride(override, context);
     const before = await readCollectionSnapshot();
     const replacement = { ...matching, name: "Backed-up name" };
     delete replacement.sourceLabel;
@@ -388,7 +446,6 @@ describe("complete backup transactions", () => {
       activeDeck: backup.activeDeck,
       savedDecks: [],
       customSpells: [replacement],
-      srdSpellOverrides: [],
       personalBackgrounds: [],
       personalBackgroundId: null,
     });
@@ -399,7 +456,6 @@ describe("complete backup transactions", () => {
     async (name) => {
       await putCustomSpell(makeCustomSpell());
       await saveNewDeck(0, "Previous deck");
-      await putSrdOverride(override, context);
       const { metadata } = await readCollectionSnapshot();
       await addPersonalBackground(personalImage, metadata.generation);
       await savePersonalBackgroundSelection(personalImage.id, metadata.generation);
@@ -411,9 +467,7 @@ describe("complete backup transactions", () => {
         throw new DOMException("Injected write failure", name);
       };
       db.collectionMetadata.hook("updating", failWrite);
-      backup.srdSpellOverrides = [{ ...override, updatedAt: 9 }];
-      const withOverride = await review(backup);
-      const error = await withOverride.commit().catch((error: unknown) => error);
+      const error = await pending.commit().catch((error: unknown) => error);
       expect(backupFailure(error, "backup.restoreFailed").key).toBe(
         name === "QuotaExceededError" ? "backup.quotaExceeded" : "backup.restoreFailed",
       );
@@ -424,7 +478,6 @@ describe("complete backup transactions", () => {
       await pending.commit();
       expect((await readCollectionSnapshot()).collection).toMatchObject({
         savedDecks: [],
-        srdSpellOverrides: [],
       });
     },
   );
@@ -496,8 +549,6 @@ describe("complete backup transactions", () => {
       () => renameActiveDeck(0, "Changed"),
       () => saveNewDeck(1, "Snapshot"),
       () => putCustomSpell(makeCustomSpell()),
-      () => putSrdOverride(override, context),
-      () => deleteSrdOverride(canonical.id, "en"),
     ];
     for (const action of actions) {
       const pending = await review();
@@ -514,9 +565,22 @@ describe("complete backup transactions", () => {
     await expect(pending.commit()).rejects.toMatchObject({
       descriptor: { key: "backup.staleReview" },
     });
+    const entry = makeEntry(canonical.id, "SRD-5.2.1", canonical.name);
+    const current = await getActiveDeck();
+    const deck = await mutateActiveDeck(current.revision, (active) => ({
+      ...active,
+      entries: [entry],
+    }));
+    const target = {
+      generation: "initial",
+      revision: deck.revision,
+      entryId: entry.entryId,
+      spellId: entry.spellId,
+      language: "en",
+    };
     const beforeRoundTrip = await review();
-    await putSrdOverride(override, context);
-    await deleteSrdOverride(canonical.id, "en");
+    await saveEntryComponentNotes(target, { verbal: "Changed" });
+    await saveEntryComponentNotes({ ...target, revision: target.revision + 1 }, {});
     await expect(beforeRoundTrip.commit()).rejects.toMatchObject({
       descriptor: { key: "backup.staleReview" },
     });
@@ -537,12 +601,12 @@ describe("complete backup transactions", () => {
     const { metadata, collection } = await readCollectionSnapshot();
     const generation = metadata.generation;
     const revision = collection.activeDeck.revision;
-    const { activeDeck, savedDecks, customSpells, srdSpellOverrides } = collection;
-    const backup = { ...emptyBackup(), activeDeck, savedDecks, customSpells, srdSpellOverrides };
+    const { activeDeck, savedDecks, customSpells } = collection;
+    const backup = { ...emptyBackup(), activeDeck, savedDecks, customSpells };
     const waitingRestore = await review(backup);
     await waitingRestore.commit();
     const deckPlan = { name: "Import", entries: [], removedDuplicates: 0 };
-    const customPlan = { entries: [], remaps: [], collisions: [], overrides: [] };
+    const customPlan = { entries: [], remaps: [], collisions: [], skippedLegacyOverrides: 0 };
     const actions = [
       () => getActiveDeck(generation),
       () => mutateActiveDeck(revision, (deck) => ({ ...deck, name: "Stale" }), [], generation),
@@ -557,9 +621,11 @@ describe("complete backup transactions", () => {
       () => duplicateCustomSpell(spell.id, generation),
       () => deleteCustomSpell(revision, spell.id, generation),
       () => restoreDeletedSpell(deletion, revision),
-      () => putSrdOverride(override, context, generation),
-      () => putSrdOverride({ ...override, verbalDescription: "" }, context, generation),
-      () => deleteSrdOverride(canonical.id, "en", generation),
+      () =>
+        saveEntryComponentNotes(
+          { generation, revision, entryId: "old", spellId: canonical.id, language: "en" },
+          { verbal: "Stale" },
+        ),
       () => applyDeckImport(deckPlan, revision, generation),
       () => applyCustomImport(customPlan, "overwrite", new Map(), generation),
     ];

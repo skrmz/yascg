@@ -2,7 +2,6 @@ export type ChangeKind =
   | "active-deck"
   | "saved-decks"
   | "custom-spells"
-  | "srd-overrides"
   | "personal-backgrounds"
   | "collection";
 

@@ -54,7 +54,10 @@ Browse the library and add spells to the **Active Deck** without leaving the Lib
 Each successful addition names the spell in a notice. Open a spell name to inspect it in
 **Preview**, then use **Show details** for its complete rules. Create custom spells from
 the Library and edit them in Preview. On smaller screens, open **Spell actions** to edit.
-Use **Edit component notes** for restricted SRD edits. Decks contain at most one entry per spell.
+Open an SRD or custom spell from the active deck and choose **Edit component notes** to add
+verbal or somatic text for the current spell-data language. Notes belong to the deck entry,
+so another deck can use different notes for the same spell. Preview from the Library to see
+the original spell. Decks contain at most one entry per spell.
 **Append all** skips spells already in the deck and reports how many it added and skipped.
 **Replace deck** replaces the active entries after confirmation.
 
@@ -143,19 +146,17 @@ WebP files and lets you remove personal images. A selected personal image is rem
 Bundled backgrounds apply for the current session.
 
 **Import / export deck** in the deck actions menu exports the current active deck as unversioned
-JSON: its name, ordered spell references, and display settings. Spell bodies and SRD edits are
-not included; import replaces only the active deck and does not create or modify named snapshots
-or spell definitions. **Custom spell import/export** in the Library pane (next to **Create custom
+JSON with its name, ordered spell references, component notes, and fit settings. Import replaces
+the active deck. Saved snapshots and spell definitions are managed separately. **Custom spell import/export** in the Library pane (next to **Create custom
 spell** on desktop, in the **Library actions** menu on narrow screens) exports complete custom
-spell definitions and SRD component-text overrides (including
-your edited verbal/somatic notes). Use these exports to share or transfer individual parts of a
+spell definitions. Use these exports to share or transfer individual parts of a
 collection. The exact deck and import edge-case rules are in the
 [product specification](docs/specs/MAIN-spec.md#7-active-and-saved-decks).
 
 ## Back up or restore the entire collection
 
 Choose **Export complete backup** from the header menu to download one JSON file. It includes the
-last committed working deck, every saved deck, all custom spells, local SRD notes, and personal
+last committed working deck, every saved deck with its own notes, all custom spells, and personal
 backgrounds with their saved selection. Keep the file outside browser storage so you can recover
 after clearing site data or move your collection to another browser.
 
@@ -217,7 +218,7 @@ a retry control appears. The retry control re-runs the cache check. Once everyth
 the icon disappears and **Offline ready** is announced to assistive technology. Language
 switching after precache performs no network requests.
 
-Spells, decks, and local SRD notes are stored in the browser's IndexedDB. Language and
+Spells, decks, and deck component notes are stored in the browser's IndexedDB. Language and
 deck-view preferences are stored separately in `localStorage`. The app writes active deck
 changes automatically. Named snapshots change through Save or Save As. IndexedDB is not
 guaranteed permanent. If local storage is unavailable or quota is exceeded, the app shows
@@ -227,7 +228,7 @@ an actionable message. Keep a
 The header menu includes a bilingual **Privacy Policy** entry. All UI and card fonts are
 self-hosted; the app makes no Google Fonts or other third-party font requests. Existing deletion
 mechanisms are unchanged: individual custom-spell deletion, saved-deck deletion, deck-entry
-removal and Clear entries, and SRD override reset. Clearing a browser's site data removes
+removal and Clear entries, and clearing deck component notes. Clearing a browser's site data removes
 IndexedDB, `localStorage`, and Cache Storage. The app intentionally provides no bulk
 "delete all local data" action.
 

@@ -1,5 +1,7 @@
 import Dexie, { type Table } from "dexie";
-import type { Spell, SrdSpellOverride } from "@/domain/spells";
+import type { Spell } from "@/domain/spells";
+import { migrateLegacyComponentNotes } from "@/domain/component-notes.ts";
+import { newUuid } from "@/domain/ids";
 import { dedupeDeckEntries, deckEntriesEqual } from "@/domain/deck";
 import type { ActiveDeckRecord, DeckEntry, SavedDeck } from "@/domain/deck";
 import type { PersonalBackground } from "@/cards/personal-backgrounds.ts";
@@ -29,7 +31,9 @@ export interface CollectionMetadata {
 }
 
 export class SpellCardsDatabase extends Dexie {
-  collectionMetadata!: Table<CollectionMetadata, "collection">;
+  get collectionMetadata(): Table<CollectionMetadata, "collection"> {
+    return this.table("collectionMetadataWithNotes");
+  }
   personalBackgrounds!: Table<PersonalBackground, string>;
 
   get customSpells(): Table<Spell, string> {
@@ -42,10 +46,6 @@ export class SpellCardsDatabase extends Dexie {
 
   get activeDeck(): Table<ActiveDeckRecord, string> {
     return this.table("collectionActiveDeck");
-  }
-
-  get srdSpellOverrides(): Table<SrdSpellOverride, [string, string]> {
-    return this.table("collectionSrdSpellOverrides");
   }
 
   constructor(name: string = DATABASE_NAME) {
@@ -215,6 +215,38 @@ export class SpellCardsDatabase extends Dexie {
           }
         }
       });
+    this.version(10)
+      .stores({
+        collectionMetadataWithNotes: "id",
+        collectionMetadata: null,
+        collectionSrdSpellOverrides: null,
+      })
+      .upgrade(async (tx) => {
+        const oldMetadata = await tx.table("collectionMetadata").get("collection");
+        const activeTable = tx.table("collectionActiveDeck") as Table<ActiveDeckRecord, string>;
+        const savedTable = tx.table("collectionSavedDecks") as Table<SavedDeck, string>;
+        const active = await activeTable.get("active");
+        const saved = await savedTable.toArray();
+        const overrides = await tx.table("collectionSrdSpellOverrides").toArray();
+        const migrated = migrateLegacyComponentNotes(overrides, active, saved);
+        if (migrated.activeDeck && migrated.activeDeck !== active) {
+          await activeTable.put(migrated.activeDeck);
+        }
+        await savedTable.bulkPut(
+          migrated.savedDecks.filter((deck, index) => deck !== saved[index]),
+        );
+        await tx.table("collectionMetadataWithNotes").put({
+          ...oldMetadata,
+          id: "collection",
+          generation: newUuid(),
+          changeToken: newUuid(),
+        });
+      });
+    // Older clients must fail their metadata put so the whole write rolls back.
+    this.version(11).stores({
+      collectionMetadata: "collectionWriteGuard",
+      collectionSrdSpellOverrides: "collectionWriteGuard, spellId, locale",
+    });
   }
 }
 

@@ -18,7 +18,7 @@ Das Formular bietet keine Felder für `subclasses`, `savingThrow`, `damageTypes`
 
 ### Zaubertext abkürzen
 
-Der Editor für eigene Zauber bietet **Abkürzen** und **Abkürzung rückgängig machen** für neue Zauber, normale Bearbeitungen eigener Zauber und bearbeitbare Kopien. Beim Bearbeiten der verbalen oder somatischen Komponentenbeschreibungen mitgelieferter SRD-Zauber im eingeschränkten SRD-Override-Editor ist diese Aktion nicht verfügbar.
+Der Editor für eigene Zauber bietet **Abkürzen** und **Abkürzung rückgängig machen** für neue Zauber, normale Bearbeitungen eigener Zauber und bearbeitbare Kopien. Komponentennotizen eines Decks haben einen eigenen Editor.
 
 - Abgekürzt werden nur deine Zauberdaten: Beschreibung, höhere Grade, Zeitaufwand, Reichweite, Wirkungsdauer sowie Komponentenbeschreibungen und Materialkosten. Oberflächenbeschriftungen wie **Zeitaufwand**, **Reichweite** und **Wirkungsdauer** werden nie abgekürzt.
 - Die Zuordnung verwendet die Sprache, die beim Öffnen des Editors erfasst wurde. Es gibt nur englische und deutsche Textkataloge; andere Sprachen zeigen einen erklärenden Status, statt auf Englisch auszuweichen.
@@ -50,11 +50,11 @@ Diese Aktion ist nur während der ersten Bearbeitungssitzung einer bearbeitbaren
 
 Der Import ist atomar: Ein ungültiger Datensatz verwirft die gesamte Datei, sodass nichts geschrieben wird. Ein Import fügt Zauber zur Bibliothek hinzu und verändert niemals das aktive Deck.
 
-**Export:** Öffne die **Bibliothek** und wähle **Eigene Zauber importieren/exportieren**, dann **Eigene Zauber exportieren**. Der Export enthält Definitionen eigener Zauber und alle SRD-Überschreibungen für Komponententexte. Er ist keine Deck-Sicherung; der Deck-Export ist eine separate Aktion mit einer anderen Datei.
+**Export:** Öffne die **Bibliothek** und wähle **Eigene Zauber importieren/exportieren**, dann **Eigene Zauber exportieren**. Der Export enthält Definitionen eigener Zauber. Er ist keine Deck-Sicherung; der Deck-Export ist eine separate Aktion mit einer anderen Datei.
 
 ## JSON-Format
 
-Die Datei ist ein JSON-Objekt mit dem erforderlichen `type` `"custom-spells"`, einem erforderlichen `spells`-Array und einem optionalen `srdSpellOverrides`-Array. Normale Exporte enthalten `srdSpellOverrides`, gegebenenfalls als `[]`. Jede Zauber-`id` muss innerhalb der Datei eindeutig sein. Das optionale Feld `srdSpellOverrides` speichert sprachspezifische Überschreibungen der verbalen und somatischen Komponententexte mitgelieferter SRD-Zauber. Wird es weggelassen, bleiben bestehende Überschreibungen unverändert.
+Die Datei ist ein JSON-Objekt mit dem erforderlichen `type` `"custom-spells"` und einem erforderlichen `spells`-Array. Jede Zauber-`id` muss innerhalb der Datei eindeutig sein.
 
 > **Achtung:** Unbekannte Schlüssel auf oberster Ebene werden abgelehnt. Unbekannte Schlüssel innerhalb eines Zauberdatensatzes werden stillschweigend verworfen, sodass ein Tippfehler ohne Fehler verschwinden kann. Datensätze eigener Zauber haben kein Feld `locale` oder `language`; Sprachvarianten benötigen unterschiedliche IDs.
 
@@ -164,8 +164,7 @@ Dieses Beispiel ist ein eigener Zauber zur Veranschaulichung, inspiriert von [De
       "sourceLabel": "Eigen",
       "updatedAt": 1767225600000
     }
-  ],
-  "srdSpellOverrides": []
+  ]
 }
 ```
 
@@ -188,7 +187,7 @@ Lade das [JSON-Schema](/custom-spell-card-json-schema.json "download") herunter 
 ```text
 Erstelle einen eigenen Zauber nach den Regeln von D&D 5.5e 2024.
 
-Halte dich an das bereitgestellte JSON-Schema und verwende das JSON-Beispiel als strukturelle Referenz. Gib eine vollständige, direkt importierbare custom-spells-JSON-Datei zurück, nicht nur ein einzelnes Zauberobjekt, im obersten Format {"type":"custom-spells","spells":[...],"srdSpellOverrides":[]}.
+Halte dich an das bereitgestellte JSON-Schema und verwende das JSON-Beispiel als strukturelle Referenz. Gib eine vollständige, direkt importierbare custom-spells-JSON-Datei zurück, nicht nur ein einzelnes Zauberobjekt, im obersten Format {"type":"custom-spells","spells":[...]}.
 
 Anforderungen:
 - Halte dich an die Struktur, Datentypen und erlaubten Werte des Schemas.
