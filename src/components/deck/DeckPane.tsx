@@ -456,7 +456,7 @@ export function DeckPane({
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
             <h2
               aria-label={activeDeck?.name || t("deck.title")}
-              className="min-w-0 text-sm font-semibold text-foreground [overflow-wrap:anywhere]"
+              className="min-w-0 font-semibold text-foreground [overflow-wrap:anywhere]"
             >
               <button
                 type="button"
