@@ -84,7 +84,7 @@ test("localizes damage-type badges and falls back to the raw English value", asy
 
   await switchLanguage(page, /Deutsch/);
   const germanDetails = page.getByRole("region", { name: "Zaubervorschau" });
-  await germanDetails.getByRole("button", { name: "Details anzeigen" }).click();
+  await germanDetails.getByRole("button", { name: "Details", exact: true }).click();
   const germanDialog = page.getByRole("dialog");
   await expect(germanDialog.getByText("Feuer", { exact: true })).toBeVisible();
   await expect(germanDialog.getByText("Fire", { exact: true })).toHaveCount(0);

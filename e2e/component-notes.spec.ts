@@ -47,8 +47,9 @@ async function switchLanguage(page: Page, option: RegExp) {
   await page.getByRole("listbox").getByRole("option", { name: option }).click();
 }
 
+test.use({ viewport: { width: 1500, height: 900 } });
+
 test.beforeEach(async ({ page }) => {
-  await page.setViewportSize({ width: 1500, height: 900 });
   await page.addInitScript(() => {
     window.print = () => undefined;
   });
@@ -184,4 +185,103 @@ test("propagates notes and rejects a conflicting draft in another tab", async ({
   const clear = await openNotes(other);
   await clear.getByRole("button", { name: "Clear notes" }).click();
   await expect(preview(page).getByText(/Saved from other tab/)).toHaveCount(0);
+});
+
+test("shows custom spell actions inline when they fit and prefills effective component text", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Create custom spell" }).click();
+  const form = page.getByRole("dialog", { name: "New custom spell" });
+  await form.getByLabel("Name", { exact: true }).fill("Component Test");
+  await form.getByLabel("Description (Markdown)", { exact: true }).fill("A test spell.");
+  await form.getByRole("checkbox", { name: "Verbal", exact: true }).check();
+  await form.getByRole("checkbox", { name: "Somatic", exact: true }).check();
+  await form.getByLabel("Verbal description").fill("Original words");
+  await form.getByLabel("Somatic description").fill("Original gesture");
+  await form.getByRole("button", { name: "Save spell" }).click();
+
+  const details = page.getByRole("region", { name: "Spell preview" });
+  await details.getByRole("button", { name: "Add", exact: true }).click();
+  await selectDeckSpell(page, /Show Component Test in Preview/);
+  for (const name of ["Edit component notes", "Duplicate", "Edit custom spell", "Delete"]) {
+    await expect(details.getByRole("button", { name, exact: true })).toBeVisible();
+  }
+  await expect(details.getByRole("button", { name: "Spell actions" })).toHaveCount(0);
+  await writeNote(page, "Deck words");
+
+  let editor = await openNotes(page);
+  await expect(editor.getByLabel("Verbal description")).toHaveValue("Deck words");
+  await expect(editor.getByLabel("Somatic description")).toHaveValue("Original gesture");
+  await editor.getByRole("button", { name: "Clear notes" }).click();
+  editor = await openNotes(page);
+  await expect(editor.getByLabel("Verbal description")).toHaveValue("Original words");
+  await editor.getByRole("button", { name: "Save spell" }).click();
+  editor = await openNotes(page);
+  await expect(editor.getByRole("button", { name: "Clear notes" })).toHaveCount(0);
+  await editor.getByRole("button", { name: "Cancel" }).click();
+
+  await switchLanguage(page, /Deutsch/);
+  const germanDetails = page.getByRole("region", { name: "Zaubervorschau" });
+  await expect(
+    germanDetails.getByRole("button", { name: "Hinzufügen", exact: true }),
+  ).toBeVisible();
+  await expect(germanDetails.getByRole("button", { name: "Details", exact: true })).toBeVisible();
+  await germanDetails.getByRole("button", { name: "Eigenen Zauber bearbeiten" }).click();
+  const spellEditor = page.getByRole("dialog", { name: "Eigenen Zauber bearbeiten" });
+  await expect(spellEditor.getByLabel("Verbal-Komponente")).toHaveValue("Original words");
+  await spellEditor.getByRole("button", { name: "Abbrechen" }).click();
+  await germanDetails.getByRole("button", { name: "Löschen", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: '"Component Test" löschen?' })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await page.setViewportSize({ width: 900, height: 900 });
+  await page.getByRole("tab", { name: "Vorschau", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Eigenen Zauber bearbeiten" })).toBeVisible();
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("tab", { name: "Vorschau", exact: true }).click();
+  await page.getByRole("button", { name: "Zauberaktionen" }).click();
+  await expect(page.getByRole("menuitem", { name: "Eigenen Zauber bearbeiten" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Löschen", exact: true })).toBeVisible();
+});
+
+test.describe("touch-first preview", () => {
+  test.use({
+    viewport: { width: 393, height: 852 },
+    hasTouch: true,
+    isMobile: true,
+    locale: "de-DE",
+  });
+
+  test("groups custom spell actions in a labeled menu at iPhone width", async ({ page }) => {
+    await page.getByRole("button", { name: "Bibliotheksaktionen" }).tap();
+    await page.getByRole("menuitem", { name: "Eigenen Zauber erstellen" }).tap();
+    const form = page.getByRole("dialog", { name: "Neuer eigener Zauber" });
+    await form.getByLabel("Name", { exact: true }).fill("Testzauber");
+    await form.getByLabel("Beschreibung (Markdown)", { exact: true }).fill("Ein Testzauber.");
+    await form.getByRole("checkbox", { name: "Verbal", exact: true }).check();
+    await form.getByRole("button", { name: "Zauber speichern" }).tap();
+
+    const header = page.getByRole("region", { name: "Zaubervorschau" });
+    await header.getByRole("button", { name: "Hinzufügen", exact: true }).tap();
+    await page.getByRole("tab", { name: "Deck", exact: true }).tap();
+    await deck(page).getByRole("button", { name: "Testzauber in der Vorschau anzeigen" }).tap();
+
+    await expect(header.getByRole("button", { name: "Hinzufügen", exact: true })).toBeVisible();
+    await expect(header.getByRole("button", { name: "Details", exact: true })).toBeVisible();
+
+    const actions = [
+      "Komponentennotizen bearbeiten",
+      "Duplizieren",
+      "Eigenen Zauber bearbeiten",
+      "Löschen",
+    ];
+    for (const name of actions) {
+      await expect(header.getByRole("button", { name, exact: true })).toHaveCount(0);
+    }
+    await header.getByRole("button", { name: "Zauberaktionen" }).tap();
+    for (const name of actions) {
+      await expect(page.getByRole("menuitem", { name, exact: true })).toBeVisible();
+    }
+  });
 });

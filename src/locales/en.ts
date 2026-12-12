@@ -508,8 +508,7 @@ export const en = {
       "This spell is unavailable in the current language. Select another spell to preview its card.",
     show: "Show details",
     edit: "Edit custom spell",
-    notesDescription:
-      "Notes for {{name}} in this deck ({{language}}). Leave a field blank to use the spell’s original text.",
+    notesDescription: "Component notes for {{name}} in this deck ({{language}}).",
     clearNotes: "Clear notes",
     notesChanged: "This deck entry has changed. Reopen the editor to update its notes.",
     editNotes: "Edit component notes",

@@ -53,9 +53,10 @@ API or secrets. Build, preview, Workers Builds, and `compatibility_date` operati
 Browse the library and add spells to the **Active Deck** without leaving the Library.
 Each successful addition names the spell in a notice. Open a spell name to inspect it in
 **Preview**, then use **Show details** for its complete rules. Create custom spells from
-the Library and edit them in Preview. On smaller screens, open **Spell actions** to edit.
-Open an SRD or custom spell from the active deck and choose **Edit component notes** to add
-verbal or somatic text for the current spell-data language. Notes belong to the deck entry,
+the Library and edit them in Preview. On touch-first devices or in a narrow Preview pane,
+open **Spell actions** to edit.
+Open an SRD or custom spell from the active deck and choose **Edit component notes** to edit
+the current verbal or somatic text for the selected spell-data language. Notes belong to the deck entry,
 so another deck can use different notes for the same spell. Preview from the Library to see
 the original spell. Decks contain at most one entry per spell.
 **Append all** skips spells already in the deck and reports how many it added and skipped.

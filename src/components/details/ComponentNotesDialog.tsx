@@ -14,6 +14,7 @@ export interface ComponentNotesSession {
   name: string;
   fields: ("verbal" | "somatic")[];
   initial: ComponentNote;
+  original: ComponentNote;
   trigger: HTMLButtonElement | null;
 }
 
@@ -27,10 +28,22 @@ export function ComponentNotesDialog({
   const { t } = useTranslation();
   const { saveComponentNotes } = useApp();
   const id = useId();
-  const [draft, setDraft] = useState(session.initial);
+  const [draft, setDraft] = useState({ ...session.original, ...session.initial });
   const [error, setError] = useState<MessageDescriptor | null>(null);
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
+
+  const editedNotes = () => {
+    const notes = { ...session.initial };
+    for (const field of session.fields) {
+      const original = session.original[field] ?? "";
+      const value = draft[field]?.trim() ?? "";
+      if (value === (session.initial[field] ?? original)) continue;
+      if (!value || value === original) delete notes[field];
+      else notes[field] = value;
+    }
+    return notes;
+  };
 
   const submit = async (value: ComponentNote) => {
     if (pending.current) return;
@@ -87,7 +100,7 @@ export function ComponentNotesDialog({
           className="space-y-3"
           onSubmit={(event) => {
             event.preventDefault();
-            void submit(draft);
+            void submit(editedNotes());
           }}
         >
           {session.fields.map((field) => (

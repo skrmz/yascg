@@ -330,8 +330,9 @@ up to 200%. Screen transforms and visual wrapper bounds never change physical ca
 fit inputs/results, pagination, the details dialog, or printed output. Full spell metadata and the complete canonical
 description are available on demand in a responsive, scrollable details dialog, opened from the
 persistent localized **Show details** header control. Add and Show details remain direct.
-Wide layouts show eligible edit, copy, and duplicate actions as icon buttons. **Spell actions**
-groups those actions on smaller layouts and contains Delete for custom spells at all sizes. Card-body clicks
+When the Preview pane has room and the primary pointer supports precise hovering, eligible
+component-note, copy, duplicate, custom-spell edit, and delete actions appear as icon buttons.
+**Spell actions** groups them in a labeled menu on touch-first devices and in narrower panes. Card-body clicks
 remain passive. Card count and scale share a control row when space permits.
 **Card appearance** starts expanded below the cards, including when no card can be shown.
 The deck toolbar and print cards dialog can reveal and focus that same disclosure. An info button
@@ -418,7 +419,9 @@ introduce a second vertical scroll container or page-level horizontal overflow.
   active deck, which changes only through an explicit add action.
 - **Per-entry component notes:** Select an SRD or custom spell from a deck card or table row
   to open its deck preview. Eligible entries offer **Edit component notes** for enabled verbal
-  and somatic components. The editor captures the collection generation, active revision, entry
+  and somatic components. Each field opens with the saved note for the selected language or the
+  original component description if there is no note. Saving inherited text leaves it inherited.
+  The editor captures the collection generation, active revision, entry
   identity, and selected language. Save and clear check those tokens together. A failed write
   keeps the draft open, and saving unchanged notes does not write.
 - Store optional `DeckEntry.componentNotes` as a map from language code to `{ verbal?, somatic? }`.
@@ -1241,7 +1244,7 @@ duplicate these outcomes as a second invariants list.
 | P8  | Cards/print     | Cross-browser verification                                                                          | Chromium geometry verified; Chrome/Firefox/Safari remain the target for current and future validation                                                                                                          | §10         |
 | P9  | Cards/print     | Offline card preview and print                                                                      | Self-hosted UI and card fonts load from precache; typography and measurement work without network                                                                                                               | §9, §11     |
 | P10 | Cards/print     | Compact abbreviated casting-time parsing                                                            | `A`, `BA`/`B`, `R`, and localized `MIN`/`HR`/`min`/`Std.` values parse to the same base, glyph, accessible label, qualifier, caret, notes, fit, and print behavior as full text; stored text is never transformed at render | §9          |
-| U1 | Preview UI | Preview-only default pane and explicit full-rules reading | Preview and Show details have distinct accessible names. Wide layouts expose eligible editing actions directly. Smaller layouts group them in Spell actions. Card appearance starts expanded and stays available with or without a selected card. Preview reader closes on selected-spell change. Card-body clicks remain passive and print stays unchanged. | §5 |
+| U1 | Preview UI | Preview-only default pane and explicit full-rules reading | Preview and Show details have distinct accessible names. The Preview pane shows eligible actions directly when they fit and the primary pointer supports precise hovering. Touch-first and narrow panes group actions in Spell actions. Card appearance starts expanded and stays available with or without a selected card. Preview reader closes on selected-spell change. Card-body clicks remain passive and print stays unchanged. | §5 |
 | U2 | Workspace | Compact / Split / Wide and container boundaries | Modes follow measured container width, including viewport mismatch. 720px starts Split and 1200px starts Wide. Pane minima and one relevant tab list hold. Explicit inspection and same-spell reselection reveal Preview outside active Table. Incidental selection never navigates. Wide Table uses both right columns and hides List and Preview. Assembly returns on List. State and focus survive resizing without page scrolling. | §5 |
 | U3  | Preview         | Physical / Fit width and continuation rows | Physical is the default; centered visual bounds scale up to 200%; rows wrap without overlap; physical dimensions, fit result, card count, text and print remain unchanged | §5, §9 |
 | U4  | Library filters | Progressive disclosure and live results | Level/Class/Source initially visible; Advanced opens for active advanced filters; sticky polite match count updates immediately; Reset clears query and filters; All/SRD/Custom expose pressed state; specific-source reselection is stable | §5 |

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Eye, MoreHorizontal, PenLine } from "lucide-react";
+import { Copy, Eye, MoreHorizontal, PenLine, Plus, SquarePen, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/state/AppProvider.tsx";
 import { resolveContentLanguage } from "@/content-language.ts";
@@ -45,6 +45,9 @@ interface CopyConfirmationFlow {
   retryable: boolean;
 }
 
+// Room for both labeled buttons, four icon buttons, gaps, and header padding.
+const INLINE_ACTIONS_MIN_WIDTH = 352;
+
 export function DetailsPane({
   previewActive = true,
   appearanceRequest,
@@ -55,9 +58,42 @@ export function DetailsPane({
   onEditComponentNotes: (session: ComponentNotesSession) => void;
 }) {
   const { t } = useTranslation();
+  const isWide = useWorkspaceMode() === "wide";
+  const paneRef = useRef<HTMLElement>(null);
+  const [inlineActions, setInlineActions] = useState(false);
+  useLayoutEffect(() => {
+    const pane = paneRef.current;
+    if (!pane) return;
+    const menuInput = window.matchMedia("(hover: none), (pointer: coarse)");
+    const update = () => {
+      const width = pane.clientWidth;
+      setInlineActions(
+        !menuInput.matches && (width > 0 ? width >= INLINE_ACTIONS_MIN_WIDTH : isWide),
+      );
+    };
+    update();
+    menuInput.addEventListener("change", update);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    if (observer) observer.observe(pane);
+    else window.addEventListener("resize", update);
+    return () => {
+      menuInput.removeEventListener("change", update);
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", update);
+    };
+  }, [isWide]);
+
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-auto" aria-label={t("details.title")}>
-      <SpellPreview previewActive={previewActive} onEditComponentNotes={onEditComponentNotes} />
+    <section
+      ref={paneRef}
+      className="flex h-full min-h-0 flex-col overflow-auto"
+      aria-label={t("details.title")}
+    >
+      <SpellPreview
+        previewActive={previewActive}
+        inlineActions={inlineActions}
+        onEditComponentNotes={onEditComponentNotes}
+      />
       <div className="shrink-0">
         <CardAppearance openRequest={appearanceRequest} />
       </div>
@@ -67,12 +103,13 @@ export function DetailsPane({
 
 function SpellPreview({
   previewActive,
+  inlineActions,
   onEditComponentNotes,
 }: {
   previewActive: boolean;
+  inlineActions: boolean;
   onEditComponentNotes: (session: ComponentNotesSession) => void;
 }) {
-  const isWide = useWorkspaceMode() === "wide";
   const {
     selectedSpell,
     selectedSpellId,
@@ -260,17 +297,15 @@ function SpellPreview({
   const canCreateEditableCopy = spell.source === "SRD-5.2.1" && matchingEntry !== undefined;
   const noteFields = (["verbal", "somatic"] as const).filter((field) => spell.components[field]);
   const canEditNotes = deckEntry !== undefined && noteFields.length > 0;
-  const editLabel = t(canEditNotes ? "details.editNotes" : "details.edit");
-  const editSpell = () => {
-    if (!activeDeck || !deckEntry || !canEditNotes) {
-      setEditing(true);
-      return;
-    }
+  const editNotes = () => {
+    if (!activeDeck || !deckEntry || !selectedLibrarySpell) return;
+    const { verbalDescription, somaticDescription } = selectedLibrarySpell.components;
     onEditComponentNotes({
       name: spell.name,
       initial: deckEntry.componentNotes?.[language] ?? {},
+      original: { verbal: verbalDescription, somatic: somaticDescription },
       fields: noteFields,
-      trigger: isWide ? notesButton.current : actionsButton.current,
+      trigger: inlineActions ? notesButton.current : actionsButton.current,
       target: {
         generation: collectionGeneration,
         revision: activeDeck.revision,
@@ -335,7 +370,7 @@ function SpellPreview({
         <div className="flex min-w-0 items-center gap-2">
           <h2
             lang={contentLanguage}
-            className="min-w-0 text-sm font-semibold text-foreground [overflow-wrap:anywhere]"
+            className="min-w-0 font-semibold text-foreground [overflow-wrap:anywhere]"
           >
             {spell.name}
           </h2>
@@ -347,22 +382,26 @@ function SpellPreview({
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <Button size="sm" disabled={activeDeck === null} onClick={() => void onAdd()}>
+            <Plus size={16} aria-hidden="true" />
             {t("details.add")}
           </Button>
           <Button variant="outline" size="sm" onClick={openDetails} aria-label={t("details.show")}>
             <Eye size={16} aria-hidden="true" />
             {t("details.show")}
           </Button>
-          {isWide && (
+          {inlineActions ? (
             <TooltipProvider delayDuration={200}>
-              {(canEditNotes || isCustom) && (
-                <Tooltip label={editLabel} contentClassName="[@media(hover:none)]:hidden">
+              {canEditNotes && (
+                <Tooltip
+                  label={t("details.editNotes")}
+                  contentClassName="[@media(hover:none)]:hidden"
+                >
                   <Button
                     size="icon"
                     variant="ghost"
                     ref={notesButton}
-                    aria-label={editLabel}
-                    onClick={editSpell}
+                    aria-label={t("details.editNotes")}
+                    onClick={editNotes}
                   >
                     <PenLine size={16} aria-hidden="true" />
                   </Button>
@@ -375,9 +414,36 @@ function SpellPreview({
                   </Button>
                 </Tooltip>
               )}
+              {isCustom && (
+                <>
+                  <Tooltip label={t("details.edit")} contentClassName="[@media(hover:none)]:hidden">
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label={t("details.edit")}
+                      onClick={() => setEditing(true)}
+                    >
+                      <SquarePen size={16} aria-hidden="true" />
+                    </Button>
+                  </Tooltip>
+                  <Tooltip
+                    label={t("details.delete")}
+                    contentClassName="[@media(hover:none)]:hidden"
+                  >
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="text-red-300 hover:bg-red-500/10 hover:text-red-200"
+                      aria-label={t("details.delete")}
+                      onClick={() => setConfirmDelete(true)}
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                    </Button>
+                  </Tooltip>
+                </>
+              )}
             </TooltipProvider>
-          )}
-          {(isCustom || (!isWide && (canEditNotes || canCreateEditableCopy))) && (
+          ) : isCustom || canEditNotes || canCreateEditableCopy ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -390,17 +456,13 @@ function SpellPreview({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                {!isWide && (
-                  <>
-                    {(canEditNotes || isCustom) && (
-                      <DropdownMenuItem onSelect={editSpell}>{editLabel}</DropdownMenuItem>
-                    )}
-                    {(canCreateEditableCopy || isCustom) && (
-                      <DropdownMenuItem onSelect={copySpell}>{copyLabel}</DropdownMenuItem>
-                    )}
-                  </>
+                {canEditNotes && (
+                  <DropdownMenuItem onSelect={editNotes}>{t("details.editNotes")}</DropdownMenuItem>
                 )}
-                {isCustom && canEditNotes && (
+                {(canCreateEditableCopy || isCustom) && (
+                  <DropdownMenuItem onSelect={copySpell}>{copyLabel}</DropdownMenuItem>
+                )}
+                {isCustom && (
                   <DropdownMenuItem onSelect={() => setEditing(true)}>
                     {t("details.edit")}
                   </DropdownMenuItem>
@@ -415,7 +477,7 @@ function SpellPreview({
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
-          )}
+          ) : null}
         </div>
       </div>
 

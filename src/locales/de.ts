@@ -514,10 +514,9 @@ export const de = {
     actions: "Zauberaktionen",
     unavailable:
       "Dieser Zauber ist in der aktuellen Sprache nicht verfügbar. Wähle einen anderen Zauber für die Kartenvorschau.",
-    show: "Details anzeigen",
+    show: "Details",
     edit: "Eigenen Zauber bearbeiten",
-    notesDescription:
-      "Notizen für {{name}} in diesem Deck ({{language}}). Ein leeres Feld verwendet den ursprünglichen Zaubertext.",
+    notesDescription: "Komponentennotizen für {{name}} in diesem Deck ({{language}}).",
     clearNotes: "Notizen löschen",
     notesChanged:
       "Dieser Deck-Eintrag hat sich geändert. Öffne den Editor erneut, um die Notizen zu bearbeiten.",
