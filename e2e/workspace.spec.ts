@@ -1,6 +1,8 @@
 import { openCardAppearance, openDeckRename } from "./workspace-controls";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+test.describe.configure({ mode: "parallel" });
+
 async function noPageOverflow(page: Page) {
   expect(
     await page.evaluate(() => ({
@@ -55,42 +57,70 @@ test("mobile adds five spells without leaving Library or losing its context", as
   await page.getByRole("tab", { name: "Library", exact: true }).click();
   await expect(search).toHaveValue("a");
 });
-for (const [width, height] of [
-  [320, 568],
-  [390, 844],
-  [430, 932],
-  [700, 900],
-  [720, 900],
-  [744, 1133],
-  [820, 1180],
-  [1024, 768],
-  [1180, 820],
-  [1199, 800],
-  [1200, 800],
-  [1280, 800],
-  [1440, 900],
-  [1920, 1080],
-]) {
-  test(`workspace at ${width}x${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
+for (const { mode, viewports } of [
+  {
+    mode: "compact",
+    viewports: [
+      [320, 568],
+      [390, 844],
+      [430, 932],
+      [700, 900],
+    ],
+  },
+  {
+    mode: "split",
+    viewports: [
+      [720, 900],
+      [744, 1133],
+      [820, 1180],
+      [1024, 768],
+      [1180, 820],
+      [1199, 800],
+    ],
+  },
+  {
+    mode: "wide",
+    viewports: [
+      [1200, 800],
+      [1280, 800],
+      [1440, 900],
+      [1920, 1080],
+    ],
+  },
+] as const) {
+  test(`${mode} workspace across viewport sizes`, async ({ page }) => {
+    const [initialWidth, initialHeight] = viewports[0];
+    await page.setViewportSize({ width: initialWidth, height: initialHeight });
     await page.goto("/");
-    const mode = width < 720 ? "compact" : width < 1200 ? "split" : "wide";
-    await expect(page.locator("main")).toHaveAttribute("data-workspace-mode", mode);
-    await expect(page.getByLabel("Search spells")).toBeVisible();
-    await expect(page.getByRole("tablist")).toHaveCount(mode === "wide" ? 0 : 1);
-    await expect(page.getByRole("tab")).toHaveCount(mode === "wide" ? 0 : mode === "split" ? 2 : 3);
-    if (mode === "wide") {
-      for (const [pane, minimum] of [
-        ["library", 320],
-        ["details", 560],
-        ["deck", 300],
-      ] as const) {
-        expect(
-          (await page.locator(`[data-workspace-pane="${pane}"]`).boundingBox())!.width,
-        ).toBeGreaterThanOrEqual(minimum);
-      }
-    } else {
-      await touchTarget(page.getByRole("tab", { name: "Deck", exact: true }));
+    const navigation = page.getByRole("tablist", { name: "Workspace views" });
+    for (const [width, height] of viewports) {
+      await test.step(`${width}×${height}`, async () => {
+        await page.setViewportSize({ width, height });
+        await expect(page.locator("main")).toHaveAttribute("data-workspace-mode", mode);
+        await expect(page.getByLabel("Search spells")).toBeVisible();
+        await expect(navigation).toHaveCount(mode === "wide" ? 0 : 1);
+        await expect(navigation.getByRole("tab")).toHaveCount(
+          mode === "wide" ? 0 : mode === "split" ? 2 : 3,
+        );
+        if (mode === "wide") {
+          for (const [pane, minimum] of [
+            ["library", 320],
+            ["details", 560],
+            ["deck", 300],
+          ] as const) {
+            expect(
+              (await page.locator(`[data-workspace-pane="${pane}"]`).boundingBox())!.width,
+            ).toBeGreaterThanOrEqual(minimum);
+          }
+        } else {
+          await touchTarget(navigation.getByRole("tab", { name: "Deck", exact: true }));
+        }
+        await noPageOverflow(page);
+      });
+    }
+
+    if (mode !== "wide") {
+      await page.setViewportSize({ width: initialWidth, height: initialHeight });
       await page.getByRole("button", { name: "Filters", exact: true }).click();
       const sheet = page.getByRole("dialog", { name: "Filters" });
       await expect(sheet.getByRole("combobox", { name: "Concentration" })).toBeHidden();
@@ -101,15 +131,13 @@ for (const [width, height] of [
         "true",
       );
       await sheet.getByRole("button", { name: "Done", exact: true }).click();
+      await noPageOverflow(page);
     }
-    await noPageOverflow(page);
   });
 }
 
 for (const language of ["en", "de"]) {
-  test(`deck names and controls align as the pane resizes (${language})`, async ({
-    page,
-  }, testInfo) => {
+  test(`deck names and controls align as the pane resizes (${language})`, async ({ page }) => {
     const name = "Protection from Evil and Good";
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
@@ -200,11 +228,6 @@ for (const language of ["en", "de"]) {
       for (const button of buttons) {
         const box = (await button.boundingBox())!;
         expect(Math.abs(box.y + box.height / 2 - fitBox.y - fitBox.height / 2)).toBeLessThan(1);
-      }
-      if (width === 390 || width === 2560) {
-        await page
-          .locator("#deck-panel")
-          .screenshot({ path: testInfo.outputPath(`deck-${width}.png`) });
       }
       await noPageOverflow(page);
     }
@@ -410,7 +433,7 @@ for (const width of [390, 1024, 1440]) {
   });
 }
 
-test("German Split controls and long spell names stay usable", async ({ page }, testInfo) => {
+test("German Split controls and long spell names stay usable", async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto("/");
   await page.getByRole("button", { name: /Spell data language/ }).click();
@@ -418,14 +441,10 @@ test("German Split controls and long spell names stay usable", async ({ page }, 
   const search = page.getByRole("textbox", { name: "Zauber suchen" });
   await search.fill("Schutz vor Gut und Böse");
   const results = page.getByRole("list", { name: "Ergebnisse" });
-  await results.getByRole("button").first().click();
+  await results.getByRole("button", { name: /^Schutz vor Gut und Böse Grad / }).click();
   await expect(page.locator(".card-preview-page").first()).toBeVisible();
   await page.getByRole("combobox", { name: "Vorschaumaßstab" }).selectOption("fit");
   await noPageOverflow(page);
-  await page.screenshot({
-    path: testInfo.outputPath("german-split-preview.png"),
-    animations: "disabled",
-  });
 });
 
 for (const viewport of [

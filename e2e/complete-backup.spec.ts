@@ -9,6 +9,8 @@ import {
   BACKGROUND_SOURCE_MAX_BYTES,
 } from "../src/cards/background-contract";
 
+const offlineTest = test.extend({ serviceWorkers: "allow" });
+
 const fireballEntry = {
   entryId: "archive-fireball",
   spellId: "srd-fireball",
@@ -607,7 +609,7 @@ test("exports only committed data and requires confirmation to replace a populat
   await name.press("Escape");
   expect(await exportBackup(page)).toEqual(backup);
 
-  const destination = await browser.newContext();
+  const destination = await browser.newContext({ serviceWorkers: "allow" });
   try {
     const target = await destination.newPage();
     await target.addInitScript(() => {
@@ -756,10 +758,7 @@ test("rejects stale cross-tab reviews and delayed editor saves without notificat
   expect((await exportBackup(b)).activeDeck.name).toBe("New intent");
 });
 
-test("validates, restores and downloads offline in the receiving language", async ({
-  page,
-  context,
-}) => {
+offlineTest("German offline backup review, restore and export", async ({ page, context }) => {
   await page.addInitScript(() => localStorage.setItem("spellCards.language", "de"));
   await page.goto("/");
   await expect(page.getByRole("banner").getByRole("status")).toHaveText("Offline bereit");

@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
+test.use({ serviceWorkers: "allow" });
+
 async function cachedPaths(page: import("@playwright/test").Page): Promise<string[]> {
   return page.evaluate(async () => {
     const names = await caches.keys();

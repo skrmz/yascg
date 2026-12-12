@@ -1,6 +1,10 @@
 import { openDeckRename, openSpellAction, openTableFilters } from "./workspace-controls";
 import { expect, test, type Page } from "@playwright/test";
 
+const offlineTest = test.extend({ serviceWorkers: "allow" });
+
+test.describe.configure({ mode: "parallel" });
+
 const deckNames = [
   "Fireball",
   "Wish",
@@ -41,11 +45,7 @@ async function addFireball(page: Page) {
   await page.getByRole("button", { name: "Add Fireball to active deck" }).click();
 }
 
-test("reviewed spell columns and keyboard details work in German offline", async ({
-  page,
-  context,
-  baseURL,
-}) => {
+offlineTest("German offline table mechanics and focus", async ({ page, context, baseURL }) => {
   const upstreamRequests: string[] = [];
   context.on("request", (request) => {
     const url = new URL(request.url());

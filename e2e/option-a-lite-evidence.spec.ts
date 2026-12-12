@@ -6,7 +6,7 @@ import path from "node:path";
 // Opt-in visual evidence; ordinary E2E runs keep their existing scope and duration.
 const stage = process.env.OPTION_A_EVIDENCE;
 test.skip(!stage, "Set OPTION_A_EVIDENCE to capture workspace evidence.");
-test.use({ serviceWorkers: "block" });
+test.use({ reducedMotion: "no-preference" });
 
 const names = [
   "Fireball",

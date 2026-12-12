@@ -12,12 +12,16 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
+    actionTimeout: 10_000,
+    navigationTimeout: 15_000,
+    reducedMotion: "reduce",
+    serviceWorkers: "block",
     trace: "off",
   },
   webServer: {
-    command: `pnpm run preview -- --port ${PORT} --strictPort`,
+    command: `pnpm run build && pnpm run preview -- --port ${PORT} --strictPort`,
     url: BASE_URL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
